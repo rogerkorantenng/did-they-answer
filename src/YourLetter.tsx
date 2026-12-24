@@ -265,8 +265,8 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
           ))}
           {strokes.map((lines, i) => lines.length > 0 && [
             // Two that start on one line stand side by side in the margin.
-            <b key={`n${i}`} class="yl-n" aria-hidden="true" style={{ top: lines[0].y, height: lines[0].h, '--back': strokes.slice(i + 1).filter((l) => l[0] && Math.abs(l[0].y - lines[0].y) < 4).length, '--at': line }}>{i + 1}</b>,
-            ...lines.map((l, j) => <i key={`${i}.${j}`} class="yl-stroke" style={{ left: l.x, top: l.y, width: l.w, height: l.h, '--at': line++ }} />),
+            <b key={`n${i}`} class="yl-n" aria-hidden="true" style={{ top: `${lines[0].y}px`, height: `${lines[0].h}px`, '--back': strokes.slice(i + 1).filter((l) => l[0] && Math.abs(l[0].y - lines[0].y) < 4).length, '--at': line }}>{i + 1}</b>,
+            ...lines.map((l, j) => <i key={`${i}.${j}`} class="yl-stroke" style={{ left: `${l.x}px`, top: `${l.y}px`, width: `${l.w}px`, height: `${l.h}px`, '--at': line++ }} />),
           ])}
         </div>
         <p class="yl-hint">
