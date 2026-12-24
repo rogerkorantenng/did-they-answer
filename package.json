@@ -2,8 +2,8 @@
   "name": "did-they-answer",
   "private": true,
   "version": "1.0.0",
-  "type": "module",
   "license": "MIT",
+  "type": "module",
   "engines": {
     "node": ">=22.18"
   },
@@ -15,9 +15,6 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
-    "@fontsource-variable/sofia-sans": "^5.3.1",
-    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
-    "@fontsource/gelasio": "^5.3.1",
     "preact": "^11.3.0"
   },
   "devDependencies": {
