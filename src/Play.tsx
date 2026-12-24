@@ -92,11 +92,11 @@ function Verdict({ pair, guess, box }: { pair: Pair; guess: Side; box: { current
       <p>The petition page says: <q>The Petitions Committee requested a response which more directly addressed the request of the petition.</q> The first reply is dated {day(pair.firstReply)}; letter {second} followed on {day(pair.secondReply)}. <a href={pair.url}>See the petition page</a></p>
       {r && <p class="ai">
         Claude Haiku read the same two letters in the same order, without being told. It picked letter {r.pick}, {r.sure} out of 100 sure. {aiRight ? 'That matches the MPs.' : 'That does not match the MPs.'}{' '}
-        {best
-          ? <>It pointed to this sentence in letter {other(r.pick)} as the one that best answers the request: <q>{best.t}</q></>
-          : `It found no sentence in letter ${other(r.pick)} that gives an answer the other lacks.`}
+        {!best ? `It found no sentence in letter ${other(r.pick)} that gives an answer the other lacks.`
+          : aiRight ? <>The sentence it chose as the best answer is underlined in letter {second}.</>
+          : <>It chose this from letter {back} as the best answer: <q>{best.t}</q></>}
       </p>}
-      <p>In letter {second}, <mark>the marked words</mark> are new or reworded. Do they answer the request? MPs asked for that, but you can read it differently.</p>
+      <p class="look">In letter {second}, <mark>the marked words</mark> are new or reworded. Do they answer the request? MPs asked for that, but you can read it differently.</p>
     </section>
   );
 }

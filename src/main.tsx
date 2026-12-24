@@ -12,7 +12,7 @@ import { Record } from './Record';
 import { Find } from './Find';
 import YourLetter from './YourLetter';
 
-const pages: [string, string][] = [['/', 'Play'], ['/find', 'Find a petition'], ['/record', 'The AI’s record'], ['/your-letter', 'Your own letter']];
+const pages: [string, string][] = [['/', 'Play'], ['/find', 'Find'], ['/record', 'AI’s record'], ['/your-letter', 'Your letter']];
 
 function App() {
   const path = usePath();
