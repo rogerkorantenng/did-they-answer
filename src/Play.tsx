@@ -70,7 +70,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
         : <p class="ask">The Government wrote back twice, because MPs sent the first letter back and asked for one that dealt <q>more directly</q> with the request. <strong>Which letter did they send back?</strong></p>}
 
       <div class="tabs" role="group" aria-label="Show a letter">
-        {SIDES.map((s) => <button key={s} aria-pressed={side === s} onClick={() => setSide(s)}>Letter {s}</button>)}
+        {SIDES.map((s) => <button key={s} aria-pressed={side === s} onClick={() => setSide(s)}>Letter {s}{guess && s === pair.sentBack && <span>, sent back</span>}</button>)}
       </div>
       <div class={`desk${guess ? ' told' : ''}`}>
         {SIDES.map((s) => <Sheet key={`${id}${s}`} pair={pair} side={s} told={!!guess} shown={side === s} />)}
@@ -97,13 +97,15 @@ function Verdict({ pair, guess, box }: { pair: Pair; guess: Side; box: { current
   const key = pair.key && find(pair.second, pair.key.n);
   return (
     <section class="verdict" ref={box} tabIndex={-1} aria-live="polite">
+      <span class="returned" aria-hidden="true"><span>Letter {back}</span><span>sent back</span></span>
       <h2>{right ? `Yes. MPs sent back letter ${back}.` : `MPs sent back letter ${back}, not letter ${guess}.`}</h2>
       {!key && (pair.secondSummary
-        ? <figure class="slip"><blockquote>{pair.secondSummary}</blockquote><figcaption>This is the summary line printed above letter {second} on the petition page. We took it off, so neither you nor the AI saw it. We show it because no single new sentence in the letter plainly settled the request.</figcaption></figure>
-        : <p class="slip">Neither the AI nor our code found one new sentence in letter {second} that plainly settles the request.</p>)}
+        ? <figure class="slip"><p>The summary line above letter {second}, the second reply, says:</p><blockquote>{pair.secondSummary}</blockquote><figcaption>The petition page prints this above the letter. We took it off, so neither you nor the AI saw it. We show it because we have no single new sentence from the letter to show you.</figcaption></figure>
+        : <p class="slip">We have no single new sentence from letter {second} to show you.</p>)}
       {key && <figure class="slip">
+        <p>Letter {second}, the second reply, says:</p>
         <blockquote>{stretches(key).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</blockquote>
-        <figcaption>The marked words are in letter {second} and not in letter {back}. {pair.key!.by === 'ai' ? 'Claude Haiku chose this sentence as the best answer.' : 'Our code found this sentence by its deciding words, because the AI picked the wrong letter.'} Does it answer the request? You can disagree.</figcaption>
+        <figcaption>Letter {back} does not have the marked words. {pair.key!.by === 'ai' ? 'Claude Haiku chose this sentence as the best answer.' : 'Our code found this sentence by its deciding words, because the AI picked the wrong letter.'} Does it answer the request? You can disagree.</figcaption>
       </figure>}
       <div class="said">
         <p>The petition page says: <q>The Petitions Committee requested a response which more directly addressed the request of the petition.</q> The first reply is dated {day(pair.firstReply)}; letter {second} followed on {day(pair.secondReply)}. <a href={pair.url}>See the petition page</a></p>

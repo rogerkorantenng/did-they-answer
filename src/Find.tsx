@@ -7,7 +7,7 @@ const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCa
 export function matching(names: string[], typed: string) {
   const t = plain(typed);
   if (t.length < 2) return [];
-  const exact = names.filter((n) => plain(n) === t);
+  const exact = names.filter((n) => plain(n) === t || plain(n.replace(/ \(until.*$/, '')) === t);
   return exact.length ? exact : names.filter((n) => ` ${plain(n)}`.includes(` ${t}`));
 }
 

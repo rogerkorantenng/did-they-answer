@@ -43,6 +43,8 @@ export default function YourLetter() {
   const waiting = useRef<AbortController | null>(null);
   const top = useRef<HTMLHeadingElement>(null);
   const came = useRef(false);
+  const told = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { if (problem && !problem.field) told.current?.scrollIntoView({ block: 'center' }); }, [problem]);
   const boxes = { question: useRef<HTMLTextAreaElement>(null), letter: useRef<HTMLTextAreaElement>(null) };
 
   useEffect(() => () => waiting.current?.abort(), []);
@@ -128,7 +130,7 @@ export default function YourLetter() {
           {reading && <button type="button" class="link" onClick={stop}>Stop</button>}
           <p role="status" class="yl-status">{reading && 'Claude Haiku is reading the letter. This can take up to a minute.'}</p>
         </div>
-        {problem && !problem.field && <p class="yl-problem" role="alert">{problem.message}</p>}
+        {problem && !problem.field && <p ref={told} class="yl-problem" role="alert">{problem.message}</p>}
       </form>
 
       <div class="yl-plain">
@@ -139,15 +141,15 @@ export default function YourLetter() {
   );
 }
 
-function verdict({ score, answers }: Reading): [string, string, boolean] {
+function verdict({ score, answers }: Reading, example: boolean): [string, string, boolean] {
   if (score <= 30 || !answers.length) return ['We could not find an answer in this letter.', 'It may still be there: read it yourself.', false];
   const where = answers.length > 1 ? 'The highlighted sentences are the ones Claude picked.' : 'The highlighted sentence is the one Claude picked.';
   if (score < 70) return ['Claude Haiku read this as responding in part.', `The letter responds in part, or leaves you to guess. ${where}`, true];
-  return ['Claude Haiku read this as responding to your question.', where, true];
+  return [`Claude Haiku read this as responding to ${example ? 'the petition' : 'your question'}.`, where, true];
 }
 
 function Answer({ reading, question, example, back, fresh }: Result & { back: () => void; fresh: () => void }) {
-  const [title, detail, found] = verdict(reading);
+  const [title, detail, found] = verdict(reading, !!example);
   const [on, setOn] = useState(found);
   const heading = useRef<HTMLHeadingElement>(null);
   const picked = reading.answers.length;

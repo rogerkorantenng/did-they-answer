@@ -109,7 +109,7 @@ test('without a key: examples work, spacing aside, and anything else says so', a
   const [status, body] = await send(h, { question, letter });
   assert.equal(status, 503);
   assert.equal(body.error, 'no_key');
-  assert.match(body.message, /examples still work/);
+  assert.match(body.message, /examples above still work/);
   assert.deepEqual(logs, []);
 });
 
