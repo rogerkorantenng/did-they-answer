@@ -77,6 +77,8 @@ html.on-desk {
 
 /* The stamp, on its pad */
 .stamp, .pad { position: absolute; left: calc(1198 * var(--u)); top: calc(128 * var(--u)); width: calc(300 * var(--u)); height: calc(460 * var(--u)); pointer-events: none; }
+.pad, .stamp img { mask: linear-gradient(90deg, #0000, #000 14% 90%, #0000), linear-gradient(#0000, #000 10% 90%, #0000); mask-composite: intersect; }
+.press { mask: linear-gradient(90deg, #0000, #000 8% 92%, #0000), linear-gradient(#0000, #000 6% 94%, #0000); mask-composite: intersect; }
 .stamp { z-index: 6; transform-origin: 43.33% 60.87%; transition: transform .34s var(--out); will-change: transform; } .stamp img { width: 100%; display: block; }
 .press { position: absolute; z-index: 7; pointer-events: none; }
 

@@ -3,7 +3,7 @@
 .page { position: relative; isolation: isolate; width: calc(1440 * var(--u)); min-height: 100dvh; margin: 0 auto; }
 
 /* The lamp is lowest where words lie on the leather. */
-.page::before { content: ''; position: fixed; inset: 0; z-index: -1; background: #06140c80; }
+.page::before { content: ''; position: fixed; inset: 0; z-index: -1; background: #06140c60; }
 
 /* One line of a ledger: title, dots, figure. The whole line is the link. */
 .rows { list-style: none; margin: 0; padding: 0; }
