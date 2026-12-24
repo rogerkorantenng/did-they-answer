@@ -128,7 +128,7 @@ html.on-desk {
 .on-desk .live.told mark { animation: draw .9s .75s linear both; }
 @keyframes draw { from { background-size: 0 86%; } to { background-size: 100% 86%; } }
 .live.told .by, .live.told header p { animation: fade .3s .6s both; }
-.verdict.live h2 { animation: rise .5s .3s var(--out) both; } .verdict.live .turn { animation: fade .4s .5s both; }
+.verdict.live h2 { animation: rise .5s .45s var(--out) both; } .verdict.live .turn { animation: fade .4s .5s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes fade { from { opacity: 0; } }
 .live .slip { animation: lay .5s .5s var(--out) both; }
