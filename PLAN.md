@@ -1,0 +1,39 @@
+# Plan
+
+**One line.** Two real government replies to one petition. MPs sent one of them back for not answering. Which one?
+
+## Screens
+| Path | What happens |
+|---|---|
+| `/` | A petition and its two replies, in the order the AI saw them. Pick the one MPs sent back. Then: the ruling, the AI's pick, and the words the second reply adds. Next petition. |
+| `/pair/ID` | The same screen for any one petition, so it can be shared. |
+| `/find` | Every pair, by word or by constituency. |
+| `/record` | Every pair the AI judged, right and wrong, beside a rule that just picks the shorter letter. How it was tested, sources, licence. |
+| `/your-letter` | Paste a question and a letter. The AI marks the sentences that respond, or says it could not find an answer. Marked untested. Nothing is stored. |
+
+## Who decides what
+- MPs: which reply was sent back. Shown as fact, quoted from the petition page.
+- Code: which words are new in the second reply, all counts, which pairs go in the opening round.
+- Claude Haiku 5.5: which letter it would send back, how sure it is, which sentences respond. Only sentence numbers come back; code looks up the words.
+
+## Opening round (a rule, not a choice)
+MPs asked for a more direct reply; second reply 0.8 to 1.25 times the length of the first; under 75% shared wording; under 1,100 words together. All such pairs where the second reply is not longer, and the same number where it is, closest in length first, so length gives nothing away. AI misses stay in. Shortest first, taking turns between petitions answered before and after the July 2024 election.
+
+## Files and owners
+| Part | Files | Owner |
+|---|---|---|
+| Data | `pipeline/`, `data/` | lead |
+| Pair reading | output files only | ten fresh Haiku helpers, one batch each |
+| App | `src/`, `index.html` | lead |
+| Reading route | `api/`, `server/` | lead |
+| Browser test | reports faults, edits nothing | one tester |
+
+## Order
+1. Pairs, frozen prompt, test plan (`docs/pair-test.md`), then the Haiku reading.
+2. App on saved results.
+3. Paste page and route, with saved outputs when there is no key.
+4. Constituency counts, if they arrive.
+5. Browser test, fixes, write-up.
+
+## Look
+The inside of an envelope: blue security print, a clear window holding the request, two white letters, a returned-post mark, a highlighter. The one bold moment is the mark landing on the letter.

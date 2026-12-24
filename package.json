@@ -1,0 +1,23 @@
+{
+  "name": "did-they-answer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/serve.js",
+    "test": "node --test tests/*.test.js && python3 -m unittest discover -s tests -p '*_test.py'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@fontsource/gelasio": "^5.3.1",
+    "preact": "^11.3.0"
+  }
+}
