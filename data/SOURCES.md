@@ -9,7 +9,7 @@ Contains public sector information licensed under the Open Government Licence v3
 | File | What it is | Made by |
 |---|---|---|
 | `pairs.json` | 153 petitions with both replies, sentence by sentence, and which words are new | `pipeline/build_pairs.py` |
-| `skipped.json` | 8 petitions left out, with the reason | same |
+| `skipped.json` | 8 petitions left out, with the reason. Three more (302855, 554316 and 575833) were missing from our first download and were found after the test, so they are not among the 153 | same |
 | `summary-lines-removed.json` | summary lines taken off first replies | same |
 | `haiku-output/pairs*.txt` | what Claude Haiku 5.5 wrote for each batch, untouched | Haiku helpers in Claude Code |
 | `pair-key.json` | which letter was which | `pipeline/make_batches.py` |
