@@ -85,7 +85,7 @@
 .nothing::after { content: ''; display: block; height: calc(330 * var(--u)); margin-top: calc(40 * var(--u)); background: repeating-linear-gradient(#0000 0 calc(48 * var(--u) - 1px), #5c534638 calc(48 * var(--u) - 1px) calc(48 * var(--u))); }
 .leaf:focus { outline: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1151px) {
   .page { width: 100%; }
   .record { display: flex; flex-direction: column; padding: 72px var(--m) 28px; }
   .record h1 { font-size: 23px; line-height: 1.2; }

@@ -38,28 +38,28 @@ export function bringDown(scene: HTMLElement) {
   if (!stamp || !mark || !press || calm()) return;
   const start = from; from = 'none';
   stamp.style.transition = 'none'; stamp.style.transform = '';
-  const m = mark.getBoundingClientRect(), o = press.offsetParent!.getBoundingClientRect(), k = (mark.parentElement!.offsetWidth * .74) / 400;
+  const m = mark.getBoundingClientRect(), o = press.offsetParent!.getBoundingClientRect(), k = (parseFloat(getComputedStyle(mark).width) || 400) / 400;
   const mx = m.left + m.width / 2, my = m.top + m.height / 2, w = 560 * k;
   press.style.width = `${w}px`; press.style.left = `${mx - o.left - 280 * k}px`; press.style.top = `${my - o.top - 360 * k}px`;
   const pen = press.getContext('2d')!, began = performance.now(), away = FLY + FRAMES * STEP;
   if (stamp.offsetWidth) {
-    const [x, y] = foot(scene), u = unit(scene), over = `translate(${mx + 27 * k - x}px, ${my - 128 * k - y}px) scale(${(1.47 * k) / u})`;
+    const [x, y] = foot(scene), u = unit(scene), over = `translate(${mx + 27 * k - x}px, ${my - 128 * k - y}px) scale(${(1.47 * k) / u}) rotate(88deg)`; // the block turns as it flies, to lie the way the film shows it
     const ready = film.length === FRAMES && film.every((f) => f.complete && f.naturalWidth);
-    const down = `translate(${mx - x}px, ${my - y}px) scale(${(1.3 * k) / u})`, t = (ms: number) => ms / away;
+    const down = `translate(${mx - x}px, ${my - y}px) scale(${(1.3 * k) / u}) rotate(88deg)`, t = (ms: number) => ms / away;
     (ready ? stamp.animate([
-      { offset: 0, transform: start, opacity: 1, easing: 'cubic-bezier(.35,0,.3,1)' }, { offset: .97, transform: over, opacity: 1 }, { offset: 1, transform: over, opacity: 0 },
-    ], { duration: FLY + 20, fill: 'forwards' }) : stamp.animate([ // the film did not load: the resting picture does the work
+      { offset: 0, transform: start, opacity: 1, easing: 'cubic-bezier(.35,0,.3,1)' }, { offset: FLY / (FLY + 70), transform: over, opacity: 1 }, { offset: 1, transform: over, opacity: 0 },
+    ], { duration: FLY + 70, fill: 'forwards' }) : stamp.animate([ // the film did not load: the resting picture does the work
       { offset: 0, transform: start, easing: 'cubic-bezier(.35,0,.3,1)' }, { offset: t(FLY), transform: over, easing: 'cubic-bezier(.7,0,1,1)' },
       { offset: t(HIT), transform: down }, { offset: t(HIT + 110), transform: down, easing: 'ease-out' }, { offset: 1, transform: over },
     ], { duration: away, fill: 'forwards' })).id = 'out';
-    stamp.animate([{ transform: over, opacity: 1, easing: 'cubic-bezier(.4,0,.2,1)' }, { transform: 'none', opacity: 1 }], { duration: BACK, delay: away }).onfinish = () => {
+    stamp.animate([{ transform: over, opacity: 1, easing: 'cubic-bezier(.4,0,.2,1)' }, { transform: 'none', opacity: 1 }], { duration: BACK, delay: away - 20 }).onfinish = () => {
       stamp.getAnimations().forEach((a) => a.id === 'out' && a.cancel()); stamp.style.transition = '';
     };
   }
-  let shown = -1;
+  let shown = -1; // the last frame stays two steps longer, until the resting stamp is back in its place
   const draw = (now: number) => {
     const i = Math.floor((now - began - FLY) / STEP);
-    if (i >= FRAMES) { pen.clearRect(0, 0, 840, 960); return; }
+    if (i >= FRAMES + 2) { pen.clearRect(0, 0, 840, 960); return; }
     if (i >= 0 && i !== shown && film[i]?.complete && film[i].naturalWidth) { pen.clearRect(0, 0, 840, 960); pen.drawImage(film[i], 0, 0, 840, 960); shown = i; }
     requestAnimationFrame(draw);
   };

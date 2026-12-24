@@ -216,7 +216,8 @@ function fit(title: HTMLElement | null, desk: HTMLElement | null, narrow: boolea
   if (!desk || desk.classList.contains('told')) return;
   desk.classList.add('measuring');
   const boxes = [...desk.querySelectorAll<HTMLElement>('.text')];
-  for (const size of narrow ? [19, 18, 17, 16] : [21.5, 20.5, 19.5, 18.5, 17.5, 16.5, 16]) {
+  const unit = desk.querySelector<HTMLElement>('.stamp')?.offsetWidth || 300, least = narrow ? 16 : Math.max(16, 14.5 * 300 / unit); // never under 14.5px
+  for (const size of [...(narrow ? [19, 18, 17] : [21.5, 20.5, 19.5, 18.5, 17.5, 16.5]).filter((s) => s > least), least]) {
     desk.style.setProperty('--type', String(size));
     if (boxes.every((b) => b.scrollHeight <= b.clientHeight + 1)) break;
   }
@@ -249,9 +250,9 @@ function Sheet({ pair, side, told, stamped, live, front, press, aim, foot }: { p
     const box = text.current!, desk = box.closest('.desk')!;
     const measure = () => {
       if (box.scrollHeight <= box.clientHeight + 1) return Infinity;
-      const floor = box.getBoundingClientRect().top + (box.clientHeight - 44) * (box.getBoundingClientRect().height / box.offsetHeight);
+      const floor = box.getBoundingClientRect().top + (box.clientHeight - 62) * (box.getBoundingClientRect().height / box.offsetHeight);
       const all = [...box.querySelectorAll<HTMLElement>('[data-n]')], over = all.findIndex((s) => s.getBoundingClientRect().bottom > floor);
-      return over < 0 ? Infinity : Number(all[Math.max(over, 1)]?.dataset.n ?? Infinity); // the first sentence always shows, however long
+      return Number(all[Math.max(over < 0 ? all.length - 1 : over, 1)]?.dataset.n ?? Infinity); // the first sentence always shows, however long
     };
     const f = () => setCut(measure());
     desk.addEventListener('fitted', f); return () => desk.removeEventListener('fitted', f);
@@ -260,7 +261,7 @@ function Sheet({ pair, side, told, stamped, live, front, press, aim, foot }: { p
   const rest = letter.flat().filter((s) => (keep && !keep.has(s.n)) || s.n >= cut && !told);
   // Once the ruling is in there is room for the whole of a short letter that answered.
   useEffect(() => {
-    if (!told || sentBack || letter.flat().reduce((n, s) => n + s.t.length, 0) > 1250 || matchMedia('(max-width: 900px)').matches) return;
+    if (!told || sentBack || letter.flat().reduce((n, s) => n + s.t.length, 0) > 1250 || matchMedia('(max-width: 1151px)').matches) return;
     const t = setTimeout(() => setOpen(true), live && !calm() ? 300 : 0);
     return () => clearTimeout(t);
   }, [told]);

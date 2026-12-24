@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function useNarrow() {
-  const q = '(max-width: 900px)';
+  const q = '(max-width: 1151px)';
   const [is, set] = useState(() => matchMedia(q).matches);
   useEffect(() => { const m = matchMedia(q), f = () => set(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
   return is;
