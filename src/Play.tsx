@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import patterns from '../data/patterns.json';
 import { canFold, find, getPair, letterOn, num, other, stretches, type Index, type Letter, type Pair, type Sentence, type Side } from './data';
 import { go } from './route';
-import { bringDown, hover, Stamp } from './stamp';
+import { bringDown, hover, loadFilm, Stamp } from './stamp';
 import { About, Alone, calm, Note, SentBack, useNarrow, Waiting } from './ui';
 
 type Tally = { seen: number; you: number; ai: number; shorter: number };
@@ -26,9 +26,11 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   const verdict = useRef<HTMLDivElement>(null);
   const doubt = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
   const scene = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false); // the stamp is played once, when the visitor settles
   const [front, setFront] = useState<Side>('A'); // the letter on top of the pile on a phone
+  const [leaving, setLeaving] = useState(false);
   const narrow = useNarrow();
 
   const fetchPair = () => {
@@ -38,6 +40,9 @@ export function Play({ index, only }: { index: Index; only?: number }) {
     return () => { live = false; };
   };
   useEffect(fetchPair, [id]);
+  useEffect(loadFilm, []);
+  // after Next, focus goes to the new petition as soon as it is there, however slow the connection
+  useEffect(() => { if (pair?.id === id && moved.current) { moved.current = false; top.current?.focus({ preventScroll: true }); } }, [pair, id]);
   useEffect(() => { if (pair && only) document.title = `${pair.request} | Did they answer?`; }, [pair, only]);
 
   useLayoutEffect(() => { if (live && guess && scene.current) bringDown(scene.current); }, [live, guess]);
@@ -51,44 +56,45 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   });
   // The AI speaks up only when it disagrees. Then the visitor may switch.
   const choose = (s: Side) => {
-    if (pair.reading && pair.reading.pick !== s) { setFirst(s); show(doubt); } else settle(s);
+    if (first || guess) return;
+    if (pair.reading && pair.reading.pick !== s) { if (scene.current && !narrow) hover(scene.current, null); setFirst(s); show(doubt); } else settle(s);
   };
   const settle = (s: Side) => {
     const listed = index.pairs.find((p) => p.id === id)!;
     if (only === undefined) guesses.set(id, s); // a petition opened from a link stays out of the round and its score
     if (only === undefined) tally = { seen: tally.seen + 1, you: tally.you + +(s === pair.sentBack), ai: tally.ai + +listed.right, shorter: tally.shorter + listed.shorter };
     setLive(true); setGuess(s); show(verdict);
+    if (only === undefined && index.round[at + 1]) getPair(index.round[at + 1]).catch(() => {}); // ready before it is asked for
   };
   const next = () => {
-    place = at + 1; setAt(place); scrollTo(0, 0);
-    setTimeout(() => top.current?.focus({ preventScroll: true }), 60);
+    setLeaving(true);
+    setTimeout(() => { setLeaving(false); moved.current = true; place = at + 1; setAt(place); scrollTo(0, 0); }, calm() ? 0 : 330);
   };
 
   const again = () => {
     index.round.forEach((i) => guesses.delete(i));
     tally = { seen: 0, you: 0, ai: 0, shorter: 0 };
-    place = 0; setGuess(null); setFirst(null); setAt(0); scrollTo(0, 0);
-    setTimeout(() => top.current?.focus({ preventScroll: true }), 60);
+    moved.current = true; place = 0; setGuess(null); setFirst(null); setAt(0); scrollTo(0, 0);
   };
 
   const last = only !== undefined || at >= index.round.length - 1;
   const lesson = guess && only === undefined && (at === LESSON_AT || last);
-  const button = (s: Side) => <button key={s} class="choice" onClick={() => choose(s)}>{s} was sent back</button>;
+  const button = (s: Side) => <button key={s} class="choice" disabled={!!first} onClick={() => choose(s)}>{s} was sent back</button>;
   return (
     <article class="play">
       <section class={`prompt${guess ? ' told' : ''}`}>
         <p class="count">{num(pair.signatures)} people asked:</p>
-        <h1 ref={top} tabIndex={-1}>{pair.request}</h1>
+        <h1 ref={top} tabIndex={-1} style={`--len: ${pair.request.length}`}>{pair.request}</h1>
         {!guess && <p class="which" id="q">Two replies. MPs sent one back. Which?</p>}
       </section>
 
       {narrow && !guess && <div class="tabs" role="group" aria-label="Which letter is on top">{SIDES.map((s) => <button key={s} aria-pressed={front === s} onClick={() => setFront(s)}>Letter {s}</button>)}</div>}
 
-      <div ref={scene} class={`desk${guess ? ' told' : first ? ' doubted' : ''}${live ? ' live' : ''}`}>
+      <div ref={scene} class={`desk${guess ? ' told' : first ? ' doubted' : ''}${live ? ' live' : ''}${leaving ? ' leaving' : ''}`}>
         {SIDES.map((s) => <Sheet key={`${id}${s}`} pair={pair} side={s} told={!!guess} live={live} front={front === s}
           press={guess || first ? undefined : narrow ? () => setFront(s) : () => choose(s)}
           aim={(on) => scene.current && !narrow && !guess && !first && hover(scene.current, on ? s : null)}
-          foot={!guess && !first && !narrow ? button(s) : null} />)}
+          foot={!guess && !narrow ? button(s) : null} />)}
         <Stamp />
       </div>
 
@@ -118,7 +124,7 @@ function Doubt({ pair, first, settle, box }: { pair: Pair; first: Side; settle: 
   return (
     <section class="doubt" ref={box} tabIndex={-1} role="dialog" aria-labelledby="doubt">
       <h2 id="doubt">Claude disagrees with you</h2>
-      <p>It says letter {r.pick}, {r.sure} out of 100 sure. {best ? <>It thinks this sentence in letter {first} is an answer:</> : `It found no single sentence in letter ${first} to show for it.`}</p>
+      <p>You say letter {first}. Claude Haiku says letter {r.pick}, and it is {r.sure} out of 100 sure. {best ? <>It thinks this sentence in letter {first} is an answer:</> : `It found no single sentence in letter ${first} to show for it.`}</p>
       {best && <blockquote>{best.t}</blockquote>}
       <p>Claude is not always right. What do you say now?</p>
       <p class="pick"><button class="btn" onClick={() => settle(first)}>Stay with {first}</button> <button class="btn" onClick={() => settle(r.pick)}>Switch to {r.pick}</button></p>
@@ -187,7 +193,7 @@ function shown(pair: Pair, letter: Letter, point?: number): Set<number> | null {
   if (canFold(pair)) return new Set(all.filter((s) => !s.same || s.n === point).map((s) => s.n));
   const keep = new Set(all.filter((s) => !s.same || s.n === point).map((s) => s.n));
   let n = all.filter((s) => keep.has(s.n)).reduce((n, s) => n + s.t.length, 0);
-  for (const s of all) { if (keep.has(s.n)) continue; if (n + s.t.length > 400) break; keep.add(s.n); n += s.t.length; }
+  for (const s of all) { if (keep.has(s.n)) continue; if (n + s.t.length > 545) break; keep.add(s.n); n += s.t.length; }
   return keep.size < all.length ? keep : null;
 }
 
@@ -202,6 +208,12 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
   const own = open ? null : keep;
   const rest = keep ? letter.flat().filter((s) => !keep.has(s.n)) : [];
   const size = letter.flat().filter((s) => !own || own.has(s.n)).reduce((n, s) => n + s.t.length, 0);
+  // Once the ruling is in there is room for the whole of a short letter that answered.
+  useEffect(() => {
+    if (!told || sentBack || letter.flat().reduce((n, s) => n + s.t.length, 0) > 1250 || matchMedia('(max-width: 900px)').matches) return;
+    const t = setTimeout(() => setOpen(true), live && !calm() ? 1500 : 0);
+    return () => clearTimeout(t);
+  }, [told]);
   // Bring the settling sentence into the sheet's own window before the pen reaches it.
   useLayoutEffect(() => {
     const box = text.current, m = box?.querySelector<HTMLElement>('.key');
@@ -216,7 +228,7 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
         {point !== undefined && <small class="by">underlined by Claude Haiku</small>}
       </header>
       <div class={`text ${size < 520 ? 'large' : size < 900 ? 'middle' : 'small-type'}`} ref={text} tabIndex={0} role="group" aria-label={`Text of letter ${side}`}>
-        <Paras letter={letter} own={own} mark={key} point={point} />
+        <Paras letter={letter} own={own} base={keep} mark={key} point={point} />
         {rest.length > 0 && <p class="fold"><button class="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Fold away what is the same' : `${rest.length} more ${rest.length === 1 ? 'sentence' : 'sentences'}, the same in both`}</button></p>}
       </div>
       {back && <SentBack />}
@@ -225,12 +237,12 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
   );
 }
 
-function Paras({ letter, own, mark, point }: { letter: Letter; own: Set<number> | null; mark?: number; point?: number }) {
+function Paras({ letter, own, base, mark, point }: { letter: Letter; own: Set<number> | null; base: Set<number> | null; mark?: number; point?: number }) {
   const hidden = (x: Sentence) => !!own && !own.has(x.n);
   const last = Math.max(...letter.flat().filter((s) => !hidden(s)).map((s) => s.n));
   return <>{letter.filter((p) => p.some((s) => !hidden(s))).map((p) => <p key={p[0].n}>{p.map((s, i) => {
     if (hidden(s)) return s.n > last || (i && hidden(p[i - 1])) ? null : <span key={s.n} class="gap" aria-hidden="true">[…] </span>;
     const text = s.n === mark ? <span class="key">{stretches(s).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</span> : s.t;
-    return s.n === point ? <span key={s.n}><span class="point">{text}</span> </span> : <span key={s.n}>{text} </span>;
+    return s.n === point ? <span key={s.n}><span class="point">{text}</span> </span> : <span key={s.n} class={base && !base.has(s.n) ? 'same unfolded' : undefined}>{text} </span>;
   })}</p>)}</>;
 }
