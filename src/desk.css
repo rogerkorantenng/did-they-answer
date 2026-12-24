@@ -70,9 +70,9 @@ html.on-desk {
 .on-desk .letter footer { padding: calc(2 * var(--u)) 0 calc(26 * var(--u)); } .doubted footer { visibility: hidden; }
 
 @media (hover: hover) and (min-width: 901px) {
-  .play > .desk:not(.told, .doubted) .letter:hover { transform: translateY(-9px) rotate(0deg) scale(1.012); }
-  .play > .desk:not(.told, .doubted) .letter:hover::after { opacity: .7; }
-  .play > .desk:not(.told, .doubted):has(.letter:hover) .letter:not(:hover) { filter: brightness(.74) sepia(.3) saturate(1.2); }
+  .play > .desk:not(.told, .doubted, .stamped) .letter:hover { transform: translateY(-9px) rotate(0deg) scale(1.012); }
+  .play > .desk:not(.told, .doubted, .stamped) .letter:hover::after { opacity: .7; }
+  .play > .desk:not(.told, .doubted, .stamped):has(.letter:hover) .letter:not(:hover) { filter: brightness(.74) sepia(.3) saturate(1.2); }
 }
 
 /* The stamp, on its pad */
@@ -105,7 +105,7 @@ html.on-desk {
 .on-desk .after { padding: 0; margin: calc(26 * var(--u)) 0 0; } .on-desk .after .btn { min-width: calc(250 * var(--u)); margin: 0; }
 .on-desk .after p { font-size: max(14px, calc(15 * var(--u))); color: var(--says-soft); margin-top: calc(14 * var(--u)); }
 
-.told .kept .text { color: #675e4e; transition: color .6s 1.6s; } .told .kept .key { color: var(--ink); }
+.told .kept .text { color: #675e4e; transition: color .6s .3s; } .told .kept .key { color: var(--ink); }
 
 /* The settling sentence on a torn strip */
 .on-desk .slip { position: relative; width: calc(536 * var(--u)); margin: calc(24 * var(--u)) 0 0; rotate: -.8deg; color: var(--ink); filter: drop-shadow(1px 2px 1px #0007) drop-shadow(10px 16px 16px #0009); }
@@ -115,26 +115,27 @@ html.on-desk {
 .on-desk .slip figcaption { position: relative; padding: 0 calc(32 * var(--u)) calc(20 * var(--u)); font: 500 max(13px, calc(14 * var(--u)))/1.4 var(--sans); color: var(--soft); }
 .on-desk .slip.none { color: var(--says); }
 
-/* Played once: the stamp lands, a beat, then the desk is rearranged. */
-.live .returned { animation: mark 1ms var(--hit) both !important; }
+/* Played once. While .stamped: the stamp comes down. Then .told: the desk is rearranged. */
+.stamped .returned { animation: mark 1ms var(--hit) both !important; }
 @keyframes mark { from { opacity: 0; } }
-.on-desk .live .back { animation: jolt .2s var(--hit), aside .7s 1.25s cubic-bezier(.5, 0, .15, 1) backwards; }
+.on-desk .play > .stamped .struck { animation: jolt .2s var(--hit); z-index: 2; }
 @keyframes jolt { 0%, 100% { transform: rotate(var(--turn)); } 25% { transform: translate(3px, 8px) rotate(calc(var(--turn) - .7deg)) scale(.988); } 60% { transform: translate(-1px, -2px) rotate(calc(var(--turn) + .25deg)); } }
-@keyframes aside { from { transform: rotate(var(--turn)); filter: none; } }
-.on-desk .live .kept { animation: aside .7s 1.3s cubic-bezier(.5, 0, .15, 1) backwards; }
-.on-desk .live mark { animation: draw 1s 2.1s linear both; }
+.stamped .letter { cursor: default; } .stamped .letter:not(.struck) { filter: brightness(.74) sepia(.3) saturate(1.2); } .stamped footer { visibility: hidden; }
+.on-desk .live.told .letter { animation: aside .62s cubic-bezier(.5, 0, .15, 1) backwards; }
+@keyframes aside { from { transform: rotate(var(--turn)); } }
+.on-desk .live.told mark { animation: draw .9s .75s linear both; }
 @keyframes draw { from { background-size: 0 86%; } to { background-size: 100% 86%; } }
-.live .by { animation: fade .3s 3s both; }
-.verdict.live h2 { animation: rise .5s 1.75s var(--out) both; } .verdict.live .turn { animation: fade .4s 2s both; }
+.live.told .by, .live.told header p { animation: fade .3s .6s both; }
+.verdict.live h2 { animation: rise .5s .3s var(--out) both; } .verdict.live .turn { animation: fade .4s .5s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes fade { from { opacity: 0; } }
-.live .slip { animation: lay .5s 2.05s var(--out) both; }
+.live .slip { animation: lay .5s .5s var(--out) both; }
 @keyframes lay { from { opacity: 0; transform: translate(50px, 60px) rotate(5deg) scale(1.12); } }
-.on-desk .live .slip mark { animation: draw .9s 2.5s linear both; }
-.verdict.live .after, .verdict.live > .quiet { animation: fade .4s 2.4s both; }
+.on-desk .live .slip mark { animation: draw .9s .95s linear both; }
+.verdict.live .after, .verdict.live > .quiet { animation: fade .3s .7s both; }
 
 /* Sheets are dealt on to the desk and swept off it. */
-.play > .desk:not(.told) .letter { animation: deal-in .42s cubic-bezier(.2, .9, .2, 1) backwards; } .play > .desk:not(.told) .side-B { animation-delay: .09s; }
+.play > .desk:not(.told, .stamped) .letter { animation: deal-in .42s cubic-bezier(.2, .9, .2, 1) backwards; } .play > .desk:not(.told) .side-B { animation-delay: .09s; }
 @keyframes deal-in { from { transform: translate(60vw, -70vh) rotate(16deg); } }
 .play .leaving .letter { transition: transform .3s cubic-bezier(.6, 0, .9, .5) !important; transform: translate(-90vw, 60vh) rotate(-14deg) !important; animation: none !important; } .play .leaving .side-B { transition-delay: .06s !important; }
 .prompt:not(.told) { animation: fade .4s .15s both; }
@@ -220,8 +221,10 @@ html.on-desk {
   .on-desk .told .letter { position: absolute; left: var(--m); right: calc(var(--m) + 8px); }
   .on-desk .told .back { transform: rotate(1.4deg); top: 234px; height: 232px; z-index: 1; } .on-desk .told .back .returned { width: 284px; top: 52%; }
   .on-desk .told .kept { transform: rotate(-.8deg); z-index: 2; top: 426px !important; left: calc(var(--m) + 8px); right: var(--m); max-height: calc(var(--tall) - 426px - 124px); }
-  .on-desk .live .kept { animation: deal .6s 1.35s var(--out) both; } @keyframes deal { from { transform: translateY(70vh) rotate(6deg); } }
-  .on-desk .live .back { animation: jolt .2s var(--hit); }
+  .on-desk .live.told .kept { animation: deal .6s .05s var(--out) both; } @keyframes deal { from { transform: translateY(70vh) rotate(6deg); } }
+  .on-desk .live.told .back { animation: strip .45s var(--out) both; } @keyframes strip { from { transform: translateY(32px) rotate(-.6deg); } }
+  .on-desk .play > .stamped .front { transform: rotate(-.6deg); --turn: -.6deg; }
+  .on-desk .stamped .returned { width: 300px; }
   .lesson { position: relative; inset: auto; display: block; padding: 78px var(--m) 40px; } .lesson h2 { font-size: 29px; margin-bottom: 8px; } .lesson .big b { font-size: 92px; } .lesson .lead > .big { font-size: 18px; gap: 16px; } .lesson .lead > p { font-size: 16.5px; } .lesson .pick > .btn, .lesson .pick > .btn-quiet { width: 100%; min-height: 56px; } .count-sheet { margin-top: 34px; padding: 26px 22px; font-size: 16px; } .count-sheet caption { font-size: 19px; } .count-sheet td b { font-size: 24px; }
   .on-desk .doubt { left: 16px; right: 16px; width: auto; top: 206px; padding: 22px 22px 26px; rotate: 1deg; } .on-desk .doubt h2 { font-size: 24px; } .on-desk .doubt blockquote { max-height: none; font-size: 17px; line-height: 1.4; }
 }
