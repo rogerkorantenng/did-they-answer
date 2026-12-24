@@ -244,7 +244,7 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
     const measure = () => {
       if (box.scrollHeight <= box.clientHeight + 1) return Infinity;
       const floor = box.getBoundingClientRect().top + (box.clientHeight - 44) * (box.getBoundingClientRect().height / box.offsetHeight);
-      const over = [...box.querySelectorAll<HTMLElement>('[data-n]')].find((s) => s.getBoundingClientRect().bottom > floor);
+      const all = [...box.querySelectorAll<HTMLElement>('[data-n]')], over = all.find((s) => s.getBoundingClientRect().bottom > floor) ?? all.at(-1);
       return over ? Number(over.dataset.n) : Infinity;
     };
     const f = () => setCut(measure());
@@ -261,7 +261,7 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
   // Bring the settling sentence into the sheet's own window before the pen reaches it.
   useLayoutEffect(() => {
     const box = text.current, m = box?.querySelector<HTMLElement>('.key');
-    if (box && m) box.scrollTo({ top: Math.max(0, m.offsetTop - box.clientHeight * .3), behavior: live && !calm() ? 'smooth' : 'auto' });
+    if (box && m) box.scrollTo({ top: Math.max(0, m.offsetTop - (box.clientHeight > 400 ? box.clientHeight * .3 : 4)), behavior: live && !calm() ? 'smooth' : 'auto' });
   }, [told]);
   const tap = (e: MouseEvent) => { if (!(e.target as Element).closest('button, a, summary') && !String(getSelection())) press?.(); };
   return (

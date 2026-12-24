@@ -187,17 +187,17 @@ html.on-desk {
   .on-desk .top nav.open { display: flex; flex-direction: column; position: fixed; inset: 0 0 auto; padding: 60px 24px 24px; color: var(--ink); background: url(/desk/paper.webp) 0 0 / 800px #f6eedc; box-shadow: 0 20px 60px #000c; }
   .on-desk .top nav.open a { font: 600 25px/56px var(--display); color: var(--ink); }
   .play { width: 100%; min-height: var(--tall); }
-  .prompt, .prompt.told { left: var(--m); right: var(--m); top: 62px; height: auto; }
+  .prompt, .prompt.told { left: var(--m); right: var(--m); top: 70px; height: auto; }
   .prompt h1 { white-space: normal; text-wrap: balance; font-size: 27px; line-height: 1.14; margin: 1px 0 5px; }
   .prompt .count { font-size: 14px; } .prompt .which { font-size: 19px; }
   .prompt.told .count { display: none; } .prompt.told h1 { font-size: 15px; line-height: 1.3; color: var(--says-soft); }
-  .tabs { position: absolute; left: var(--m); right: var(--m); top: 206px; display: flex; gap: 26px; }
+  .tabs { position: absolute; left: var(--m); right: var(--m); top: 214px; display: flex; gap: 26px; }
   .tabs button { font: 500 16px/48px var(--sans); color: var(--says-soft); background: none; border: 0; padding: 0; cursor: pointer; }
   .tabs button[aria-pressed=true] { color: var(--says); font-weight: 600; text-decoration: underline 2px var(--brass); text-underline-offset: 7px; }
   .on-desk body { background: url(/desk/scene/desk-phone.webp) 50% 0 / auto max(118dvh, 1000px) no-repeat #0a0d0a; }
-  .on-desk .play > .desk:not(.told) { display: grid; grid-template-columns: 1fr; padding: 0; top: 260px; left: var(--m); right: calc(var(--m) + 12px); }
+  .on-desk .play > .desk:not(.told) { display: grid; grid-template-columns: 1fr; padding: 0; top: 266px; left: var(--m); right: calc(var(--m) + 12px); }
   .on-desk .play > .desk.told { display: block; top: 0; padding: 0; }
-  .on-desk .letter { grid-area: 1 / 1; position: relative; left: 0; top: 0; width: auto; min-height: 0; max-height: calc(var(--tall) - 260px - 122px); padding: 20px 22px 0; transform-origin: 50% 50%; }
+  .on-desk .letter { grid-area: 1 / 1; position: relative; left: 0; top: 0; width: auto; min-height: 0; max-height: calc(var(--tall) - 266px - 122px); padding: 20px 22px 0; transform-origin: 50% 50%; }
   .on-desk .letter h2 { font-size: 20px; } .on-desk .letter header { margin-bottom: 8px; flex-wrap: wrap; } .on-desk .by { order: 3; width: 100%; font-size: 19px; margin-top: 2px; }
   .prompt.told h1 { white-space: normal; }
   .on-desk .front { z-index: 2; transform: rotate(-.6deg); }
@@ -208,7 +208,7 @@ html.on-desk {
   .corner { left: var(--m); top: calc(var(--tall) - 46px); gap: 24px; } .on-desk .corner .quiet { font-size: 14px; line-height: 44px; }
   .stamp, .pad { display: none; }
 
-  .on-desk .verdict { left: var(--m); right: var(--m); width: auto; top: 104px; }
+  .on-desk .verdict { left: var(--m); right: var(--m); width: auto; top: 112px; }
   .on-desk .verdict h2 { font-size: 20px; } .on-desk .verdict h2 span { font-size: 43px; }
   .on-desk .verdict .turn { font-size: 15.5px; margin-top: 4px; }
   .on-desk .verdict .slip:has(mark) { display: none; }
@@ -218,8 +218,8 @@ html.on-desk {
   .on-desk .verdict > .quiet { position: absolute; right: 0; top: calc(var(--tall) - 104px - 114px); line-height: 48px; }
   .prompt.told ~ .corner { display: none; }
   .on-desk .told .letter { position: absolute; left: var(--m); right: calc(var(--m) + 8px); }
-  .on-desk .told .back { transform: rotate(1.4deg); top: 226px; height: 236px; z-index: 1; } .on-desk .told .back .returned { width: 284px; top: 52%; }
-  .on-desk .told .kept { transform: rotate(-.8deg); z-index: 2; top: 420px !important; left: calc(var(--m) + 8px); right: var(--m); max-height: calc(var(--tall) - 420px - 124px); }
+  .on-desk .told .back { transform: rotate(1.4deg); top: 234px; height: 232px; z-index: 1; } .on-desk .told .back .returned { width: 284px; top: 52%; }
+  .on-desk .told .kept { transform: rotate(-.8deg); z-index: 2; top: 426px !important; left: calc(var(--m) + 8px); right: var(--m); max-height: calc(var(--tall) - 426px - 124px); }
   .on-desk .live .kept { animation: deal .6s 1.35s var(--out) both; } @keyframes deal { from { transform: translateY(70vh) rotate(6deg); } }
   .on-desk .live .back { animation: jolt .2s var(--hit); }
   .lesson { position: relative; inset: auto; display: block; padding: 78px var(--m) 40px; } .lesson h2 { font-size: 29px; margin-bottom: 8px; } .lesson .big b { font-size: 92px; } .lesson .lead > .big { font-size: 18px; gap: 16px; } .lesson .lead > p { font-size: 16.5px; } .lesson .pick > .btn, .lesson .pick > .btn-quiet { width: 100%; min-height: 56px; } .count-sheet { margin-top: 34px; padding: 26px 22px; font-size: 16px; } .count-sheet caption { font-size: 19px; } .count-sheet td b { font-size: 24px; }
