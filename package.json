@@ -2,8 +2,8 @@
   "name": "did-they-answer",
   "private": true,
   "version": "1.0.0",
-  "type": "module",
   "license": "MIT",
+  "type": "module",
   "engines": {
     "node": ">=22.18"
   },

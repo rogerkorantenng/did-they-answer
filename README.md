@@ -53,4 +53,6 @@ python3 -I pipeline/constituencies.py PETITION_JSON_DIR
 python3 -I pipeline/patterns.py
 ```
 
-Each script says at the top what its folder must hold. Sources and licences: `data/SOURCES.md`. Code: MIT.
+Each script says at the top what its folder must hold. Sources: `data/SOURCES.md`.
+
+The code is under the MIT licence (`LICENSE`). The petitions data (Open Government Licence v3.0), the fonts and the textures keep their own licences, listed in `CREDITS.md`.

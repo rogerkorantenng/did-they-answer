@@ -36,4 +36,4 @@ MPs asked for a more direct reply; second reply 0.8 to 1.25 times the length of 
 5. Browser test, fixes, write-up.
 
 ## Look
-A brown envelope: security print, a clear window holding the request, two white letters, a returned-post mark. Yellow marks new words, a green underline marks what the AI picked. The one bold moment is the mark landing on the letter.
+A green leather desk under a lamp, with two real letters, an ink pad and a rubber stamp. You are the person who has to decide which letter goes back. The one bold moment is the stamp coming down on the letter MPs returned. Yellow highlighter marks the words the second letter adds, a pen underline marks what Claude picked, and red ink belongs to the MPs' ruling only. Fonts, pictures and surfaces are listed in `CREDITS.md`.
