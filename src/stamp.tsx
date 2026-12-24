@@ -13,7 +13,7 @@ export function loadFilm() {
 
 export const Stamp = () => <>
   <img class="pad" src="/desk/scene/pad.webp" alt="" />
-  <div class="stamp" aria-hidden="true"><img src="/desk/scene/stamp-rest.webp" alt="" /></div>
+  <div class="stamp" aria-hidden="true"><img src="/desk/scene/stamp-fly.webp" alt="" /></div>
   <canvas class="press" width="840" height="960" aria-hidden="true" />
 </>;
 
@@ -44,9 +44,14 @@ export function bringDown(scene: HTMLElement) {
   const pen = press.getContext('2d')!, began = performance.now(), away = FLY + FRAMES * STEP;
   if (stamp.offsetWidth) {
     const [x, y] = foot(scene), u = unit(scene), over = `translate(${mx + 27 * k - x}px, ${my - 128 * k - y}px) scale(${(1.47 * k) / u})`;
-    stamp.animate([
+    const ready = film.length === FRAMES && film.every((f) => f.complete && f.naturalWidth);
+    const down = `translate(${mx - x}px, ${my - y}px) scale(${(1.3 * k) / u})`, t = (ms: number) => ms / away;
+    (ready ? stamp.animate([
       { offset: 0, transform: start, opacity: 1, easing: 'cubic-bezier(.35,0,.3,1)' }, { offset: .97, transform: over, opacity: 1 }, { offset: 1, transform: over, opacity: 0 },
-    ], { duration: FLY + 20, fill: 'forwards' }).id = 'out';
+    ], { duration: FLY + 20, fill: 'forwards' }) : stamp.animate([ // the film did not load: the resting picture does the work
+      { offset: 0, transform: start, easing: 'cubic-bezier(.35,0,.3,1)' }, { offset: t(FLY), transform: over, easing: 'cubic-bezier(.7,0,1,1)' },
+      { offset: t(HIT), transform: down }, { offset: t(HIT + 110), transform: down, easing: 'ease-out' }, { offset: 1, transform: over },
+    ], { duration: away, fill: 'forwards' })).id = 'out';
     stamp.animate([{ transform: over, opacity: 1, easing: 'cubic-bezier(.4,0,.2,1)' }, { transform: 'none', opacity: 1 }], { duration: BACK, delay: away }).onfinish = () => {
       stamp.getAnimations().forEach((a) => a.id === 'out' && a.cancel()); stamp.style.transition = '';
     };
