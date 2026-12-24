@@ -211,8 +211,9 @@ async function sizes() {
         if (id === 632748) await shot(page, `note-${w}`);
         await page.click(`.doubt button:text-is("Switch to ${pick}")`); await page.waitForSelector('.verdict'); await page.waitForTimeout(400);
         same(await pressable(page, '.after .btn'), true, where, 'the button after the ruling');
-        const v = await page.$eval('.verdict h2', (x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && x.checkVisibility({ opacityProperty: true, visibilityProperty: true }); }); ok(v, where, 'the ruling does not show');
-        const hit = await page.evaluate(() => { const box = (s) => document.querySelector(s)?.getBoundingClientRect(), a = box('.slip'), b = box('.after'), c = box('.verdict h2'); const over = (x, y) => x && y && Math.min(x.right, y.right) - Math.max(x.left, y.left) > 4 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 4; return [over(a, b) && 'the strip covers the button', over(a, c) && 'the strip covers the ruling'].filter(Boolean).join(); });
+        ok(await page.waitForFunction(() => { const x = document.querySelector('.verdict h2'), r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && x.checkVisibility({ opacityProperty: true, visibilityProperty: true }); }, null, { timeout: 4000 }).catch(() => null), where, 'the ruling does not show');
+        same(await pressable(page, '.verdict > .quiet'), true, where, 'How do we know?');
+        const hit = await page.evaluate(() => { const box = (s) => document.querySelector(s)?.getBoundingClientRect(), a = box('.slip'), b = box('.after .btn'), c = box('.verdict h2'), q = box('.verdict > .quiet'); const over = (x, y) => x && y && Math.min(x.right, y.right) - Math.max(x.left, y.left) > 4 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 4; return [over(a, b) && 'the strip covers the button', over(a, c) && 'the strip covers the ruling', over(q, b) && 'How do we know? lies on the button'].filter(Boolean).join(); });
         ok(!hit, where, hit); if (id === 632748) await shot(page, `ruling-${w}`);
         await noSideways(page, where);
       } catch (e) { ok(false, where, String(e).split('\n')[0]); }
@@ -372,7 +373,7 @@ const readable2 = (page, where, path) => (path === '/pair/999' ? faint(page).the
 async function keyboard() {
   const page = await open(1360, 850), where = 'keyboard';
   await pretendLive(page);
-  const at = () => page.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e), b = e.getBoundingClientRect(); return { what: `${e.tagName} ${e.textContent.trim().slice(0, 40)}`, ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, seen: b.bottom > 0 && b.top < innerHeight && b.width > 0 }; });
+  const at = () => page.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e), b = e.getBoundingClientRect(); return { what: `${e.tagName} ${e.textContent.trim().slice(0, 40)}`, ring: [s, getComputedStyle(e, '::after')].some((x) => x.outlineStyle !== 'none' && parseFloat(x.outlineWidth) >= 2), seen: b.bottom > 0 && b.top < innerHeight && b.width > 0 }; });
   const tabTo = async (text, max = 40) => {
     for (let i = 0; i < max; i++) {
       await page.keyboard.press('Tab'); const a = await at();
