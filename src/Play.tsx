@@ -31,12 +31,13 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   const [live, setLive] = useState(false); // the stamp is played once, when the visitor settles
   const [front, setFront] = useState<Side>('A'); // the letter on top of the pile on a phone
   const [leaving, setLeaving] = useState(false);
+  const [learning, setLearning] = useState(false); // the counts, after the third petition and at the end
   const narrow = useNarrow();
 
   const fetchPair = () => {
     setFailed(false); setPair(null);
     let live = true;
-    getPair(id).then((p) => { if (live) { setPair(p); setGuess(only === undefined ? guesses.get(id) ?? null : null); setFirst(null); setLive(false); setFront('A'); } }, () => live && setFailed(true));
+    getPair(id).then((p) => { if (live) { setPair(p); setGuess(only === undefined ? guesses.get(id) ?? null : null); setFirst(null); setLive(false); setLearning(false); setFront('A'); } }, () => live && setFailed(true));
     return () => { live = false; };
   };
   useEffect(fetchPair, [id]);
@@ -45,6 +46,10 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   useEffect(() => { if (pair?.id === id && moved.current) { moved.current = false; top.current?.focus({ preventScroll: true }); } }, [pair, id]);
   useEffect(() => { if (pair && only) document.title = `${pair.request} | Did they answer?`; }, [pair, only]);
 
+  // One line for the title and one type size for both letters: the largest that fits.
+  const [fonts, setFonts] = useState(0);
+  useEffect(() => { document.fonts.ready.then(() => setFonts(1)); const f = () => setFonts((n) => n + 1); addEventListener('resize', f); return () => removeEventListener('resize', f); }, []);
+  useLayoutEffect(() => { fit(top.current, scene.current, narrow); }, [pair, guess, narrow, fonts, learning]);
   useLayoutEffect(() => { if (live && guess && scene.current) bringDown(scene.current); }, [live, guess]);
 
   if (failed) return <Alone><p>This petition did not load.</p><button class="btn" onClick={fetchPair}>Try again</button></Alone>;
@@ -74,17 +79,22 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   const again = () => {
     index.round.forEach((i) => guesses.delete(i));
     tally = { seen: 0, you: 0, ai: 0, shorter: 0 };
-    moved.current = true; place = 0; setGuess(null); setFirst(null); setAt(0); scrollTo(0, 0);
+    setLearning(false); moved.current = true; place = 0; setGuess(null); setFirst(null); setAt(0); scrollTo(0, 0);
   };
 
   const last = only !== undefined || at >= index.round.length - 1;
   const lesson = guess && only === undefined && (at === LESSON_AT || last);
   const button = (s: Side) => <button key={s} class="choice" disabled={!!first} onClick={() => choose(s)}>{s} was sent back</button>;
+  if (lesson && learning) return (
+    <article class="play"><Lesson>
+      {last ? <><button class="btn-quiet" onClick={again}>Play the round again</button><a class="quiet" href="/find" onClick={go}>Find another petition</a><a class="quiet" href="/record" onClick={go}>See the AI’s full record</a></> : <button class="btn-quiet" onClick={next}>Next petition</button>}
+    </Lesson></article>
+  );
   return (
     <article class="play">
       <section class={`prompt${guess ? ' told' : ''}`}>
         <p class="count">{num(pair.signatures)} people asked:</p>
-        <h1 ref={top} tabIndex={-1} style={`--len: ${pair.request.length}`}>{pair.request}</h1>
+        <h1 ref={top} tabIndex={-1}>{pair.request}</h1>
         {!guess && <p class="which" id="q">Two replies. MPs sent one back. Which?</p>}
       </section>
 
@@ -100,7 +110,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
 
       {guess && <Verdict pair={pair} guess={guess} first={first} box={verdict} live={live}>
         <div class="after">
-          {last
+          {lesson ? <button class="btn" onClick={() => { setLeaving(true); setTimeout(() => { setLeaving(false); setLearning(true); scrollTo(0, 0); }, calm() ? 0 : 330); }}>See what they left out</button> : last
             ? (only === undefined ? <button class="btn" onClick={again}>Play the round again</button> : <a class="btn" href="/find" onClick={go}>Find another petition</a>)
             : <button class="btn" onClick={next}>Next petition</button>}
           {only === undefined && tally.seen > 0 && <p>So far: you {tally.you} of {tally.seen}, the AI {tally.ai} of {tally.seen}</p>}
@@ -114,7 +124,6 @@ export function Play({ index, only }: { index: Index; only?: number }) {
         {pair.background && <Note label="Why they asked" title="Why they asked"><p>{pair.background}</p></Note>}
         <About />
       </div>
-      {lesson && <Lesson />}
     </article>
   );
 }
@@ -132,21 +141,30 @@ function Doubt({ pair, first, settle, box }: { pair: Pair; first: Side; settle: 
   );
 }
 
-function Lesson() {
+function Lesson({ children }: { children: ComponentChildren }) {
   const p = patterns, rows: [string, { first: number; second: number }][] = [
-    ['“recognises”, “understands” or similar', p.understands], ['“committed to” or “commitment”', p.committed],
-    ['a sum in millions or billions', p.money], ['wording such as “will not” or “no plans”', p.refusal],
+    ['wording such as “will not” or “no plans”', p.refusal], ['“recognises”, “understands” or similar', p.understands],
+    ['“committed to” or “commitment”', p.committed], ['a sum in millions or billions', p.money],
   ];
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => box.current?.focus({ preventScroll: true }), []);
   return (
-    <section class="lesson">
-      <h2>What the letters MPs sent back left out</h2>
-      <p>We counted some common wording in all {p.pairs} petitions. Sympathy, promises and spending are about as common in both letters. “Will not” and “no plans” are not.</p>
-      <table>
-        <thead><tr><th scope="col">Letters that contain</th><th scope="col">Sent back</th><th scope="col">Second reply</th></tr></thead>
-        <tbody>{rows.map(([t, n]) => <tr key={t}><th scope="row">{t}</th><td data-l="Sent back">{n.first}</td><td data-l="Second reply">{n.second}</td></tr>)}</tbody>
-      </table>
-      <p>So when a letter reaches you, look for the sentence that says what will or will not happen. If it is not there, ask again.</p>
-      <p><a class="btn" href="/your-letter" onClick={go}>Bring your own letter</a></p>
+    <section class="lesson" ref={box} tabIndex={-1} aria-labelledby="lesson">
+      <div class="lead">
+        <h2 id="lesson">What the letters MPs sent back left out</h2>
+        <p class="big"><b>{p.refusal.first}</b><span>letters MPs sent back say “will not”, “no plans” or similar</span></p>
+        <p class="big gold"><b>{p.refusal.second}</b><span>second replies do</span></p>
+        <p>So when a letter reaches you, look for the sentence that says what will or will not happen. If it is not there, ask again.</p>
+        <div class="pick"><a class="btn" href="/your-letter" onClick={go}>Bring your own letter</a>{children}</div>
+      </div>
+      <div class="paper count-sheet">
+        <table>
+          <caption>We counted some common wording in all {p.pairs} petitions.</caption>
+          <thead><tr><th scope="col">Letters that contain</th><th scope="col">Sent back</th><th scope="col">Second reply</th></tr></thead>
+          <tbody>{rows.map(([t, n]) => <tr key={t}><th scope="row">{t}</th>{[n.first, n.second].map((v, i) => <td key={i} data-l={i ? 'Second reply' : 'Sent back'}><b>{v}</b><i style={`--v: ${v / p.pairs}`} /></td>)}</tr>)}</tbody>
+        </table>
+        <p>Sympathy, promises and spending are about as common in both letters. “Will not” and “no plans” are not.</p>
+      </div>
     </section>
   );
 }
@@ -187,6 +205,19 @@ function Strip({ pair }: { pair: Pair }) {
 }
 
 
+function fit(title: HTMLElement | null, desk: HTMLElement | null, narrow: boolean) {
+  if (title) { title.style.setProperty('--fit', '1'); const over = title.scrollWidth / title.clientWidth; if (over > 1) title.style.setProperty('--fit', String(.995 / over)); }
+  if (!desk || desk.classList.contains('told')) return;
+  desk.classList.add('measuring');
+  const boxes = [...desk.querySelectorAll<HTMLElement>('.text')];
+  for (const size of narrow ? [19, 18, 17, 16] : [21.5, 20.5, 19.5, 18.5, 17.5, 16.5, 16]) {
+    desk.style.setProperty('--type', String(size));
+    if (boxes.every((b) => b.scrollHeight <= b.clientHeight + 1)) break;
+  }
+  desk.dispatchEvent(new Event('fitted'));
+  desk.classList.remove('measuring');
+}
+
 /** Sentences to show first. The rest are the same in both letters and stay folded away. */
 function shown(pair: Pair, letter: Letter, point?: number): Set<number> | null {
   const all = letter.flat();
@@ -206,8 +237,21 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
   const key = told && !sentBack ? pair.key?.n : undefined;
   const keep = shown(pair, letter, point);
   const own = open ? null : keep;
-  const rest = keep ? letter.flat().filter((s) => !keep.has(s.n)) : [];
-  const size = letter.flat().filter((s) => !own || own.has(s.n)).reduce((n, s) => n + s.t.length, 0);
+  // A letter too long for its sheet stops at the end of a sentence.
+  const [cut, setCut] = useState(Infinity);
+  useLayoutEffect(() => {
+    const box = text.current!, desk = box.closest('.desk')!;
+    const measure = () => {
+      if (box.scrollHeight <= box.clientHeight + 1) return Infinity;
+      const floor = box.getBoundingClientRect().top + (box.clientHeight - 58) * (box.getBoundingClientRect().height / box.offsetHeight);
+      const over = [...box.querySelectorAll<HTMLElement>('[data-n]')].find((s) => s.getBoundingClientRect().bottom > floor);
+      return over ? Number(over.dataset.n) : Infinity;
+    };
+    const f = () => setCut(measure());
+    desk.addEventListener('fitted', f); return () => desk.removeEventListener('fitted', f);
+  }, []);
+  const stop = told || open ? Infinity : cut;
+  const rest = letter.flat().filter((s) => (keep && !keep.has(s.n)) || s.n >= cut && !told);
   // Once the ruling is in there is room for the whole of a short letter that answered.
   useEffect(() => {
     if (!told || sentBack || letter.flat().reduce((n, s) => n + s.t.length, 0) > 1250 || matchMedia('(max-width: 900px)').matches) return;
@@ -227,9 +271,9 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
         {told && <p>{back ? 'The first reply' : 'The second reply'}</p>}
         {point !== undefined && <small class="by">underlined by Claude Haiku</small>}
       </header>
-      <div class={`text ${size < 520 ? 'large' : size < 900 ? 'middle' : 'small-type'}`} ref={text} tabIndex={0} role="group" aria-label={`Text of letter ${side}`}>
-        <Paras letter={letter} own={own} base={keep} mark={key} point={point} />
-        {rest.length > 0 && <p class="fold"><button class="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Fold away what is the same' : `${rest.length} more ${rest.length === 1 ? 'sentence' : 'sentences'}, the same in both`}</button></p>}
+      <div class="text" ref={text} tabIndex={0} role="group" aria-label={`Text of letter ${side}`}>
+        <Paras letter={letter} own={own} stop={stop} base={keep} mark={key} point={point} />
+        {rest.length > 0 && <p class="fold"><button class="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? rest.every((s) => s.same) ? 'Fold away what is the same' : 'Show less' : `${rest.length} more ${rest.length === 1 ? 'sentence' : 'sentences'}${rest.every((s) => s.same) ? ', the same in both' : ''}`}</button></p>}
       </div>
       {back && <SentBack />}
       {foot && <footer>{foot}</footer>}
@@ -237,12 +281,12 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
   );
 }
 
-function Paras({ letter, own, base, mark, point }: { letter: Letter; own: Set<number> | null; base: Set<number> | null; mark?: number; point?: number }) {
+function Paras({ letter, own, stop, base, mark, point }: { stop: number; letter: Letter; own: Set<number> | null; base: Set<number> | null; mark?: number; point?: number }) {
   const hidden = (x: Sentence) => !!own && !own.has(x.n);
   const last = Math.max(...letter.flat().filter((s) => !hidden(s)).map((s) => s.n));
   return <>{letter.filter((p) => p.some((s) => !hidden(s))).map((p) => <p key={p[0].n}>{p.map((s, i) => {
     if (hidden(s)) return s.n > last || (i && hidden(p[i - 1])) ? null : <span key={s.n} class="gap" aria-hidden="true">[…] </span>;
     const text = s.n === mark ? <span class="key">{stretches(s).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</span> : s.t;
-    return s.n === point ? <span key={s.n}><span class="point">{text}</span> </span> : <span key={s.n} class={base && !base.has(s.n) ? 'same unfolded' : undefined}>{text} </span>;
+    return s.n === point ? <span key={s.n} data-n={s.n} class={s.n >= stop ? 'beyond' : undefined}><span class="point">{text}</span> </span> : <span key={s.n} data-n={s.n} class={s.n >= stop ? 'beyond' : base && !base.has(s.n) ? 'same unfolded' : undefined}>{text} </span>;
   })}</p>)}</>;
 }
