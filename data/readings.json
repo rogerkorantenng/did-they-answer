@@ -1,0 +1,3316 @@
+[
+{
+"id": 300019,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+2,
+12
+],
+"B": [
+5,
+7
+]
+},
+"best": [
+5
+]
+},
+"right": true
+},
+{
+"id": 300025,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 75,
+"answers": {
+"A": [
+7,
+10,
+12
+],
+"B": [
+7,
+10
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 300032,
+"sentBack": "B",
+"reading": {
+"pick": "A",
+"sure": 55,
+"answers": {
+"A": [
+2,
+3
+],
+"B": [
+3,
+4
+]
+},
+"best": [
+3
+]
+},
+"right": false
+},
+{
+"id": 300050,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+4,
+19
+],
+"B": [
+26
+]
+},
+"best": [
+26
+]
+},
+"right": true
+},
+{
+"id": 300105,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 60,
+"answers": {
+"A": [
+7,
+8
+],
+"B": [
+9,
+14,
+19
+]
+},
+"best": [
+19
+]
+},
+"right": true
+},
+{
+"id": 300122,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+4,
+14,
+15
+],
+"B": [
+6,
+9,
+10
+]
+},
+"best": [
+14
+]
+},
+"right": true
+},
+{
+"id": 300239,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+23
+],
+"B": [
+6,
+7
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 300257,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 88,
+"answers": {
+"A": [
+14
+],
+"B": [
+1,
+2
+]
+},
+"best": [
+2
+]
+},
+"right": true
+},
+{
+"id": 300297,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 85,
+"answers": {
+"A": [
+1,
+3
+],
+"B": [
+1,
+2
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 300535,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 65,
+"answers": {
+"A": [
+7,
+16,
+17
+],
+"B": [
+5,
+8,
+16
+]
+},
+"best": [
+5
+]
+},
+"right": true
+},
+{
+"id": 300705,
+"sentBack": "B",
+"reading": {
+"pick": "A",
+"sure": 55,
+"answers": {
+"A": [
+13,
+21,
+33
+],
+"B": []
+},
+"best": []
+},
+"right": false
+},
+{
+"id": 301422,
+"sentBack": "A",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+19,
+22
+],
+"B": [
+12,
+19
+]
+},
+"best": [
+22
+]
+},
+"right": false
+},
+{
+"id": 301461,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 60,
+"answers": {
+"A": [
+5,
+14
+],
+"B": [
+5,
+10
+]
+},
+"best": [
+5
+]
+},
+"right": true
+},
+{
+"id": 301696,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 70,
+"answers": {
+"A": [
+1,
+7
+],
+"B": [
+3,
+4
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 302256,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+1,
+2,
+6
+],
+"B": [
+24,
+25
+]
+},
+"best": [
+24
+]
+},
+"right": true
+},
+{
+"id": 302576,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 85,
+"answers": {
+"A": [
+3,
+4
+],
+"B": [
+9,
+10
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 304397,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 65,
+"answers": {
+"A": [
+3,
+8,
+9
+],
+"B": [
+2,
+8,
+13
+]
+},
+"best": [
+13
+]
+},
+"right": true
+},
+{
+"id": 304855,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+3,
+10,
+21
+],
+"B": [
+5,
+24,
+26
+]
+},
+"best": [
+26
+]
+},
+"right": true
+},
+{
+"id": 306054,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 85,
+"answers": {
+"A": [
+16,
+17
+],
+"B": [
+17
+]
+},
+"best": [
+16
+]
+},
+"right": true
+},
+{
+"id": 307215,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+5
+],
+"B": [
+12,
+13
+]
+},
+"best": [
+13
+]
+},
+"right": true
+},
+{
+"id": 310515,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 60,
+"answers": {
+"A": [
+3,
+5,
+8
+],
+"B": [
+23,
+25,
+26
+]
+},
+"best": [
+5
+]
+},
+"right": true
+},
+{
+"id": 310695,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 60,
+"answers": {
+"A": [
+2,
+4,
+9
+],
+"B": [
+4,
+8,
+10
+]
+},
+"best": [
+8
+]
+},
+"right": true
+},
+{
+"id": 318206,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+23,
+24
+],
+"B": [
+1,
+3
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 318654,
+"sentBack": "B",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+1
+],
+"B": [
+1
+]
+},
+"best": [
+1
+]
+},
+"right": false
+},
+{
+"id": 319899,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 70,
+"answers": {
+"A": [
+11
+],
+"B": [
+11
+]
+},
+"best": [
+11
+]
+},
+"right": true
+},
+{
+"id": 320329,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+12,
+15
+],
+"B": [
+5,
+6
+]
+},
+"best": [
+12
+]
+},
+"right": true
+},
+{
+"id": 320772,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+3,
+8
+],
+"B": [
+8,
+9,
+13
+]
+},
+"best": [
+9
+]
+},
+"right": true
+},
+{
+"id": 321970,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 60,
+"answers": {
+"A": [
+1,
+2
+],
+"B": [
+6,
+7
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 323286,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 60,
+"answers": {
+"A": [
+2,
+7
+],
+"B": [
+4
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 323808,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+3
+],
+"B": [
+9,
+10
+]
+},
+"best": [
+3
+]
+},
+"right": true
+},
+{
+"id": 323867,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 70,
+"answers": {
+"A": [
+2,
+19
+],
+"B": [
+14
+]
+},
+"best": [
+19
+]
+},
+"right": true
+},
+{
+"id": 323961,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 90,
+"answers": {
+"A": [
+9,
+12,
+25
+],
+"B": [
+1,
+9,
+12
+]
+},
+"best": [
+25
+]
+},
+"right": true
+},
+{
+"id": 324092,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 70,
+"answers": {
+"A": [
+1,
+3
+],
+"B": [
+1
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 324208,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+7,
+9
+],
+"B": [
+11,
+12
+]
+},
+"best": [
+9
+]
+},
+"right": true
+},
+{
+"id": 324879,
+"sentBack": "A",
+"reading": {
+"pick": "B",
+"sure": 60,
+"answers": {
+"A": [
+20,
+21,
+24
+],
+"B": [
+17,
+21
+]
+},
+"best": [
+24
+]
+},
+"right": false
+},
+{
+"id": 326261,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+10,
+11
+],
+"B": [
+10
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 326850,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 90,
+"answers": {
+"A": [
+1,
+13
+],
+"B": [
+1
+]
+},
+"best": [
+13
+]
+},
+"right": true
+},
+{
+"id": 328408,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 58,
+"answers": {
+"A": [
+6,
+8
+],
+"B": [
+6,
+9
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 329500,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 55,
+"answers": {
+"A": [
+2,
+4,
+9
+],
+"B": [
+2,
+3,
+8
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 330298,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+2,
+4,
+20
+],
+"B": [
+10,
+11
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 330333,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 95,
+"answers": {
+"A": [
+12,
+14
+],
+"B": []
+},
+"best": [
+12
+]
+},
+"right": true
+},
+{
+"id": 331930,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 55,
+"answers": {
+"A": [
+4,
+5
+],
+"B": [
+5,
+6,
+7
+]
+},
+"best": []
+},
+"right": true
+},
+{
+"id": 332059,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+17
+],
+"B": []
+},
+"best": [
+17
+]
+},
+"right": true
+},
+{
+"id": 332280,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+23,
+30
+],
+"B": [
+26
+]
+},
+"best": [
+26
+]
+},
+"right": true
+},
+{
+"id": 333864,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+11,
+12
+],
+"B": [
+7
+]
+},
+"best": [
+11
+]
+},
+"right": true
+},
+{
+"id": 333932,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 75,
+"answers": {
+"A": [
+22
+],
+"B": [
+29,
+31
+]
+},
+"best": [
+31
+]
+},
+"right": true
+},
+{
+"id": 549607,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 60,
+"answers": {
+"A": [
+5
+],
+"B": [
+5,
+6
+]
+},
+"best": [
+5
+]
+},
+"right": true
+},
+{
+"id": 552054,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 90,
+"answers": {
+"A": [
+3,
+4
+],
+"B": [
+6,
+26
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 552754,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 85,
+"answers": {
+"A": [
+12
+],
+"B": [
+8
+]
+},
+"best": [
+12
+]
+},
+"right": true
+},
+{
+"id": 553192,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 95,
+"answers": {
+"A": [
+2,
+3
+],
+"B": [
+2,
+12
+]
+},
+"best": [
+12
+]
+},
+"right": true
+},
+{
+"id": 553285,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 60,
+"answers": {
+"A": [
+21,
+23
+],
+"B": [
+17,
+19
+]
+},
+"best": [
+8
+]
+},
+"right": true
+},
+{
+"id": 554400,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 60,
+"answers": {
+"A": [
+3,
+4,
+9
+],
+"B": [
+4,
+9
+]
+},
+"best": [
+3
+]
+},
+"right": true
+},
+{
+"id": 560065,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 65,
+"answers": {
+"A": [
+10,
+11,
+19
+],
+"B": [
+8,
+9
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 560735,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+4
+],
+"B": [
+1,
+2
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 561476,
+"sentBack": "B",
+"reading": {
+"pick": "A",
+"sure": 55,
+"answers": {
+"A": [
+8,
+9
+],
+"B": [
+1,
+9
+]
+},
+"best": []
+},
+"right": false
+},
+{
+"id": 561831,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+4,
+6
+],
+"B": [
+19
+]
+},
+"best": [
+19
+]
+},
+"right": true
+},
+{
+"id": 561884,
+"sentBack": "B",
+"reading": {
+"pick": "A",
+"sure": 55,
+"answers": {
+"A": [
+14,
+15
+],
+"B": [
+14,
+15
+]
+},
+"best": [
+16
+]
+},
+"right": false
+},
+{
+"id": 562729,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 55,
+"answers": {
+"A": [
+5,
+12
+],
+"B": [
+5,
+12
+]
+},
+"best": [
+5
+]
+},
+"right": true
+},
+{
+"id": 562838,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 88,
+"answers": {
+"A": [],
+"B": [
+2,
+3
+]
+},
+"best": [
+2
+]
+},
+"right": true
+},
+{
+"id": 563199,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 60,
+"answers": {
+"A": [
+8,
+12,
+16
+],
+"B": [
+10,
+12,
+15
+]
+},
+"best": [
+8
+]
+},
+"right": true
+},
+{
+"id": 564155,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+12,
+13,
+16
+],
+"B": [
+15,
+16,
+18
+]
+},
+"best": [
+13
+]
+},
+"right": true
+},
+{
+"id": 565074,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+7,
+9,
+15
+],
+"B": [
+8
+]
+},
+"best": [
+8
+]
+},
+"right": true
+},
+{
+"id": 566217,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 65,
+"answers": {
+"A": [
+11
+],
+"B": [
+12,
+14
+]
+},
+"best": [
+11
+]
+},
+"right": true
+},
+{
+"id": 567492,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+8,
+10,
+11
+],
+"B": [
+6,
+11
+]
+},
+"best": [
+11
+]
+},
+"right": true
+},
+{
+"id": 574455,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 65,
+"answers": {
+"A": [
+5,
+11
+],
+"B": [
+4,
+6
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 574782,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+17,
+18
+],
+"B": [
+1
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 577013,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [],
+"B": [
+12,
+13
+]
+},
+"best": [
+13
+]
+},
+"right": true
+},
+{
+"id": 577443,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 65,
+"answers": {
+"A": [
+5,
+10
+],
+"B": [
+4
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 577718,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+13,
+17,
+18
+],
+"B": [
+12,
+16,
+17
+]
+},
+"best": [
+13
+]
+},
+"right": true
+},
+{
+"id": 578416,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 85,
+"answers": {
+"A": [
+26,
+27
+],
+"B": [
+20
+]
+},
+"best": [
+27
+]
+},
+"right": true
+},
+{
+"id": 580431,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+8,
+10
+],
+"B": [
+7,
+10
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 582702,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+1,
+22
+],
+"B": [
+32
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 584224,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 75,
+"answers": {
+"A": [
+18
+],
+"B": [
+18,
+19
+]
+},
+"best": [
+19
+]
+},
+"right": true
+},
+{
+"id": 586188,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+7,
+8
+],
+"B": [
+15
+]
+},
+"best": [
+15
+]
+},
+"right": true
+},
+{
+"id": 587185,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 88,
+"answers": {
+"A": [],
+"B": [
+2,
+31
+]
+},
+"best": [
+31
+]
+},
+"right": true
+},
+{
+"id": 587212,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 90,
+"answers": {
+"A": [],
+"B": [
+21
+]
+},
+"best": [
+21
+]
+},
+"right": true
+},
+{
+"id": 587506,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+9,
+10
+],
+"B": [
+1,
+12
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 587701,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+12,
+20
+],
+"B": [
+1,
+2
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 590390,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+2,
+21,
+22
+],
+"B": [
+8,
+9,
+11
+]
+},
+"best": [
+22
+]
+},
+"right": true
+},
+{
+"id": 590454,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 55,
+"answers": {
+"A": [
+3,
+8,
+12
+],
+"B": [
+2,
+8,
+9
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 592813,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 60,
+"answers": {
+"A": [
+9,
+10,
+12
+],
+"B": [
+9,
+10
+]
+},
+"best": [
+12
+]
+},
+"right": true
+},
+{
+"id": 594272,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+9,
+28
+],
+"B": [
+1,
+3,
+7
+]
+},
+"best": [
+3
+]
+},
+"right": true
+},
+{
+"id": 600577,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+5,
+6
+],
+"B": [
+3,
+17
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 603979,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+14,
+15
+],
+"B": [
+5,
+6
+]
+},
+"best": [
+15
+]
+},
+"right": true
+},
+{
+"id": 606899,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+23,
+24
+],
+"B": [
+1,
+2
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 608745,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+4,
+10
+],
+"B": [
+10,
+15
+]
+},
+"best": [
+15
+]
+},
+"right": true
+},
+{
+"id": 608931,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+16,
+18,
+22
+],
+"B": [
+25,
+26
+]
+},
+"best": [
+25
+]
+},
+"right": true
+},
+{
+"id": 610300,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 65,
+"answers": {
+"A": [
+6,
+7
+],
+"B": [
+11
+]
+},
+"best": [
+7
+]
+},
+"right": true
+},
+{
+"id": 610936,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 55,
+"answers": {
+"A": [
+2,
+4,
+5
+],
+"B": [
+10,
+12,
+13
+]
+},
+"best": []
+},
+"right": true
+},
+{
+"id": 614869,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 65,
+"answers": {
+"A": [
+9,
+11
+],
+"B": []
+},
+"best": [
+9
+]
+},
+"right": true
+},
+{
+"id": 617939,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 90,
+"answers": {
+"A": [
+2
+],
+"B": [
+27
+]
+},
+"best": [
+27
+]
+},
+"right": true
+},
+{
+"id": 618456,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+5,
+9
+],
+"B": [
+5
+]
+},
+"best": [
+9
+]
+},
+"right": true
+},
+{
+"id": 619190,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+8,
+9
+],
+"B": [
+10
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 619615,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 62,
+"answers": {
+"A": [
+3,
+10
+],
+"B": [
+11,
+12
+]
+},
+"best": [
+12
+]
+},
+"right": true
+},
+{
+"id": 620962,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+6,
+7
+],
+"B": [
+4,
+9
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 622806,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 65,
+"answers": {
+"A": [
+4,
+5
+],
+"B": [
+8,
+10
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 623900,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+1,
+4
+],
+"B": [
+2
+]
+},
+"best": [
+2
+]
+},
+"right": true
+},
+{
+"id": 624406,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 85,
+"answers": {
+"A": [
+1,
+2
+],
+"B": [
+1
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 624876,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 65,
+"answers": {
+"A": [
+4,
+5
+],
+"B": [
+4,
+5
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 628746,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 60,
+"answers": {
+"A": [
+3,
+4
+],
+"B": [
+3,
+4,
+5
+]
+},
+"best": [
+3
+]
+},
+"right": true
+},
+{
+"id": 631763,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 70,
+"answers": {
+"A": [
+2
+],
+"B": [
+1,
+9
+]
+},
+"best": [
+2
+]
+},
+"right": true
+},
+{
+"id": 632748,
+"sentBack": "B",
+"reading": {
+"pick": "A",
+"sure": 60,
+"answers": {
+"A": [
+13,
+15
+],
+"B": [
+9,
+10
+]
+},
+"best": [
+9
+]
+},
+"right": false
+},
+{
+"id": 633298,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 65,
+"answers": {
+"A": [
+2,
+3,
+11
+],
+"B": [
+4,
+5,
+6
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 634090,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 85,
+"answers": {
+"A": [
+10
+],
+"B": [
+7,
+8
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 635105,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+2,
+3
+],
+"B": [
+3,
+7
+]
+},
+"best": [
+7
+]
+},
+"right": true
+},
+{
+"id": 635904,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+17,
+19
+],
+"B": [
+17
+]
+},
+"best": [
+17
+]
+},
+"right": true
+},
+{
+"id": 636380,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+8,
+9,
+13
+],
+"B": [
+1
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 636542,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+2,
+5
+],
+"B": [
+4
+]
+},
+"best": [
+5
+]
+},
+"right": true
+},
+{
+"id": 637517,
+"sentBack": "A",
+"reading": {
+"pick": "B",
+"sure": 65,
+"answers": {
+"A": [
+5,
+8,
+12
+],
+"B": [
+5,
+6
+]
+},
+"best": [
+8
+]
+},
+"right": false
+},
+{
+"id": 637663,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 90,
+"answers": {
+"A": [
+3,
+14
+],
+"B": [
+3
+]
+},
+"best": [
+14
+]
+},
+"right": true
+},
+{
+"id": 638701,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 90,
+"answers": {
+"A": [
+8,
+9,
+11
+],
+"B": [
+9,
+10,
+12
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 642364,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 60,
+"answers": {
+"A": [
+6,
+7
+],
+"B": [
+3,
+7
+]
+},
+"best": [
+7
+]
+},
+"right": true
+},
+{
+"id": 649686,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+3,
+7
+],
+"B": [
+14,
+15,
+27
+]
+},
+"best": [
+14
+]
+},
+"right": true
+},
+{
+"id": 650474,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 85,
+"answers": {
+"A": [
+16,
+20
+],
+"B": []
+},
+"best": [
+20
+]
+},
+"right": true
+},
+{
+"id": 655473,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 90,
+"answers": {
+"A": [
+7
+],
+"B": []
+},
+"best": [
+7
+]
+},
+"right": true
+},
+{
+"id": 700035,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+3,
+10
+],
+"B": [
+3,
+12
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 700086,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+3,
+19
+],
+"B": [
+13,
+21
+]
+},
+"best": [
+3
+]
+},
+"right": true
+},
+{
+"id": 700117,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+12,
+13
+],
+"B": [
+9,
+11
+]
+},
+"best": [
+11
+]
+},
+"right": true
+},
+{
+"id": 700391,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 70,
+"answers": {
+"A": [
+4,
+5
+],
+"B": [
+4
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 700614,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 92,
+"answers": {
+"A": [
+12
+],
+"B": []
+},
+"best": [
+12
+]
+},
+"right": true
+},
+{
+"id": 701884,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 65,
+"answers": {
+"A": [
+15,
+16
+],
+"B": [
+13,
+15
+]
+},
+"best": [
+16
+]
+},
+"right": true
+},
+{
+"id": 706884,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+5,
+6
+],
+"B": [
+5
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 710017,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+1,
+3
+],
+"B": [
+1,
+2
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 711021,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+4,
+8
+],
+"B": [
+3
+]
+},
+"best": [
+4
+]
+},
+"right": true
+},
+{
+"id": 711368,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+11
+],
+"B": [
+8
+]
+},
+"best": [
+8
+]
+},
+"right": true
+},
+{
+"id": 713714,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 70,
+"answers": {
+"A": [
+16,
+17
+],
+"B": [
+16,
+26
+]
+},
+"best": [
+16
+]
+},
+"right": true
+},
+{
+"id": 717489,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 92,
+"answers": {
+"A": [
+14
+],
+"B": [
+11
+]
+},
+"best": [
+14
+]
+},
+"right": true
+},
+{
+"id": 718660,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+6,
+8
+],
+"B": [
+6,
+7
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 720491,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 65,
+"answers": {
+"A": [
+4,
+20,
+28
+],
+"B": [
+2,
+8,
+18
+]
+},
+"best": [
+2
+]
+},
+"right": true
+},
+{
+"id": 724432,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 55,
+"answers": {
+"A": [
+8,
+9,
+24
+],
+"B": [
+3,
+4,
+13
+]
+},
+"best": [
+3
+]
+},
+"right": true
+},
+{
+"id": 725049,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+8,
+10
+],
+"B": [
+7
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 728715,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 70,
+"answers": {
+"A": [
+11,
+13
+],
+"B": [
+18
+]
+},
+"best": [
+18
+]
+},
+"right": true
+},
+{
+"id": 728912,
+"sentBack": "B",
+"reading": {
+"pick": "A",
+"sure": 65,
+"answers": {
+"A": [
+8,
+9
+],
+"B": [
+8,
+12,
+13
+]
+},
+"best": [
+12
+]
+},
+"right": false
+},
+{
+"id": 730605,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 70,
+"answers": {
+"A": [
+4,
+8
+],
+"B": [
+10,
+11
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 731355,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 70,
+"answers": {
+"A": [
+2,
+7
+],
+"B": [
+1,
+7
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 734327,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+13,
+16
+],
+"B": [
+15
+]
+},
+"best": [
+13
+]
+},
+"right": true
+},
+{
+"id": 737327,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 60,
+"answers": {
+"A": [
+4,
+10,
+11
+],
+"B": [
+4,
+11
+]
+},
+"best": [
+11
+]
+},
+"right": true
+},
+{
+"id": 738192,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+7,
+8
+],
+"B": [
+5,
+14
+]
+},
+"best": [
+8
+]
+},
+"right": true
+},
+{
+"id": 738484,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [],
+"B": [
+6
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 738923,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+11,
+14
+],
+"B": [
+3,
+20
+]
+},
+"best": [
+3
+]
+},
+"right": true
+},
+{
+"id": 740486,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+11
+],
+"B": [
+14,
+15
+]
+},
+"best": [
+15
+]
+},
+"right": true
+},
+{
+"id": 742843,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+3,
+4
+],
+"B": [
+2,
+13
+]
+},
+"best": [
+2
+]
+},
+"right": true
+},
+{
+"id": 754013,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+18
+],
+"B": [
+18
+]
+},
+"best": [
+18
+]
+},
+"right": true
+},
+{
+"id": 755446,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 75,
+"answers": {
+"A": [
+8,
+10,
+11
+],
+"B": [
+4,
+6,
+8
+]
+},
+"best": [
+6
+]
+},
+"right": true
+},
+{
+"id": 759385,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+1,
+4
+],
+"B": [
+1,
+2
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 762405,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+1,
+13
+],
+"B": [
+1,
+12
+]
+},
+"best": [
+1
+]
+},
+"right": true
+},
+{
+"id": 764882,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 85,
+"answers": {
+"A": [
+3
+],
+"B": [
+4,
+7
+]
+},
+"best": [
+7
+]
+},
+"right": true
+},
+{
+"id": 765130,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 75,
+"answers": {
+"A": [
+13,
+18
+],
+"B": [
+2,
+8
+]
+},
+"best": [
+18
+]
+},
+"right": true
+},
+{
+"id": 765849,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+11,
+16
+],
+"B": [
+11,
+17
+]
+},
+"best": [
+17
+]
+},
+"right": true
+},
+{
+"id": 768417,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 80,
+"answers": {
+"A": [
+5
+],
+"B": [
+6
+]
+},
+"best": [
+5
+]
+},
+"right": true
+},
+{
+"id": 771102,
+"sentBack": "B",
+"reading": {
+"pick": "B",
+"sure": 70,
+"answers": {
+"A": [
+10,
+11
+],
+"B": [
+11,
+13
+]
+},
+"best": [
+10
+]
+},
+"right": true
+},
+{
+"id": 777945,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 80,
+"answers": {
+"A": [
+3
+],
+"B": [
+5
+]
+},
+"best": [
+5
+]
+},
+"right": true
+},
+{
+"id": 781598,
+"sentBack": "A",
+"reading": {
+"pick": "A",
+"sure": 60,
+"answers": {
+"A": [
+6,
+24
+],
+"B": [
+8,
+11
+]
+},
+"best": [
+11
+]
+},
+"right": true
+}
+]

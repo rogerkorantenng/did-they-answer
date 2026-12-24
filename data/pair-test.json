@@ -1,0 +1,113 @@
+{
+ "model": "Claude Haiku 5.5",
+ "all": {
+  "pairs": 153,
+  "ai": 143,
+  "aiInterval": [
+   0.884,
+   0.964
+  ],
+  "shorter": 119.5,
+  "shorterInterval": [
+   0.709,
+   0.839
+  ]
+ },
+ "titleRule": 114.0,
+ "secondNotLonger": {
+  "pairs": 35,
+  "ai": 30,
+  "aiInterval": [
+   0.706,
+   0.937
+  ],
+  "shorter": 1.5,
+  "shorterInterval": [
+   0.01,
+   0.166
+  ]
+ },
+ "nearSameLength": {
+  "pairs": 67,
+  "ai": 62,
+  "aiInterval": [
+   0.837,
+   0.968
+  ],
+  "shorter": 45.5,
+  "shorterInterval": [
+   0.56,
+   0.779
+  ]
+ },
+ "beforeElection": {
+  "pairs": 114,
+  "ai": 105,
+  "aiInterval": [
+   0.857,
+   0.958
+  ],
+  "shorter": 88.5,
+  "shorterInterval": [
+   0.692,
+   0.843
+  ]
+ },
+ "afterElection": {
+  "pairs": 39,
+  "ai": 38,
+  "aiInterval": [
+   0.868,
+   0.995
+  ],
+  "shorter": 31.0,
+  "shorterInterval": [
+   0.645,
+   0.892
+  ]
+ },
+ "y2026": {
+  "pairs": 13,
+  "ai": 13,
+  "aiInterval": [
+   0.772,
+   1.0
+  ],
+  "shorter": 11.0,
+  "shorterInterval": [
+   0.578,
+   0.957
+  ]
+ },
+ "lengthBalanced": {
+  "pairs": 70,
+  "ai": 64,
+  "aiInterval": [
+   0.825,
+   0.96
+  ],
+  "shorter": 36.5,
+  "shorterInterval": [
+   0.406,
+   0.634
+  ]
+ },
+ "openingRound": {
+  "pairs": 8,
+  "ai": 8,
+  "aiInterval": [
+   0.676,
+   1.0
+  ],
+  "shorter": 4.0,
+  "shorterInterval": [
+   0.215,
+   0.785
+  ]
+ },
+ "aiOnlyRight": 28,
+ "shorterOnlyRight": 5,
+ "pValue": 0.0001,
+ "unreadable": [],
+ "missing": []
+}

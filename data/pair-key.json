@@ -1,0 +1,767 @@
+{
+"3337": {
+"id": 603979,
+"sentBack": "B",
+"batch": 0
+},
+"4626": {
+"id": 610936,
+"sentBack": "B",
+"batch": 0
+},
+"5960": {
+"id": 700391,
+"sentBack": "B",
+"batch": 0
+},
+"7793": {
+"id": 553285,
+"sentBack": "A",
+"batch": 0
+},
+"4464": {
+"id": 725049,
+"sentBack": "B",
+"batch": 0
+},
+"2952": {
+"id": 578416,
+"sentBack": "B",
+"batch": 0
+},
+"8933": {
+"id": 618456,
+"sentBack": "B",
+"batch": 0
+},
+"8715": {
+"id": 300025,
+"sentBack": "A",
+"batch": 0
+},
+"1806": {
+"id": 587212,
+"sentBack": "A",
+"batch": 0
+},
+"4361": {
+"id": 577013,
+"sentBack": "A",
+"batch": 0
+},
+"7400": {
+"id": 710017,
+"sentBack": "B",
+"batch": 0
+},
+"3925": {
+"id": 620962,
+"sentBack": "A",
+"batch": 0
+},
+"7730": {
+"id": 562729,
+"sentBack": "A",
+"batch": 0
+},
+"6811": {
+"id": 574455,
+"sentBack": "A",
+"batch": 0
+},
+"2526": {
+"id": 731355,
+"sentBack": "A",
+"batch": 0
+},
+"4311": {
+"id": 301696,
+"sentBack": "B",
+"batch": 0
+},
+"2606": {
+"id": 711021,
+"sentBack": "B",
+"batch": 1
+},
+"9096": {
+"id": 655473,
+"sentBack": "B",
+"batch": 1
+},
+"4844": {
+"id": 706884,
+"sentBack": "B",
+"batch": 1
+},
+"1337": {
+"id": 302576,
+"sentBack": "B",
+"batch": 1
+},
+"7712": {
+"id": 574782,
+"sentBack": "A",
+"batch": 1
+},
+"5828": {
+"id": 650474,
+"sentBack": "B",
+"batch": 1
+},
+"1332": {
+"id": 740486,
+"sentBack": "A",
+"batch": 1
+},
+"2106": {
+"id": 300050,
+"sentBack": "A",
+"batch": 1
+},
+"6842": {
+"id": 300239,
+"sentBack": "A",
+"batch": 1
+},
+"4237": {
+"id": 781598,
+"sentBack": "A",
+"batch": 1
+},
+"4482": {
+"id": 623900,
+"sentBack": "A",
+"batch": 1
+},
+"8511": {
+"id": 319899,
+"sentBack": "B",
+"batch": 1
+},
+"6781": {
+"id": 619190,
+"sentBack": "A",
+"batch": 1
+},
+"6912": {
+"id": 552754,
+"sentBack": "B",
+"batch": 1
+},
+"2628": {
+"id": 734327,
+"sentBack": "B",
+"batch": 1
+},
+"5627": {
+"id": 333932,
+"sentBack": "A",
+"batch": 1
+},
+"4468": {
+"id": 700614,
+"sentBack": "B",
+"batch": 2
+},
+"6511": {
+"id": 582702,
+"sentBack": "B",
+"batch": 2
+},
+"3197": {
+"id": 561831,
+"sentBack": "A",
+"batch": 2
+},
+"7469": {
+"id": 586188,
+"sentBack": "A",
+"batch": 2
+},
+"5367": {
+"id": 635904,
+"sentBack": "B",
+"batch": 2
+},
+"3200": {
+"id": 590454,
+"sentBack": "B",
+"batch": 2
+},
+"9405": {
+"id": 318206,
+"sentBack": "A",
+"batch": 2
+},
+"8436": {
+"id": 738192,
+"sentBack": "B",
+"batch": 2
+},
+"7223": {
+"id": 628746,
+"sentBack": "B",
+"batch": 2
+},
+"9387": {
+"id": 552054,
+"sentBack": "A",
+"batch": 2
+},
+"3476": {
+"id": 304397,
+"sentBack": "A",
+"batch": 2
+},
+"6375": {
+"id": 632748,
+"sentBack": "B",
+"batch": 2
+},
+"8320": {
+"id": 329500,
+"sentBack": "B",
+"batch": 2
+},
+"3976": {
+"id": 326850,
+"sentBack": "B",
+"batch": 2
+},
+"5267": {
+"id": 330298,
+"sentBack": "B",
+"batch": 2
+},
+"2529": {
+"id": 562838,
+"sentBack": "A",
+"batch": 2
+},
+"7374": {
+"id": 610300,
+"sentBack": "B",
+"batch": 3
+},
+"2974": {
+"id": 728715,
+"sentBack": "A",
+"batch": 3
+},
+"2191": {
+"id": 554400,
+"sentBack": "B",
+"batch": 3
+},
+"5101": {
+"id": 561884,
+"sentBack": "B",
+"batch": 3
+},
+"5578": {
+"id": 765849,
+"sentBack": "A",
+"batch": 3
+},
+"3397": {
+"id": 323867,
+"sentBack": "B",
+"batch": 3
+},
+"3687": {
+"id": 326261,
+"sentBack": "B",
+"batch": 3
+},
+"2367": {
+"id": 333864,
+"sentBack": "B",
+"batch": 3
+},
+"6390": {
+"id": 700086,
+"sentBack": "B",
+"batch": 3
+},
+"3664": {
+"id": 711368,
+"sentBack": "A",
+"batch": 3
+},
+"7193": {
+"id": 637517,
+"sentBack": "A",
+"batch": 3
+},
+"6769": {
+"id": 765130,
+"sentBack": "B",
+"batch": 3
+},
+"6190": {
+"id": 701884,
+"sentBack": "B",
+"batch": 3
+},
+"2563": {
+"id": 306054,
+"sentBack": "B",
+"batch": 3
+},
+"7081": {
+"id": 301461,
+"sentBack": "A",
+"batch": 3
+},
+"6568": {
+"id": 762405,
+"sentBack": "B",
+"batch": 3
+},
+"4521": {
+"id": 606899,
+"sentBack": "A",
+"batch": 4
+},
+"6064": {
+"id": 700035,
+"sentBack": "B",
+"batch": 4
+},
+"1331": {
+"id": 328408,
+"sentBack": "B",
+"batch": 4
+},
+"2813": {
+"id": 300032,
+"sentBack": "B",
+"batch": 4
+},
+"2786": {
+"id": 771102,
+"sentBack": "B",
+"batch": 4
+},
+"3511": {
+"id": 622806,
+"sentBack": "A",
+"batch": 4
+},
+"9946": {
+"id": 624876,
+"sentBack": "A",
+"batch": 4
+},
+"8783": {
+"id": 619615,
+"sentBack": "A",
+"batch": 4
+},
+"3589": {
+"id": 713714,
+"sentBack": "B",
+"batch": 4
+},
+"3394": {
+"id": 759385,
+"sentBack": "A",
+"batch": 4
+},
+"6856": {
+"id": 567492,
+"sentBack": "B",
+"batch": 4
+},
+"2866": {
+"id": 564155,
+"sentBack": "B",
+"batch": 4
+},
+"3382": {
+"id": 737327,
+"sentBack": "B",
+"batch": 4
+},
+"4398": {
+"id": 300297,
+"sentBack": "B",
+"batch": 4
+},
+"5311": {
+"id": 724432,
+"sentBack": "A",
+"batch": 4
+},
+"5670": {
+"id": 633298,
+"sentBack": "A",
+"batch": 4
+},
+"3269": {
+"id": 738484,
+"sentBack": "A",
+"batch": 5
+},
+"8870": {
+"id": 777945,
+"sentBack": "A",
+"batch": 5
+},
+"3553": {
+"id": 754013,
+"sentBack": "A",
+"batch": 5
+},
+"2074": {
+"id": 307215,
+"sentBack": "A",
+"batch": 5
+},
+"9473": {
+"id": 549607,
+"sentBack": "A",
+"batch": 5
+},
+"6482": {
+"id": 560735,
+"sentBack": "B",
+"batch": 5
+},
+"5714": {
+"id": 321970,
+"sentBack": "A",
+"batch": 5
+},
+"8992": {
+"id": 566217,
+"sentBack": "B",
+"batch": 5
+},
+"1614": {
+"id": 323286,
+"sentBack": "A",
+"batch": 5
+},
+"9247": {
+"id": 730605,
+"sentBack": "A",
+"batch": 5
+},
+"2235": {
+"id": 617939,
+"sentBack": "A",
+"batch": 5
+},
+"3710": {
+"id": 634090,
+"sentBack": "B",
+"batch": 5
+},
+"3623": {
+"id": 300705,
+"sentBack": "B",
+"batch": 5
+},
+"8396": {
+"id": 764882,
+"sentBack": "A",
+"batch": 5
+},
+"4366": {
+"id": 637663,
+"sentBack": "B",
+"batch": 5
+},
+"9584": {
+"id": 584224,
+"sentBack": "A",
+"batch": 5
+},
+"1187": {
+"id": 565074,
+"sentBack": "A",
+"batch": 6
+},
+"5667": {
+"id": 332059,
+"sentBack": "B",
+"batch": 6
+},
+"8901": {
+"id": 636542,
+"sentBack": "B",
+"batch": 6
+},
+"9729": {
+"id": 587185,
+"sentBack": "A",
+"batch": 6
+},
+"1904": {
+"id": 608745,
+"sentBack": "A",
+"batch": 6
+},
+"2002": {
+"id": 594272,
+"sentBack": "A",
+"batch": 6
+},
+"8430": {
+"id": 577443,
+"sentBack": "A",
+"batch": 6
+},
+"2330": {
+"id": 318654,
+"sentBack": "B",
+"batch": 6
+},
+"1942": {
+"id": 649686,
+"sentBack": "A",
+"batch": 6
+},
+"6129": {
+"id": 624406,
+"sentBack": "B",
+"batch": 6
+},
+"6739": {
+"id": 636380,
+"sentBack": "A",
+"batch": 6
+},
+"3231": {
+"id": 614869,
+"sentBack": "B",
+"batch": 6
+},
+"9640": {
+"id": 300105,
+"sentBack": "A",
+"batch": 6
+},
+"7378": {
+"id": 561476,
+"sentBack": "B",
+"batch": 6
+},
+"1306": {
+"id": 301422,
+"sentBack": "A",
+"batch": 6
+},
+"7917": {
+"id": 320329,
+"sentBack": "B",
+"batch": 6
+},
+"4432": {
+"id": 635105,
+"sentBack": "A",
+"batch": 7
+},
+"7534": {
+"id": 302256,
+"sentBack": "A",
+"batch": 7
+},
+"4236": {
+"id": 320772,
+"sentBack": "A",
+"batch": 7
+},
+"2639": {
+"id": 718660,
+"sentBack": "B",
+"batch": 7
+},
+"1519": {
+"id": 553192,
+"sentBack": "A",
+"batch": 7
+},
+"7162": {
+"id": 331930,
+"sentBack": "A",
+"batch": 7
+},
+"6843": {
+"id": 587506,
+"sentBack": "A",
+"batch": 7
+},
+"7252": {
+"id": 608931,
+"sentBack": "A",
+"batch": 7
+},
+"7047": {
+"id": 310515,
+"sentBack": "B",
+"batch": 7
+},
+"7446": {
+"id": 323961,
+"sentBack": "B",
+"batch": 7
+},
+"3564": {
+"id": 300122,
+"sentBack": "B",
+"batch": 7
+},
+"3519": {
+"id": 577718,
+"sentBack": "B",
+"batch": 7
+},
+"3064": {
+"id": 638701,
+"sentBack": "A",
+"batch": 7
+},
+"1848": {
+"id": 330333,
+"sentBack": "B",
+"batch": 7
+},
+"4573": {
+"id": 304855,
+"sentBack": "A",
+"batch": 7
+},
+"9840": {
+"id": 300535,
+"sentBack": "A",
+"batch": 7
+},
+"6006": {
+"id": 700117,
+"sentBack": "A",
+"batch": 8
+},
+"3181": {
+"id": 324208,
+"sentBack": "B",
+"batch": 8
+},
+"3897": {
+"id": 324092,
+"sentBack": "A",
+"batch": 8
+},
+"2568": {
+"id": 600577,
+"sentBack": "B",
+"batch": 8
+},
+"9192": {
+"id": 642364,
+"sentBack": "B",
+"batch": 8
+},
+"9143": {
+"id": 324879,
+"sentBack": "A",
+"batch": 8
+},
+"1032": {
+"id": 738923,
+"sentBack": "A",
+"batch": 8
+},
+"6216": {
+"id": 742843,
+"sentBack": "A",
+"batch": 8
+},
+"8866": {
+"id": 720491,
+"sentBack": "A",
+"batch": 8
+},
+"1209": {
+"id": 587701,
+"sentBack": "A",
+"batch": 8
+},
+"1561": {
+"id": 590390,
+"sentBack": "B",
+"batch": 8
+},
+"3411": {
+"id": 563199,
+"sentBack": "B",
+"batch": 8
+},
+"5882": {
+"id": 310695,
+"sentBack": "A",
+"batch": 8
+},
+"8706": {
+"id": 560065,
+"sentBack": "B",
+"batch": 8
+},
+"9423": {
+"id": 755446,
+"sentBack": "A",
+"batch": 8
+},
+"1849": {
+"id": 300019,
+"sentBack": "A",
+"batch": 8
+},
+"9056": {
+"id": 332280,
+"sentBack": "A",
+"batch": 9
+},
+"2839": {
+"id": 768417,
+"sentBack": "B",
+"batch": 9
+},
+"1402": {
+"id": 592813,
+"sentBack": "B",
+"batch": 9
+},
+"1994": {
+"id": 300257,
+"sentBack": "A",
+"batch": 9
+},
+"6630": {
+"id": 580431,
+"sentBack": "A",
+"batch": 9
+},
+"4893": {
+"id": 728912,
+"sentBack": "B",
+"batch": 9
+},
+"7351": {
+"id": 717489,
+"sentBack": "B",
+"batch": 9
+},
+"9346": {
+"id": 631763,
+"sentBack": "B",
+"batch": 9
+},
+"7249": {
+"id": 323808,
+"sentBack": "B",
+"batch": 9
+}
+}
