@@ -98,7 +98,9 @@ function Verdict({ pair, guess, box }: { pair: Pair; guess: Side; box: { current
   return (
     <section class="verdict" ref={box} tabIndex={-1} aria-live="polite">
       <h2>{right ? `Yes. MPs sent back letter ${back}.` : `MPs sent back letter ${back}, not letter ${guess}.`}</h2>
-      {!key && <p class="slip">Neither the AI nor our code found one new sentence in letter {second} that plainly settles the request. The answer may be spread out, missing, or in the summary line, which you can open at the foot of each letter.</p>}
+      {!key && (pair.secondSummary
+        ? <figure class="slip"><blockquote>{pair.secondSummary}</blockquote><figcaption>This is the summary line printed above letter {second} on the petition page. We took it off, so neither you nor the AI saw it. We show it because no single new sentence in the letter plainly settled the request.</figcaption></figure>
+        : <p class="slip">Neither the AI nor our code found one new sentence in letter {second} that plainly settles the request.</p>)}
       {key && <figure class="slip">
         <blockquote>{stretches(key).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</blockquote>
         <figcaption>The marked words are in letter {second} and not in letter {back}. {pair.key!.by === 'ai' ? 'Claude Haiku chose this sentence as the best answer.' : 'Our code found this sentence by its deciding words, because the AI picked the wrong letter.'} Does it answer the request? You can disagree.</figcaption>
