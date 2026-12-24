@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import saved from '../data/saved-readings.json';
 import { parts, quotes, writeBack } from './reply';
+import { Note } from './ui';
 import './your-letter.css';
 
 type Sentence = { n: number; t: string };
@@ -115,49 +116,89 @@ export default function YourLetter() {
   if (result) return <Answer result={result} canChange={live !== false} back={() => history.back()} fresh={() => { setQuestion(''); setLetter(''); kept.result = null; history.back(); }} />;
 
   const box = (field: Field, label: string, hint: string, value: string, rows: number) => (
-    <div class={`yl-field yl-${field}`}>
+    <div class={`paper yl-field yl-${field}`}>
       <label for={`yl-${field}`}>{label}</label>
       <p id={`yl-${field}-hint`} class="yl-hint">{hint}</p>
-      <textarea id={`yl-${field}`} ref={boxes[field]} rows={rows} value={value} readOnly={reading} spellcheck={false}
-        aria-describedby={`yl-${field}-hint${problem?.field === field ? ' yl-problem' : ''}`} aria-invalid={problem?.field === field}
-        onInput={(e) => edit(field, e.currentTarget.value)} />
+      <div class="yl-write">
+        <textarea id={`yl-${field}`} ref={boxes[field]} rows={rows} value={value} readOnly={reading} spellcheck={false}
+          aria-describedby={`yl-${field}-hint${problem?.field === field ? ' yl-problem' : ''}`} aria-invalid={problem?.field === field}
+          onInput={(e) => edit(field, e.currentTarget.value)} />
+        {reading && field === 'letter' && <i class="yl-sweep" aria-hidden="true" />}
+      </div>
       {problem?.field === field && <p id="yl-problem" class="yl-problem" role="alert">{problem.message}</p>}
     </div>
   );
 
   return (
-    <div class="yl">
-      <h1 ref={top} tabIndex={-1}>Did your letter answer you?</h1>
-      <p class="yl-lead">Paste a question you put to a council, landlord, school or company, and the letter you got back. Claude Haiku will underline the sentences closest to an answer. You decide if they are one, and leave with a reply to send.</p>
-      {live === false && <p class="yl-off" role="status">New letters are not being read right now. The three examples below still work.</p>}
+    <div class={`yl yl-start${live === false ? ' yl-closed' : ''}`}>
+      <div class="yl-head">
+        <h1 ref={top} tabIndex={-1}>Did your letter answer you?</h1>
+        <p class="yl-lead">Claude Haiku will underline the sentences closest to an answer.</p>
+        {live === false && <p class="yl-off" role="status">New letters are not being read right now. The three examples below still work.</p>}
+      </div>
 
       <div class="yl-try">
         <p id="yl-try">{live === false ? 'Read a real petition and the Government’s reply:' : 'Nothing to hand? Read a real petition and the Government’s reply:'}</p>
         <div role="group" aria-labelledby="yl-try">
-          {saved.examples.map((e) => <button key={e.id} type="button" class="btn-quiet" disabled={reading} onClick={() => fill(e)}>{e.label}</button>)}
+          {saved.examples.map((e) => (
+            <div key={e.id} class={`env${reading && e.letter === letter ? ' env-open' : ''}`}>
+              <i class="env-flap" /><div class="env-letter" aria-hidden="true">{e.letter.slice(0, 420)}</div><i class="env-front" />
+              <button type="button" disabled={reading} onClick={() => fill(e)}>{e.label}</button>
+            </div>
+          ))}
         </div>
       </div>
 
       {live !== false && <form onSubmit={submit} noValidate>
-        <div class="yl-pair">
-          {box('question', 'What did you ask for?', 'In your own words, or copied from what you sent.', question, 7)}
-          {box('letter', 'What did they write back?', 'The whole letter, with any summary at the top. Take out names and addresses first.', letter, 14)}
-        </div>
-        <div class="yl-send">
+        {box('question', 'What did you ask for?', 'In your own words, or copied from what you sent.', question, 3)}
+        {box('letter', 'What did they write back?', 'The whole letter, with any summary at the top. Take out names and addresses first.', letter, 9)}
+        {problem && !problem.field && <p ref={told} class="paper yl-problem yl-told" role="alert">{problem.message}</p>}
+        <div class="yl-bar">
           <button type="submit" class="btn" aria-disabled={reading}>{reading ? 'Reading the letter…' : 'Find the answer'}</button>
-          {reading && <button type="button" class="link" onClick={stop}>Stop</button>}
+          {reading && <button type="button" class="btn-quiet" onClick={stop}>Stop</button>}
           <p role="status" class="yl-status">{reading && 'Claude Haiku is reading the letter. This can take up to a minute.'}</p>
         </div>
-        {problem && !problem.field && <p ref={told} class="yl-problem" role="alert">{problem.message}</p>}
       </form>}
-      {live === false && problem && <p ref={told} class="yl-problem" role="alert">{problem.message}</p>}
+      {live === false && problem && <p ref={told} class="paper yl-problem yl-told" role="alert">{problem.message}</p>}
 
-      <div class="yl-plain">
-        <p><strong>Where your letter goes.</strong> Your question and letter are sent to Anthropic’s Claude to be read. We do not store them.</p>
-        <p><strong>Who decides.</strong> Claude shows you the sentences, you decide.</p>
+      <div class="yl-about">
+        <Note label="About your letter" title="About your letter">
+          <p>Paste a question you put to a council, landlord, school or company, and the letter you got back. Claude Haiku will underline the sentences closest to an answer. You decide if they are one, and leave with a reply to send.</p>
+          <p><strong>Where your letter goes.</strong> Your question and letter are sent to Anthropic’s Claude to be read. We do not store them.</p>
+          <p><strong>Who decides.</strong> Claude shows you the sentences, you decide.</p>
+        </Note>
       </div>
     </div>
   );
+}
+
+type Stroke = { x: number; y: number; w: number; h: number };
+/** Where the picked sentences lie on the sheet, line by line, so that the highlighter can be drawn over them. */
+function useStrokes(sheet: { current: HTMLDivElement | null }, on: boolean) {
+  const [strokes, setStrokes] = useState<Stroke[][]>([]);
+  useLayoutEffect(() => {
+    const el = sheet.current;
+    if (!el) return;
+    const measure = () => {
+      const o = el.getBoundingClientRect();
+      setStrokes([...el.querySelectorAll('.yl-picked')].map((s) => {
+        const words = document.createRange(), lines: Stroke[] = [];
+        words.selectNode(s.lastChild!);
+        for (const b of words.getClientRects()) {
+          const last = lines[lines.length - 1], y = b.top - o.top, x = b.left - o.left;
+          if (last && Math.abs(last.y - y) < 4) last.w = x + b.width - last.x;
+          else if (b.width > 1) lines.push({ x, y, w: b.width, h: b.height });
+        }
+        return lines;
+      }));
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    document.fonts?.ready.then(measure);
+    return () => watch.disconnect();
+  }, [on]);
+  return strokes;
 }
 
 function Answer({ result, canChange, back, fresh }: { result: Result; canChange: boolean; back: () => void; fresh: () => void }) {
@@ -194,70 +235,81 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
     catch { draft.current?.select(); setCopied('Your browser would not copy it. The text is selected, so copy it yourself.'); }
   }
 
-  return (
-    <div class="yl">
-      <h1 ref={heading} tabIndex={-1}>{!picked.length ? 'We could not find an answer in this letter' : many ? 'Do these sentences answer the question?' : 'Does this sentence answer the question?'}</h1>
-      <p class="yl-lead">{!picked.length ? 'Claude Haiku found no sentence that responds to what was asked. One may still be there, so read the letter yourself.' : `Claude Haiku underlined the ${many ? `${picked.length} sentences` : 'sentence'} closest to an answer. You decide whether ${many ? 'they answer' : 'it answers'}.`}</p>
+  const sheet = useRef<HTMLDivElement>(null);
+  const strokes = useStrokes(sheet, on);
+  let line = 0;
 
-      <div class="yl-result">
-        <section class="yl-asked" aria-label="What you asked for">
+  return (
+    <div class={`yl yl-result${said ? ` yl-said-${said}` : ''}`}>
+      <div class="yl-head">
+        <h1 ref={heading} tabIndex={-1}>{!picked.length ? 'We could not find an answer in this letter' : many ? 'Do these sentences answer the question?' : 'Does this sentence answer the question?'}</h1>
+        <p class="yl-lead">{!picked.length ? 'Claude Haiku found no sentence that responds to what was asked. One may still be there, so read the letter yourself.' : `Claude Haiku underlined the ${many ? `${picked.length} sentences` : 'sentence'} closest to an answer. You decide whether ${many ? 'they answer' : 'it answers'}.`}</p>
+        <section class="paper yl-asked" aria-label="What you asked for">
           <h2>{example ? 'What the petition asked for' : 'What you asked for'}</h2>
           <p>{question}</p>
         </section>
-
-        <section class="yl-reply" aria-label="The letter you got back">
-          {picked.length > 0 && (
-            <label class="yl-switch">
-              <input type="checkbox" role="switch" checked={on} onChange={(e) => setOn(e.currentTarget.checked)} />
-              <span>Underline what Claude picked</span>
-            </label>
-          )}
-          <div class="sheet yl-sheet">
-            {reading.paragraphs.map((p) => (
-              <p key={p[0].n}>
-                {p.map((s) => [on && reading.answers.includes(s.n) ? <span key={s.n} class="yl-picked"><span class="yl-heard">Underlined: </span>{s.t}</span> : <span key={s.n}>{s.t}</span>, ' '])}
-              </p>
-            ))}
-          </div>
-          <p class="yl-hint">
-            {example && <>This is the {example.reply} of two government replies to <a href={example.url}>this petition</a>. </>}
-            {reading.source === 'saved' && 'Claude Haiku read it earlier and we saved what it picked. '}
-            {!example && 'We have not stored your letter.'}
-          </p>
-
-          <div class="yl-decide" role="group" aria-labelledby="yl-decide">
-            <h2 id="yl-decide">Did they answer?</h2>
-            <button type="button" class="btn" aria-pressed={said === 'yes'} onClick={() => say('yes')}>Yes, they did</button>
-            <button type="button" class="btn" aria-pressed={said === 'no'} onClick={() => say('no')}>No, write back</button>
-          </div>
-
-          {said === 'yes' && <div class="yl-end"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
-          {said === 'no' && (
-            <div class="yl-end yl-post">
-              <h2 ref={end} tabIndex={-1}>Which part did they not answer?</h2>
-              <fieldset class="yl-parts">
-                <legend>Mark each part of the question that nothing in the letter deals with.</legend>
-                {asked.map((p, i) => <label key={i}><input type="checkbox" checked={marks.includes(i)} onChange={() => mark(i)} /> <span>{p}</span></label>)}
-              </fieldset>
-              <h2><label for="yl-draft">Your reply, ready to send</label></h2>
-              <p id="yl-draft-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a yes, a no or a date. Change anything you like.</p>
-              {edited && <p class="yl-redo"><button type="button" class="link" onClick={() => fromMarks(marks)}>Write it again from my marks</button> This replaces your changes.</p>}
-              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => write(e.currentTarget.value, true)} />
-              <p class="yl-exact" role="status">{changed.length ? <>This quote is no longer word for word: “{changed[0].text}”</> : checked.length > 0 && (checked.length > 1 ? `All ${checked.length} quotes match the question and the letter, word for word.` : 'The quote matches the question, word for word.')}</p>
-              <div class="yl-send">
-                <button type="button" class="btn" onClick={copy}>Copy the reply</button>
-                <a class="btn-quiet" href={`mailto:?subject=${encodeURIComponent('Your letter did not answer my question')}&body=${encodeURIComponent(text)}`}>Open it in email</a>
-                <p role="status" class="yl-status">{copied}</p>
-              </div>
-            </div>
-          )}
-        </section>
+        {picked.length > 0 && (
+          <label class="yl-switch">
+            <input type="checkbox" role="switch" checked={on} onChange={(e) => setOn(e.currentTarget.checked)} />
+            <span>Underline what Claude picked</span>
+          </label>
+        )}
       </div>
 
-      <div class="yl-send">
-        <button type="button" class="btn-quiet" onClick={fresh}>Read another letter</button>
-        {canChange && <button type="button" class="btn-quiet" onClick={back}>Change this one</button>}
+      <section class="paper yl-reply" aria-label="The letter you got back">
+        <div class="sheet" ref={sheet}>
+          {reading.paragraphs.map((p) => (
+            <p key={p[0].n}>
+              {p.map((s) => [on && reading.answers.includes(s.n) ? <span key={s.n} class="yl-picked"><span class="yl-heard">Underlined: </span>{s.t}</span> : <span key={s.n}>{s.t}</span>, ' '])}
+            </p>
+          ))}
+          {strokes.map((lines, i) => lines.length > 0 && [
+            // Two that start on one line stand side by side in the margin.
+            <b key={`n${i}`} class="yl-n" aria-hidden="true" style={{ top: `${lines[0].y}px`, height: `${lines[0].h}px`, '--back': strokes.slice(i + 1).filter((l) => l[0] && Math.abs(l[0].y - lines[0].y) < 4).length, '--at': line }}>{i + 1}</b>,
+            ...lines.map((l, j) => <i key={`${i}.${j}`} class="yl-stroke" style={{ left: `${l.x}px`, top: `${l.y}px`, width: `${l.w}px`, height: `${l.h}px`, '--at': line++ }} />),
+          ])}
+        </div>
+        <p class="yl-hint">
+          {example && <>This is the {example.reply} of two government replies to <a href={example.url}>this petition</a>. </>}
+          {reading.source === 'saved' && 'Claude Haiku read it earlier and we saved what it picked. '}
+          {!example && 'We have not stored your letter.'}
+        </p>
+      </section>
+
+      <div class="yl-side">
+        <div class="yl-decide" role="group" aria-labelledby="yl-decide">
+          <h2 id="yl-decide">Did they answer?</h2>
+          <button type="button" class="btn" aria-pressed={said === 'yes'} onClick={() => say('yes')}>Yes, they did</button>
+          <button type="button" class="btn" aria-pressed={said === 'no'} onClick={() => say('no')}>No, write back</button>
+        </div>
+        <div class="yl-more">
+          <button type="button" class="quiet" onClick={fresh}>Read another letter</button>
+          {canChange && <button type="button" class="quiet" onClick={back}>Change this one</button>}
+        </div>
       </div>
+
+      {said === 'yes' && <div class="paper yl-end yl-kept"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
+      {said === 'no' && <>
+        <div class="paper yl-end yl-ask">
+          <h2 ref={end} tabIndex={-1}>Which part did they not answer?</h2>
+          <fieldset class="yl-parts">
+            <legend>Mark each part of the question that nothing in the letter deals with.</legend>
+            {asked.map((p, i) => <label key={i}><input type="checkbox" checked={marks.includes(i)} onChange={() => mark(i)} /> <span>{p}</span></label>)}
+          </fieldset>
+        </div>
+        <div class="paper yl-end yl-post">
+          <h2><label for="yl-draft">Your reply, ready to send</label></h2>
+          <p id="yl-draft-hint" class="yl-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a yes, a no or a date. Change anything you like.</p>
+          <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => write(e.currentTarget.value, true)} />
+          {edited && <p class="yl-redo"><button type="button" class="link" onClick={() => fromMarks(marks)}>Write it again from my marks</button> This replaces your changes.</p>}
+          <p class={`yl-exact${changed.length ? ' yl-inexact' : ''}`} role="status">{changed.length ? <>This quote is no longer word for word: “{changed[0].text}”</> : checked.length > 0 && (checked.length > 1 ? `All ${checked.length} quotes match the question and the letter, word for word.` : 'The quote matches the question, word for word.')}</p>
+          <div class="yl-foot">
+            <p role="status" class="yl-status">{copied}</p>
+            <button type="button" class="btn" onClick={copy}>Copy the reply</button>
+            <a class="btn-quiet" href={`mailto:?subject=${encodeURIComponent('Your letter did not answer my question')}&body=${encodeURIComponent(text)}`}>Open it in email</a>
+          </div>
+        </div>
+      </>}
     </div>
   );
 }
