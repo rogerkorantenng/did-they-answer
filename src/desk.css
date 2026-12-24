@@ -230,7 +230,8 @@ html.on-desk {
   .lesson { position: relative; inset: auto; display: block; padding: 78px var(--m) 40px; } .lesson h2 { font-size: 29px; margin-bottom: 8px; } .lesson .big b { font-size: 92px; } .lesson .lead > .big { font-size: 18px; gap: 16px; } .lesson .lead > p { font-size: 16.5px; } .lesson .pick > .btn, .lesson .pick > .btn-quiet { width: 100%; min-height: 56px; } .lesson-sheet { margin-top: 34px; padding: 26px 22px; font-size: 16px; } .lesson-sheet caption { font-size: 19px; } .lesson-sheet td b { font-size: 24px; }
   .on-desk .doubt { left: calc(var(--m) - 4px); right: calc(var(--m) - 4px); width: auto; top: 206px; padding: 22px 22px 26px; rotate: 1deg; } .on-desk .doubt h2 { font-size: 24px; } .on-desk .doubt blockquote { max-height: none; font-size: 17px; line-height: 1.4; }
 }
-@media (max-width: 1151px) { .on-desk .told .kept .text { mask: linear-gradient(#0000 2px, #000 7px, #000 calc(100% - 12px), #0000); } }
+.on-desk .told .kept .text { mask: linear-gradient(#0000 2px, #000 7px, #000 calc(100% - 12px), #0000); }
+@media (max-width: 1151px) { .play:has(.doubted) .which { visibility: hidden; } }
 /* A tablet held upright: plain leather under a wooden rail, cut from the wide desk. */
 @media (min-width: 480px) and (max-width: 1151px) {
   .on-desk body { background: url(/desk/scene/desk.webp) 50% calc(60px - 13dvh) / auto 135dvh no-repeat #16291b; }

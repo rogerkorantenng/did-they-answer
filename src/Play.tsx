@@ -212,7 +212,10 @@ function Strip({ pair }: { pair: Pair }) {
 
 
 function fit(title: HTMLElement | null, desk: HTMLElement | null, narrow: boolean) {
-  if (title) { title.style.setProperty('--fit', '1'); const over = title.scrollWidth / title.clientWidth; if (over > 1) title.style.setProperty('--fit', String(.995 / over)); }
+  if (title) { // measured again after each step, because the letterforms change a little with their size
+    let k = 1; title.style.setProperty('--fit', '1');
+    for (let i = 0; i < 4 && title.scrollWidth > title.clientWidth; i++) { k *= .996 * title.clientWidth / title.scrollWidth; title.style.setProperty('--fit', String(k)); }
+  }
   if (!desk || desk.classList.contains('told')) return;
   desk.classList.add('measuring');
   const boxes = [...desk.querySelectorAll<HTMLElement>('.text')];
@@ -268,7 +271,8 @@ function Sheet({ pair, side, told, stamped, live, front, press, aim, foot }: { p
   // Bring the settling sentence into the sheet's own window before the pen reaches it.
   useLayoutEffect(() => {
     const box = text.current, m = box?.querySelector<HTMLElement>('.key');
-    if (box && m) box.scrollTo({ top: Math.max(0, m.offsetTop - (box.clientHeight > 400 ? box.clientHeight * .3 : 4)), behavior: live && !calm() ? 'smooth' : 'auto' });
+    // stay at the top when the sentence is in view there; otherwise bring it up
+    if (box && m) box.scrollTo({ top: m.offsetTop + m.offsetHeight < box.clientHeight - 24 ? 0 : Math.max(0, m.offsetTop - (box.clientHeight > 400 ? box.clientHeight * .3 : 4)), behavior: live && !calm() ? 'smooth' : 'auto' });
   }, [told]);
   const tap = (e: MouseEvent) => { if (!(e.target as Element).closest('button, a, summary') && !String(getSelection())) press?.(); };
   return (
