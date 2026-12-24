@@ -1,0 +1,153 @@
+300019|PASS||Quotes whole; no outright answer on renationalising.
+300025|PASS||Scanning only under consideration; reads correctly.
+300032|PASS||Explains role, never states outright it will not.
+300050|FAIL|1|First quote opens "This includes" with no referent.
+300105|FAIL|1|"This work" points to something not quoted.
+300122|FAIL|1|Question quote breaks off at "stop slow, signal".
+300239|PASS||No statement on releasing the review.
+300257|PASS||Respects religious rights; never says outright no ban.
+300297|PASS||Clear request; no letter sentences to contradict.
+300535|PASS||Only considering options; reads correctly.
+300705|FAIL|1|"Once we have done so" refers to missing text.
+301422|PASS||Fees not addressed; quotes whole.
+301461|FAIL|5|Quote says broadcasters are responsible, so who decides is answered.
+301696|PASS||Existing rules described; no outright answer on amnesty.
+302256|PASS||Partial measures only; no outright answer on freezes.
+302576|PASS||No outright yes or no on inquiry.
+304397|FAIL|5|Quote says masks will be mandatory on public transport.
+304855|FAIL|5|Quote says rent waivers are for the parties to decide.
+306054|FAIL|5|Quote says taxes are a matter for the Chancellor.
+307215|PASS||Pay rise is not a bonus; reads correctly.
+310515|PASS||No outright refusal; quotes whole.
+310695|PASS||Temporary band change; abolition not answered outright.
+318206|PASS||Defends phased return; no outright word on September.
+318654|FAIL|5|Quote plainly says no public vote will be allowed.
+319899|FAIL|1|Opens "In other areas" and "This package" with no referents.
+320329|FAIL|5|Quotes plainly state quarantine is in force.
+320772|PASS||Proposals pending; no outright answer.
+321970|PASS||Misconduct treatment not answered outright.
+323286|FAIL|1|First quote opens "Consequently" with nothing before it.
+323808|PASS||Optional teaching described; no outright answer.
+323867|PASS||Different commission announced; no outright answer.
+323961|PASS||Flexibility described; no outright answer.
+324092|FAIL|5|Quote says schools and teachers decide the topics.
+324208|PASS||Case-by-case licensing; no outright answer.
+324879|FAIL|1|First quote opens "This includes" with no referent.
+326261|PASS||No outright answer on a ban.
+326850|PASS||Go-ahead stated, but nothing outright on a vote.
+328408|PASS||Audit mentioned; no outright answer on inquiry.
+329500|PASS||End date stated; no-deal not answered outright.
+330298|FAIL|1|Second quote ends ",." on a broken sentence.
+330333|PASS||Conditions stated; nothing outright about Bulgaria.
+331930|FAIL|1,5|Says up to schools; second quote lacks its ending.
+332059|FAIL|1|First quote opens "This includes" with no referent.
+332280|FAIL|1|First quote opens "This list" with no list.
+333864|FAIL|1|First quote opens "It is therefore" without its premise.
+333932|FAIL|1|"These benefits" refers to benefits never quoted.
+549607|PASS||No outright funding answer; quotes whole.
+552054|FAIL|5|Quote says headteachers and authorities decide training.
+552754|PASS||Monitoring only; no outright answer.
+553192|PASS||General criteria only; UAE not answered outright.
+553285|FAIL|5|Quote says tenants still have no right to leave.
+554400|FAIL|5|Quote says IPSA sets MP salaries.
+560065|PASS||Further action only being considered; law change unanswered.
+560735|FAIL|5|Quotes say refunds depend on provider contracts.
+561476|FAIL|1,5|Opens "As such"; says Prime Minister is judge.
+561831|PASS||Pay-setting explained; fund itself not answered outright.
+561884|FAIL|5|Quote says the rules will be used.
+562729|FAIL|1,5|"This legislation" dangling; says BBC is responsible, not government.
+562838|PASS||Clear request; no letter sentences to contradict.
+563199|PASS||Related changes; no outright answer on increases.
+564155|FAIL|5|Quote says ambulance staff are in priority cohort.
+565074|PASS||Payment plans offered; waiver not answered outright.
+566217|PASS||Special school staff priority not stated outright.
+567492|PASS||No outright word on order or scheme.
+574455|PASS||Current position only; no outright answer on extending.
+574782|PASS||Levy and tax described; ban not answered.
+577013|FAIL|5|Quote says courts decide remedy or consequences.
+577443|PASS||Under review; no outright answer on increases.
+577718|PASS||Expectations stated; no outright answer on requirement.
+578416|PASS||Guidance only; no outright answer on compulsion.
+580431|FAIL|1|First quote opens "Given this" with no referent.
+582702|PASS||No outright answer on a review.
+584224|PASS||Still investigating; reads correctly.
+586188|PASS||Bidding process described; Cornwall not answered.
+587185|PASS||Clear request; no letter sentences to contradict.
+587212|PASS||Licence review stated; referendum not answered outright.
+587506|PASS||Current statute only; no outright will or will not.
+587701|FAIL|1|"The letter reiterated" refers to an unquoted letter.
+590390|FAIL|5|Quote says who decides and when: spring 2022.
+590454|PASS||Agency independence explained; policy change not answered outright.
+592813|PASS||Reasons and court route given; no outright answer.
+594272|PASS||No outright word on recalling Parliament.
+600577|PASS||Protections described; ban not answered outright.
+603979|FAIL|1|Second quote carries a stray extra closing quotation mark.
+606899|FAIL|1|First quote opens "Finally" from a lost list.
+608745|FAIL|1|Opens "Following this event" with no event.
+608931|FAIL|1|First quote opens "However" with nothing before it.
+610300|FAIL|1|Third quote is a detached bullet point.
+610936|PASS||Existing procedures described; no outright answer.
+614869|FAIL|5|Quote says review body recommends pay to Government.
+617939|PASS||Neutrality rejected; referendum itself not answered outright.
+618456|FAIL|5|Quotes say the UK will remain in ECHR.
+619190|PASS||Effect of indemnity explained; removal not answered outright.
+619615|PASS||Still under review; reads correctly.
+620962|PASS||White Paper promised; review not answered outright.
+622806|PASS||Relief scheme described; grant not answered outright.
+623900|FAIL|5|Quote says providers decide fees and remission.
+624406|PASS||General view only; ban not answered outright.
+624876|PASS||Replacement not answered outright; quotes whole.
+628746|FAIL|1|"That is not the case" refers to nothing.
+631763|PASS||No review planned; referendum not answered outright.
+632748|FAIL|5|Quote says independent evaluation including LTNs is appointed.
+633298|FAIL|5|Quote says couple assessment will remain.
+634090|PASS||Settlement defended; referendum not answered outright.
+635105|FAIL|1|Both quotes are detached bullet points.
+635904|PASS||Legislation process only; vote not answered outright.
+636380|PASS||Current guidance only; no outright will or will not.
+636542|PASS||Partial assurance; ticket offices not answered outright.
+637517|PASS||Review pending; no outright answer.
+637663|PASS||Price outlook only; scheme not answered outright.
+638701|FAIL|1,5|Opens "Therefore"; says providers were not eligible.
+642364|FAIL|5|Quotes state deportation rule and British citizens excluded.
+649686|PASS||Existing powers described; no outright answer.
+650474|PASS||Ban defended; delay not answered outright.
+655473|FAIL|1,5|"That is why" misattached; says parents will decide.
+700035|PASS||Existing election power; law change not answered.
+700086|FAIL|1|"As mentioned in the letter" points to unquoted letter.
+700117|PASS||Charter Review pending; no outright answer.
+700391|FAIL|1|First quote ends "published here:." with link missing.
+700614|PASS||Commitment to ECHR; referendum not answered outright.
+701884|FAIL|1|"They" and "this point" have no referent.
+706884|FAIL|1|First quote ends at a missing link.
+710017|PASS||Drawbacks given; no outright refusal.
+711021|PASS||Provision protected; legal right not answered outright.
+711368|PASS||Actions listed; recovery pack not answered outright.
+713714|PASS||Depends on Spending Review; no outright answer.
+717489|PASS||Sovereignty stated; referendum not answered outright.
+718660|PASS||Still developing approach; reads correctly.
+720491|FAIL|1|Second quote contains a broken link introduction.
+724432|FAIL|5|Quote says schools decide support staff training.
+725049|PASS||Current access described; law not answered outright.
+728715|PASS||Courts set sentences; review not answered outright.
+728912|FAIL|1|Opens "These activities are therefore" with no referent.
+730605|FAIL|5|Quotes say ethnicity and nationality collection accepted.
+731355|FAIL|1,5|Says schools decide; stray link title at end.
+734327|PASS||Guidance described; no outright answer.
+737327|PASS||Labelling to be considered; no outright answer.
+738192|PASS||Gathering evidence; no outright answer.
+738484|FAIL|1|First quote ends on colon before missing links.
+738923|PASS||Services described; funding not answered outright.
+740486|PASS||Declines to comment; reads correctly.
+742843|PASS||Existing duties described; no outright answer.
+754013|FAIL|1,5|Opens "More broadly"; says services decide.
+755446|FAIL|5|Quotes say new body will negotiate pay.
+759385|PASS||Current rules described; new ban not answered.
+762405|PASS||Under review; no outright answer.
+764882|PASS||Planning considerations only; no outright answer.
+765130|PASS||More patrols, but permanence not answered outright.
+765849|PASS||Exploring labelling; no outright answer.
+768417|FAIL|5|Quote says House authorities decide alcohol sales.
+771102|PASS||Options open; rejoining not answered outright.
+777945|PASS||Related work described; strategy not answered outright.
+781598|PASS||Kept under review; no outright answer.

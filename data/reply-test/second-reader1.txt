@@ -1,0 +1,153 @@
+300019|PASS||Reads correctly
+300025|PASS||Reads correctly
+300032|PASS||Reads correctly
+300050|PASS||Reads correctly
+300105|PASS||Reads correctly
+300122|FAIL|1|Question quote breaks off mid-sentence at 'stop slow, signal'
+300239|PASS||Reads correctly
+300257|PASS||Reads correctly
+300297|PASS||Reads correctly
+300535|PASS||Reads correctly
+300705|PASS||Reads correctly
+301422|PASS||Reads correctly
+301461|FAIL|5|Letter says broadcasters are responsible for signing
+301696|PASS||Reads correctly
+302256|PASS||Reads correctly
+302576|PASS||Reads correctly
+304397|PASS||Reads correctly
+304855|FAIL|5|Letter says universities and parties concerned decide
+306054|FAIL|5|Letter says beer duty is a matter for the Chancellor
+307215|PASS||Reads correctly
+310515|PASS||Reads correctly
+310695|PASS||Reads correctly
+318206|PASS||Reads correctly
+318654|FAIL|5|Letter says outright no public vote
+319899|PASS||Reads correctly
+320329|FAIL|5|Letter says quarantine was introduced and is enforced
+320772|PASS||Reads correctly
+321970|PASS||Reads correctly
+323286|PASS||Reads correctly
+323808|PASS||Reads correctly
+323867|PASS||Reads correctly
+323961|PASS||Reads correctly
+324092|FAIL|5|Letter says schools and teachers determine topics
+324208|PASS||Reads correctly
+324879|PASS||Reads correctly
+326261|PASS||Reads correctly
+326850|PASS||Reads correctly
+328408|PASS||Reads correctly
+329500|PASS||Reads correctly
+330298|PASS||Reads correctly
+330333|PASS||Reads correctly
+331930|FAIL|5|Letter says it is up to schools which sports
+332059|PASS||Reads correctly
+332280|PASS||Reads correctly
+333864|PASS||Reads correctly
+333932|PASS||Reads correctly
+549607|PASS||Reads correctly
+552054|FAIL|5|Letter says headteachers and local authorities decide training
+552754|PASS||Reads correctly
+553192|PASS||Reads correctly
+553285|FAIL|5|Letter says tenants still have no automatic right to leave
+554400|FAIL|5|Letter says IPSA sets MPs' pay
+560065|PASS||Reads correctly
+560735|FAIL|5|Letter says providers set rents; refunds depend on contracts
+561476|FAIL|5|Letter says Prime Minister is the ultimate judge
+561831|PASS||Reads correctly
+561884|FAIL|5|Letter says the new rules will be used
+562729|FAIL|5|Letter says concession is BBC's responsibility, not government's
+562838|PASS||Reads correctly
+563199|PASS||Reads correctly
+564155|PASS||Reads correctly
+565074|PASS||Reads correctly
+566217|PASS||Reads correctly
+567492|PASS||Reads correctly
+574455|PASS||Reads correctly
+574782|PASS||Reads correctly
+577013|FAIL|5|Letter says courts determine remedy or consequences
+577443|PASS||Reads correctly
+577718|PASS||Reads correctly
+578416|PASS||Reads correctly
+580431|PASS||Reads correctly
+582702|PASS||Reads correctly
+584224|PASS||Reads correctly
+586188|PASS||Reads correctly
+587185|PASS||Reads correctly
+587212|PASS||Reads correctly
+587506|PASS||Reads correctly
+587701|PASS||Reads correctly
+590390|FAIL|5|Letter says they will make final decision, spring 2022
+590454|FAIL|5|Letter says independent LAA decides funding
+592813|PASS||Reads correctly
+594272|PASS||Reads correctly
+600577|PASS||Reads correctly
+603979|PASS||Reads correctly
+606899|PASS||Reads correctly
+608745|PASS||Reads correctly
+608931|PASS||Reads correctly
+610300|PASS||Reads correctly
+610936|PASS||Reads correctly
+614869|FAIL|5|Letter says Government decides pay after PRRB recommendations
+617939|PASS||Reads correctly
+618456|FAIL|5|Letter says UK will remain party to ECHR
+619190|PASS||Reads correctly
+619615|PASS||Reads correctly
+620962|PASS||Reads correctly
+622806|PASS||Reads correctly
+623900|PASS||Reads correctly
+624406|PASS||Reads correctly
+624876|PASS||Reads correctly
+628746|PASS||Reads correctly
+631763|PASS||Reads correctly
+632748|FAIL|5|Letter says independent LTN evaluation already appointed
+633298|FAIL|5|Letter says couple assessment principle will remain
+634090|PASS||Reads correctly
+635105|PASS||Reads correctly
+635904|PASS||Reads correctly
+636380|PASS||Reads correctly
+636542|PASS||Reads correctly
+637517|PASS||Reads correctly
+637663|PASS||Reads correctly
+638701|FAIL|5|Letter says independent providers not eligible; they decide
+642364|FAIL|5|Letter says deportation mandatory already; British citizens cannot be
+649686|PASS||Reads correctly
+650474|PASS||Reads correctly
+655473|FAIL|5|Letter says parents will decide
+700035|PASS||Reads correctly
+700086|PASS||Reads correctly
+700117|PASS||Reads correctly
+700391|FAIL|1|Quote has unclosed bracket and missing link after 'published here:'
+700614|PASS||Reads correctly
+701884|PASS||Reads correctly
+706884|FAIL|1|Quote ends at 'the following link' with no link
+710017|PASS||Reads correctly
+711021|PASS||Reads correctly
+711368|PASS||Reads correctly
+713714|PASS||Reads correctly
+717489|PASS||Reads correctly
+718660|PASS||Reads correctly
+720491|FAIL|1|Quote has 'found here:' with the link missing
+724432|FAIL|5|Letter says schools decide support staff training
+725049|FAIL|5|Letter says councils already must offer non-digital options
+728715|PASS||Reads correctly
+728912|PASS||Reads correctly
+730605|FAIL|5|Letter says Government accepted mandatory police collection of data
+731355|FAIL|1,5|Stray link title in quote; letter says schools decide
+734327|PASS||Reads correctly
+737327|PASS||Reads correctly
+738192|PASS||Reads correctly
+738484|PASS||Reads correctly
+738923|PASS||Reads correctly
+740486|PASS||Reads correctly
+742843|PASS||Reads correctly
+754013|FAIL|5|Letter says individual emergency services decide
+755446|FAIL|5|Letter says new Negotiating Body will negotiate pay
+759385|PASS||Reads correctly
+762405|PASS||Reads correctly
+764882|PASS||Reads correctly
+765130|PASS||Reads correctly
+765849|PASS||Reads correctly
+768417|FAIL|5|Letter says House authorities decide
+771102|PASS||Reads correctly
+777945|PASS||Reads correctly
+781598|PASS||Reads correctly

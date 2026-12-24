@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import saved from '../data/saved-readings.json';
-import { parts, quotes, writeBack } from './reply';
+import { parts, passages, quotes, writeBack } from './reply';
 import { Note } from './ui';
 import './your-letter.css';
 
@@ -96,8 +96,7 @@ export default function YourLetter() {
       const found = await ask(question, letter, control.signal);
       if (control.signal.aborted) return;
       const example = saved.examples.find((x) => x.question === question && x.letter === letter);
-      const picked = found.paragraphs.flat().filter((s) => found.answers.includes(s.n)).map((s) => s.t);
-      kept.result = { reading: found, question: question.trim(), example, said: null, marks: [], text: writeBack(question, picked), edited: false };
+      kept.result = { reading: found, question: question.trim(), example, said: null, marks: [], text: writeBack(question, passages(found.paragraphs, found.answers)), edited: false };
       if (!history.state?.letterRead) history.pushState({ letterRead: true }, '');
       setResult(kept.result);
     } catch (err) {
@@ -211,6 +210,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   const asked = parts(question);
   const [marks, setMarks] = useState(result.marks);
   const [edited, setEdited] = useState(result.edited);
+  const ready = marks.length > 0 || edited; // nothing is written until the visitor has said what went unanswered
   const checked = quotes(text, question, reading.paragraphs.flat().map((s) => s.t).join(' ')), changed = checked.filter((q) => !q.exact);
   const [copied, setCopied] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
@@ -222,7 +222,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   useEffect(() => { if (said) { end.current?.focus({ preventScroll: true }); end.current?.scrollIntoView({ block: 'start' }); } }, [said]);
 
   const write = (t: string, own: boolean) => { result.text = t; result.edited = own; setText(t); setEdited(own); setCopied(''); };
-  const fromMarks = (m: number[]) => write(writeBack(question, picked, m.map((i) => asked[i])), false);
+  const fromMarks = (m: number[]) => write(writeBack(question, passages(reading.paragraphs, reading.answers), m.map((i) => asked[i])), false);
   // The visitor marks what went unanswered. Their own edits are never overwritten without asking.
   function mark(i: number) {
     const m = marks.includes(i) ? marks.filter((x) => x !== i) : [...marks, i].sort((a, b) => a - b);
@@ -291,13 +291,14 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
       {said === 'yes' && <div class="paper yl-end yl-kept"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
       {said === 'no' && <>
         <div class="paper yl-end yl-ask">
-          <h2 ref={end} tabIndex={-1}>Which part did they not answer?</h2>
+          <h2 ref={end} tabIndex={-1}>Which part is still unanswered?</h2>
           <fieldset class="yl-parts">
-            <legend>Mark each part of the question that nothing in the letter deals with.</legend>
+            <legend>Tick each part of the question you still need an answer to.</legend>
             {asked.map((p, i) => <label key={i}><input type="checkbox" checked={marks.includes(i)} onChange={() => mark(i)} /> <span>{p}</span></label>)}
           </fieldset>
+          <p role="status" class="yl-hint yl-tick">{ready ? 'Your reply is written.' : 'Tick at least one part, and your reply is written for you.'}</p>
         </div>
-        <div class="paper yl-end yl-post">
+        {ready && <div class="paper yl-end yl-post">
           <h2><label for="yl-draft">Your reply, ready to send</label></h2>
           <p id="yl-draft-hint" class="yl-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a yes, a no or a date. Change anything you like.</p>
           <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => write(e.currentTarget.value, true)} />
@@ -308,7 +309,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
             <button type="button" class="btn" onClick={copy}>Copy the reply</button>
             <a class="btn-quiet" href={`mailto:?subject=${encodeURIComponent('Your letter did not answer my question')}&body=${encodeURIComponent(text)}`}>Open it in email</a>
           </div>
-        </div>
+        </div>}
       </>}
     </div>
   );

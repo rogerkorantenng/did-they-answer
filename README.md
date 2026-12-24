@@ -4,7 +4,7 @@ When 10,000 people sign a UK petition, the Government writes back. Sometimes a c
 
 This site shows you both letters for a real petition. You pick the one MPs sent back. Then you see their ruling, what an AI picked, and the words the second letter adds.
 
-Then bring a letter of your own, from a council, landlord, school or company, with the question you asked. The AI underlines the sentences closest to an answer, and you decide whether they answered. If not, you leave with a short reply to edit and send. Your text goes to Anthropic's Claude to be read, and we do not store it.
+Then bring a letter of your own, from a council, landlord, school or company, with the question you asked. The AI underlines the sentences closest to an answer, and you decide whether they answered. If not, you mark the part they missed and leave with a reply that quotes your question and their own words, and asks for a yes, a no or a date. Code checks that every quote is word for word, even while you edit. Your text goes to Anthropic's Claude to be read, and we do not store it.
 
 ## Run it
 
@@ -42,7 +42,7 @@ Ties in length count as half. Where only one of the two was right, the AI was ri
 
 On a visitor's own letter, Claude shows the sentences and the visitor decides.
 
-Test notes, with every result: `docs/pair-test.md` and `docs/one-letter-test.md`.
+Test notes, with every result: `docs/pair-test.md`, `docs/one-letter-test.md` and `docs/reply-test.md`.
 
 ## Rebuild the data
 

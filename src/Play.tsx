@@ -250,8 +250,8 @@ function Sheet({ pair, side, told, stamped, live, front, press, aim, foot }: { p
     const measure = () => {
       if (box.scrollHeight <= box.clientHeight + 1) return Infinity;
       const floor = box.getBoundingClientRect().top + (box.clientHeight - 62) * (box.getBoundingClientRect().height / box.offsetHeight);
-      const all = [...box.querySelectorAll<HTMLElement>('[data-n]')], over = all.find((s) => s.getBoundingClientRect().bottom > floor) ?? all.at(-1);
-      return over ? Number(over.dataset.n) : Infinity;
+      const all = [...box.querySelectorAll<HTMLElement>('[data-n]')], over = all.findIndex((s) => s.getBoundingClientRect().bottom > floor);
+      return Number(all[Math.max(over < 0 ? all.length - 1 : over, 1)]?.dataset.n ?? Infinity); // the first sentence always shows, however long
     };
     const f = () => setCut(measure());
     desk.addEventListener('fitted', f); return () => desk.removeEventListener('fitted', f);
