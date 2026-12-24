@@ -104,7 +104,9 @@ def main():
         ruling = RULING in x['details']
         summary = None
         # the page prints the original summary line first; the revised one is stored apart, so it goes from both
-        if len(op) > 1 and len(op[0]) <= 230: summary, op = op[0], op[1:]; dropped.append((len(summary), x['id'], summary))
+        # (unless that line turns up only in the body of the second reply, when it is body text, not a summary)
+        body = lambda ls: norm(' '.join(ls))
+        if len(op) > 1 and len(op[0]) <= 230 and not (body(op[:1]) in body([strip(x['details'])]) and body(op[:1]) not in body(op[1:])): summary, op = op[0], op[1:]; dropped.append((len(summary), x['id'], summary))
         rp = [strip(l) for l in re.split(r'\n+|<br\s*/?>|</p>', x['details'])]
         (op, dept), (rp, dept2) = paragraphs(op), paragraphs([l for l in rp if l])
         a, b = number(op), number(rp)

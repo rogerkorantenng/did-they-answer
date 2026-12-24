@@ -10842,24 +10842,32 @@
 [
 {
 "n": 1,
+"t": "The Code of Ethics requires all police officers and staff to take active steps to oppose discrimination and make their decisions free from prejudice: this principle is at the heart of police practice.",
+"same": true,
+"new": []
+}
+],
+[
+{
+"n": 2,
 "t": "The Government condemns racism and racists.",
 "same": true,
 "new": []
 },
 {
-"n": 2,
+"n": 3,
 "t": "Racism, in any form, is abhorrent and has no place in our society.",
 "same": true,
 "new": []
 },
 {
-"n": 3,
+"n": 4,
 "t": "No one should be targeted because of their race and stop and search should safeguard communities impacted by violence and crime.",
 "same": true,
 "new": []
 },
 {
-"n": 4,
+"n": 5,
 "t": "The causes of racial disparities are complex, including reflecting broader structural inequalities this government has committed to tackling.",
 "same": true,
 "new": []
@@ -10867,25 +10875,25 @@
 ],
 [
 {
-"n": 5,
+"n": 6,
 "t": "We collect more data on stop and search than ever before: the race of the person searched, what they were searched for, and how often objects were found, including force by force breakdowns.",
 "same": true,
 "new": []
 },
 {
-"n": 6,
+"n": 7,
 "t": "This data is published online, allowing local scrutiny groups, Police and Crime Commissioners and others to hold forces to account.",
 "same": true,
 "new": []
 },
 {
-"n": 7,
+"n": 8,
 "t": "Her Majesty’s Inspectorate of Constabulary, Fire & Rescue Services (HMICFRS) look at force level stop and search data, including as part of its assessments.",
 "same": true,
 "new": []
 },
 {
-"n": 8,
+"n": 9,
 "t": "And statutory codes of practice and body worn video hold officers to account when they make a stop and search request.",
 "same": true,
 "new": []
@@ -10893,13 +10901,13 @@
 ],
 [
 {
-"n": 9,
+"n": 10,
 "t": "In March 2019, the Home Office announced it was piloting a change to the way Section 60 'suspicionless' searches were carried out and as part of this asked the College of Policing to update their Authorised Professional Practice document to cover how police can best engage with communities on use of stop and search.",
 "same": true,
 "new": []
 },
 {
-"n": 10,
+"n": 11,
 "t": "This work is ongoing and is due to be published shortly.",
 "same": true,
 "new": []
@@ -10907,37 +10915,37 @@
 ],
 [
 {
-"n": 11,
+"n": 12,
 "t": "The UK has a proud tradition of policing by consent based on trust between the police and the communities they serve.",
 "same": true,
 "new": []
 },
 {
-"n": 12,
+"n": 13,
 "t": "The public rightly expect police officers to meet high standards of professional conduct and the vast majority of officers in England and Wales uphold their oaths to act with impartiality and integrity, often in very challenging circumstances.",
 "same": true,
 "new": []
 },
 {
-"n": 13,
+"n": 14,
 "t": "But we know the impact it can have on individuals and their families when an officer commits a serious breach of these standards.",
 "same": true,
 "new": []
 },
 {
-"n": 14,
+"n": 15,
 "t": "Where there is discriminatory treatment, this can erode the trust of whole communities in policing, undermining the very consent which allows officers to fight crime and keep us safe.",
 "same": true,
 "new": []
 },
 {
-"n": 15,
+"n": 16,
 "t": "A police service which is seen to tackle racism head-on, wherever it is found, is essential to building and maintaining the trust of all communities.",
 "same": true,
 "new": []
 },
 {
-"n": 16,
+"n": 17,
 "t": "This includes providing appropriate training for all officers and staff and ensuring the very highest professional standards are maintained throughout their careers.",
 "same": true,
 "new": []
@@ -10945,31 +10953,31 @@
 ],
 [
 {
-"n": 17,
+"n": 18,
 "t": "The College of Policing, who set and maintain training standards for policing, published the Code of Ethics in 2014, which includes a set of principles for policing, including that all officers and staff should take active steps to oppose discrimination and make their decisions free from prejudice.",
 "same": true,
 "new": []
 },
 {
-"n": 18,
+"n": 19,
 "t": "This is a cornerstone of police training and development.",
 "same": true,
 "new": []
 },
 {
-"n": 19,
+"n": 20,
 "t": "The College’s foundation training for all those entering the service includes substantial coverage of police ethics and self-understanding, including the effects of personal conscious and unconscious bias.",
 "same": true,
 "new": []
 },
 {
-"n": 20,
+"n": 21,
 "t": "Initial training covers hate crimes, ethics and equalities, and policing without bias.",
 "same": true,
 "new": []
 },
 {
-"n": 21,
+"n": 22,
 "t": "Forces also provide local training and development at several different levels ranging from initial entry, leadership and ongoing development to reflect and reinforce organisational values.",
 "same": true,
 "new": []
@@ -10977,25 +10985,25 @@
 ],
 [
 {
-"n": 22,
+"n": 23,
 "t": "Training for police investigators includes a specific focus on bias, policing fairly and the practical effects of these fundamentals on the investigation process.",
 "same": true,
 "new": []
 },
 {
-"n": 23,
+"n": 24,
 "t": "Training for those involved in public protection area includes methods to raise trainees’ self-awareness of their own views, stereotypes and biases and refers specifically to hate crimes.",
 "same": true,
 "new": []
 },
 {
-"n": 24,
+"n": 25,
 "t": "HMICFRS inspections regularly include an assessment of the training that officers and staff receive.",
 "same": true,
 "new": []
 },
 {
-"n": 25,
+"n": 26,
 "t": "Alongside work on training and professional development, this Government has put in place more measures to ensure that policing is subject to appropriate levels of transparency and accountability – with regular inspections of the way forces engage with communities, frequent publication of data on use of police powers and strengthening the police complaints system.",
 "same": true,
 "new": []
@@ -11003,25 +11011,25 @@
 ],
 [
 {
-"n": 26,
+"n": 27,
 "t": "In addition, we recognise that in order to build the trust of all communities, the police workforce must better reflect today’s modern, diverse society.",
 "same": true,
 "new": []
 },
 {
-"n": 27,
+"n": 28,
 "t": "The police officer workforce is more diverse in terms of ethnicity and gender than ever before, but there is still much more to be done.",
 "same": true,
 "new": []
 },
 {
-"n": 28,
+"n": 29,
 "t": "Our drive to recruit 20,000 officers over the next three years gives us a significant opportunity to attract a wide range people into a career in policing and support the police to achieve this aim.",
 "same": true,
 "new": []
 },
 {
-"n": 29,
+"n": 30,
 "t": "We will continue to work closely with the College and all our policing partners to ensure that prejudice and discrimination of all kinds, including racism, are eliminated from policing.",
 "same": true,
 "new": []
@@ -11045,25 +11053,8 @@
 {
 "n": 3,
 "t": "The Code of Ethics requires all police officers and staff to take active steps to oppose discrimination and make their decisions free from prejudice: this principle is at the heart of police practice.",
-"same": false,
-"new": [
-[
-19,
-27
-],
-[
-32,
-38
-],
-[
-58,
-60
-],
-[
-150,
-200
-]
-]
+"same": true,
+"new": []
 }
 ],
 [
@@ -11261,9 +11252,9 @@
 }
 ]
 ],
-"firstWords": 729,
+"firstWords": 762,
 "secondWords": 762,
-"alike": 0.978
+"alike": 0.975
 },
 {
 "id": 326261,
@@ -13365,6 +13356,14 @@
 [
 {
 "n": 1,
+"t": "The UK has a robust legislative framework for animal welfare, and consumer protection rules that prohibit misleading or deceptive trading.",
+"same": true,
+"new": []
+}
+],
+[
+{
+"n": 2,
 "t": "This government is committed to maintaining high standards of animal welfare in science and to maintaining our rigorous and robust regulatory system.",
 "same": false,
 "new": [
@@ -13375,13 +13374,13 @@
 ]
 },
 {
-"n": 2,
+"n": 3,
 "t": "The UK’s rigorous regulatory system requires that no testing takes place if there is a validated non-animal alternative that would achieve the scientific outcomes sought.",
 "same": true,
 "new": []
 },
 {
-"n": 3,
+"n": 4,
 "t": "Project licence proposals for research on animals for which there is no non-animal alternative must comply fully with the principles of the 3Rs: replacement, reduction and refinement.",
 "same": true,
 "new": []
@@ -13389,19 +13388,19 @@
 ],
 [
 {
-"n": 4,
+"n": 5,
 "t": "The testing of cosmetics and their ingredients on animals in the UK has been banned since 1998 and the UK has been instrumental in introducing this ban across the European Union and beyond.",
 "same": true,
 "new": []
 },
 {
-"n": 5,
+"n": 6,
 "t": "In 2015 the Government implemented a ban on the testing of finished household products on animals as well as a qualified ban on household product ingredients.",
 "same": true,
 "new": []
 },
 {
-"n": 6,
+"n": 7,
 "t": "This ban was a clear statement of the UK’s commitment to animal welfare.",
 "same": true,
 "new": []
@@ -13409,25 +13408,25 @@
 ],
 [
 {
-"n": 7,
+"n": 8,
 "t": "The Consumer Protection from Unfair Trading Regulations 2008 (CPRs) are in place to protect consumers from being misled about the products or services they buy.",
 "same": true,
 "new": []
 },
 {
-"n": 8,
+"n": 9,
 "t": "The CPRs prohibit traders in all sectors from engaging in misleading and deceptive commercial practices (primarily in the course of marketing and advertising) against consumers to the extent that they are likely to lead a consumer to make a decision which they otherwise would not have made.",
 "same": true,
 "new": []
 },
 {
-"n": 9,
+"n": 10,
 "t": "This includes false or misleading statements on products as to whether, for example, they have been tested on animals or not.",
 "same": true,
 "new": []
 },
 {
-"n": 10,
+"n": 11,
 "t": "The Regulations also cover the omission of material information where goods are offered direct for sale to consumers and where the omission would be likely to affect the transactional decision of the average consumer.",
 "same": true,
 "new": []
@@ -13435,31 +13434,31 @@
 ],
 [
 {
-"n": 11,
+"n": 12,
 "t": "In addition, there are controls in place on advertising in the UK.",
 "same": true,
 "new": []
 },
 {
-"n": 12,
+"n": 13,
 "t": "These are primarily by self-regulation under which the Advertising Standards Authority (ASA) has responsibility for ensuring compliance with the British Code of Advertising, Sales Promotion and Direct Marketing.",
 "same": true,
 "new": []
 },
 {
-"n": 13,
+"n": 14,
 "t": "The Code is a body of rules by which the industry agrees to abide.",
 "same": true,
 "new": []
 },
 {
-"n": 14,
+"n": 15,
 "t": "It requires all forms of advertising to be legal, decent, honest, truthful and prepared with a sense of responsibility to both consumer and society.",
 "same": true,
 "new": []
 },
 {
-"n": 15,
+"n": 16,
 "t": "The ASA are happy to look into concerns and details of how to complain can be found on the ASA’s website at:",
 "same": true,
 "new": []
@@ -13477,13 +13476,8 @@
 {
 "n": 2,
 "t": "The UK has a robust legislative framework for animal welfare, and consumer protection rules that prohibit misleading or deceptive trading.",
-"same": false,
-"new": [
-[
-0,
-138
-]
-]
+"same": true,
+"new": []
 }
 ],
 [
@@ -13592,9 +13586,9 @@
 }
 ]
 ],
-"firstWords": 373,
+"firstWords": 393,
 "secondWords": 417,
-"alike": 0.922
+"alike": 0.916
 },
 {
 "id": 332280,
@@ -17427,12 +17421,20 @@
 [
 {
 "n": 1,
+"t": "Existing measures provide appropriate independence in Ministerial Code investigations, recognising the Prime Minister’s constitutional role in advising the Sovereign on the organisation of Government.",
+"same": true,
+"new": []
+}
+],
+[
+{
+"n": 2,
 "t": "The Prime Minister customarily updates and issues the Ministerial Code upon assuming or returning to office.",
 "same": true,
 "new": []
 },
 {
-"n": 2,
+"n": 3,
 "t": "This reflects the constitutional position that it is for the Prime Minister alone to advise the Sovereign on the appointment, dismissal and acceptance of resignation of other Ministers.",
 "same": true,
 "new": []
@@ -17440,13 +17442,13 @@
 ],
 [
 {
-"n": 3,
+"n": 4,
 "t": "The Ministerial Code sets out the Prime Minister’s expectations as to the standards of behaviour for Ministers.",
 "same": true,
 "new": []
 },
 {
-"n": 4,
+"n": 5,
 "t": "As such, the Prime Minister is the ultimate judge of the standards of behaviour expected of a Minister and the appropriate consequences of a breach of those standards.",
 "same": true,
 "new": []
@@ -17454,13 +17456,13 @@
 ],
 [
 {
-"n": 5,
+"n": 6,
 "t": "The Ministerial Code sets out a clear procedure for responding to an alleged breach of the Code.",
 "same": true,
 "new": []
 },
 {
-"n": 6,
+"n": 7,
 "t": "Where the Prime Minister, having consulted the Cabinet Secretary, feels that an allegation warrants investigation, he can ask the Cabinet Office to investigate the facts of the case and/or refer the matter to the Independent Adviser on Ministers’ Interests.",
 "same": true,
 "new": []
@@ -17468,13 +17470,13 @@
 ],
 [
 {
-"n": 7,
+"n": 8,
 "t": "Any investigation would be undertaken either by civil servants in the Cabinet Office, who are under a legal obligation to operate in accordance with the Civil Service Code, including the values of honesty and objectivity; or by the Independent Adviser on Ministers’ Interests.",
 "same": true,
 "new": []
 },
 {
-"n": 8,
+"n": 9,
 "t": "This ensures an appropriate level of independence for the investigation and ensures that free and frank advice can be provided to the Prime Minister, whilst also recognising that Ministers only remain in office for so long as they retain the confidence of the Prime Minister.",
 "same": true,
 "new": []
@@ -17546,15 +17548,15 @@
 "new": [
 [
 0,
-248
+47
 ]
 ]
 }
 ]
 ],
-"firstWords": 233,
+"firstWords": 257,
 "secondWords": 264,
-"alike": 0.938
+"alike": 0.894
 },
 {
 "id": 561831,
@@ -30463,6 +30465,14 @@
 [
 {
 "n": 1,
+"t": "The Countryside and Rights of Way Act 2000 compels local highway authorities to prepare and publish rights of way improvement plans for an improved network of local rights of way for public benefit.",
+"same": true,
+"new": []
+}
+],
+[
+{
+"n": 2,
 "t": "We recognise the role that rights of way play in the nation’s physical and mental wellbeing.",
 "same": false,
 "new": [
@@ -30473,7 +30483,7 @@
 ]
 },
 {
-"n": 2,
+"n": 3,
 "t": "We are committed to improving access to the countryside in different ways.",
 "same": false,
 "new": [
@@ -30484,7 +30494,7 @@
 ]
 },
 {
-"n": 3,
+"n": 4,
 "t": "This includes completing the England Coast Path, supporting our network of National Trails, and the intention to create a new National Trail across the north of England.",
 "same": false,
 "new": [
@@ -30495,7 +30505,7 @@
 ]
 },
 {
-"n": 4,
+"n": 5,
 "t": "We are committed to increasing accessibility where possible for those with reduced mobility.",
 "same": true,
 "new": []
@@ -30503,19 +30513,19 @@
 ],
 [
 {
-"n": 5,
+"n": 6,
 "t": "We are working collaboratively across government to seek opportunities to continue to improve access to the outdoors.",
 "same": true,
 "new": []
 },
 {
-"n": 6,
+"n": 7,
 "t": "We are developing the UK-wide Levelling Up Parks Fund with the Department for Levelling Up, Housing and Communities, which will create parks and green spaces on urban land which has become unused, undeveloped or neglected.",
 "same": true,
 "new": []
 },
 {
-"n": 7,
+"n": 8,
 "t": "We are also supporting the Department for Transport’s work on active travel to boost cycling and walking.",
 "same": true,
 "new": []
@@ -30523,7 +30533,7 @@
 ],
 [
 {
-"n": 8,
+"n": 9,
 "t": "The Government response to the Landscapes Review sets out our ambition to level up opportunities for all parts of society to have access to nature, whilst also supporting local communities that live and work in our protected landscapes.",
 "same": true,
 "new": []
@@ -30531,13 +30541,13 @@
 ],
 [
 {
-"n": 9,
+"n": 10,
 "t": "Management of public rights of way is the responsibility of local highways authorities.",
 "same": true,
 "new": []
 },
 {
-"n": 10,
+"n": 11,
 "t": "Legislation requires that local authorities produce rights of way improvement plans that set out how they are planning to provide a better experience for walkers, cyclists, horse riders, and those with mobility problems in their areas.",
 "same": true,
 "new": []
@@ -30545,13 +30555,13 @@
 ],
 [
 {
-"n": 11,
+"n": 12,
 "t": "Procedures are also in place to change the status of public rights of way with the agreement of local authorities where it is in the public interest to do so.",
 "same": true,
 "new": []
 },
 {
-"n": 12,
+"n": 13,
 "t": "Convenience, safety and other such concerns are taken into consideration as part of these processes.",
 "same": true,
 "new": []
@@ -30563,13 +30573,8 @@
 {
 "n": 1,
 "t": "The Countryside and Rights of Way Act 2000 compels local highway authorities to prepare and publish rights of way improvement plans for an improved network of local rights of way for public benefit.",
-"same": false,
-"new": [
-[
-0,
-198
-]
-]
+"same": true,
+"new": []
 }
 ],
 [
@@ -30665,9 +30670,9 @@
 }
 ]
 ],
-"firstWords": 269,
+"firstWords": 302,
 "secondWords": 303,
-"alike": 0.57
+"alike": 0.648
 },
 {
 "id": 614869,
@@ -49047,7 +49052,7 @@
 [
 {
 "n": 1,
-"t": "Preventative support to children in care and care leavers is essential to help improve life outcomes, including health and homelessness.",
+"t": "As part of the Enduring Relationships Programme, DfE continues to keep the role of mentoring, including any legislative implications, and opportunities to increase mental health support under review.",
 "same": true,
 "new": []
 }
@@ -49055,7 +49060,7 @@
 [
 {
 "n": 2,
-"t": "DfE recognises the value of mentoring in helping young people to achieve improved life outcomes and the impact mentoring can have to build supportive relationships, confidence, self-belief and skills needed for improved housing, health, education and employment outcomes.",
+"t": "Preventative support to children in care and care leavers is essential to help improve life outcomes, including health and homelessness.",
 "same": true,
 "new": []
 }
@@ -49063,7 +49068,7 @@
 [
 {
 "n": 3,
-"t": "Mentoring for children in care and care leavers has been supported through departmental initiatives such as the Family Finding, Befriending and Mentoring programme, which helps young people develop relationships and build key skills.",
+"t": "DfE recognises the value of mentoring in helping young people to achieve improved life outcomes and the impact mentoring can have to build supportive relationships, confidence, self-belief and skills needed for improved housing, health, education and employment outcomes.",
 "same": true,
 "new": []
 }
@@ -49071,12 +49076,20 @@
 [
 {
 "n": 4,
+"t": "Mentoring for children in care and care leavers has been supported through departmental initiatives such as the Family Finding, Befriending and Mentoring programme, which helps young people develop relationships and build key skills.",
+"same": true,
+"new": []
+}
+],
+[
+{
+"n": 5,
 "t": "Looked-after children attract Pupil Premium Plus funding.",
 "same": true,
 "new": []
 },
 {
-"n": 5,
+"n": 6,
 "t": "This funding supports evidence-based interventions to improve educational attainment and wider educational outcomes, including activities such as one-to-one tutoring, enrichment activities and mentoring where effective.",
 "same": true,
 "new": []
@@ -49084,7 +49097,7 @@
 ],
 [
 {
-"n": 6,
+"n": 7,
 "t": "Under the Children Act 1989, looked-after children are entitled to an Independent Visitor, who provides friendship, support and opportunities to develop skills and trusted relationships.",
 "same": true,
 "new": []
@@ -49092,7 +49105,7 @@
 ],
 [
 {
-"n": 7,
+"n": 8,
 "t": "The Department for Culture, Media and Sport has also announced £10 million for creative mentoring for care-experienced young people, providing one-to-one support from creative practitioners.",
 "same": true,
 "new": []
@@ -49100,7 +49113,7 @@
 ],
 [
 {
-"n": 8,
+"n": 9,
 "t": "DfE are committed to supporting the life outcomes of children in care and care leavers, by embedding the Enduring Relationships Strategy which aims to ensure children leave care with supportive, loving relationships with trusted adults.",
 "same": true,
 "new": []
@@ -49108,19 +49121,19 @@
 ],
 [
 {
-"n": 9,
+"n": 10,
 "t": "In August, DfE published a review which explored the circumstances around the tragic deaths of young people leaving care.",
 "same": true,
 "new": []
 },
 {
-"n": 10,
+"n": 11,
 "t": "In response, DfE are investing £25 million to roll out the Staying Close programme across the country.",
 "same": true,
 "new": []
 },
 {
-"n": 11,
+"n": 12,
 "t": "This investment will provide dedicated support for care leavers up to age 25, strengthening and increasing access to mental health support for young people.",
 "same": true,
 "new": []
@@ -49128,7 +49141,7 @@
 ],
 [
 {
-"n": 12,
+"n": 13,
 "t": "The government is expanding NHS Talking Therapies, funding Early Support Hubs for 11 to 25-year-olds, and a new mental health strategy for England will be published later this year.",
 "same": true,
 "new": []
@@ -49136,7 +49149,7 @@
 ],
 [
 {
-"n": 13,
+"n": 14,
 "t": "The government are also piloting integrated mental health support for children in care, and developing a toolkit to help local authorities and health partners work together to provide mental health services for care-experienced young people.",
 "same": true,
 "new": []
@@ -49144,13 +49157,13 @@
 ],
 [
 {
-"n": 14,
+"n": 15,
 "t": "In Autumn 2027, corporate parenting duties will be extended to relevant public bodies.",
 "same": true,
 "new": []
 },
 {
-"n": 15,
+"n": 16,
 "t": "These duties will ensure children in care and care leavers are considered during policy making and delivery, and that services are more joined-up in their response to the needs of this cohort.",
 "same": true,
 "new": []
@@ -49158,7 +49171,7 @@
 ],
 [
 {
-"n": 16,
+"n": 17,
 "t": "DfE continues to keep the role of mentoring, including any legislative implications, and opportunities to increase mental health support under review, as part of the Enduring Relationships Programme.",
 "same": false,
 "new": [
@@ -49188,13 +49201,8 @@
 {
 "n": 2,
 "t": "As part of the Enduring Relationships Programme, DfE continues to keep the role of mentoring, including any legislative implications, and opportunities to increase mental health support under review.",
-"same": false,
-"new": [
-[
-0,
-48
-]
-]
+"same": true,
+"new": []
 }
 ],
 [
@@ -49310,9 +49318,9 @@
 }
 ]
 ],
-"firstWords": 405,
+"firstWords": 433,
 "secondWords": 425,
-"alike": 0.906
+"alike": 0.942
 },
 {
 "id": 764882,
