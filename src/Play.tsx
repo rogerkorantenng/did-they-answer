@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import patterns from '../data/patterns.json';
 import { canFold, find, getPair, letterOn, num, other, stretches, type Index, type Letter, type Pair, type Sentence, type Side } from './data';
 import { go } from './route';
-import { bringDown, hover, Stamp } from './stamp';
+import { bringDown, hover, loadFilm, Stamp } from './stamp';
 import { About, Alone, calm, Note, SentBack, useNarrow, Waiting } from './ui';
 
 type Tally = { seen: number; you: number; ai: number; shorter: number };
@@ -39,6 +39,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
     return () => { live = false; };
   };
   useEffect(fetchPair, [id]);
+  useEffect(loadFilm, []);
   useEffect(() => { if (pair && only) document.title = `${pair.request} | Did they answer?`; }, [pair, only]);
 
   useLayoutEffect(() => { if (live && guess && scene.current) bringDown(scene.current); }, [live, guess]);
@@ -52,7 +53,8 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   });
   // The AI speaks up only when it disagrees. Then the visitor may switch.
   const choose = (s: Side) => {
-    if (pair.reading && pair.reading.pick !== s) { setFirst(s); show(doubt); } else settle(s);
+    if (first || guess) return;
+    if (pair.reading && pair.reading.pick !== s) { if (scene.current && !narrow) hover(scene.current, null); setFirst(s); show(doubt); } else settle(s);
   };
   const settle = (s: Side) => {
     const listed = index.pairs.find((p) => p.id === id)!;
@@ -76,12 +78,12 @@ export function Play({ index, only }: { index: Index; only?: number }) {
 
   const last = only !== undefined || at >= index.round.length - 1;
   const lesson = guess && only === undefined && (at === LESSON_AT || last);
-  const button = (s: Side) => <button key={s} class="choice" onClick={() => choose(s)}>{s} was sent back</button>;
+  const button = (s: Side) => <button key={s} class="choice" disabled={!!first} onClick={() => choose(s)}>{s} was sent back</button>;
   return (
     <article class="play">
       <section class={`prompt${guess ? ' told' : ''}`}>
         <p class="count">{num(pair.signatures)} people asked:</p>
-        <h1 ref={top} tabIndex={-1}>{pair.request}</h1>
+        <h1 ref={top} tabIndex={-1} style={`--len: ${pair.request.length}`}>{pair.request}</h1>
         {!guess && <p class="which" id="q">Two replies. MPs sent one back. Which?</p>}
       </section>
 
@@ -91,7 +93,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
         {SIDES.map((s) => <Sheet key={`${id}${s}`} pair={pair} side={s} told={!!guess} live={live} front={front === s}
           press={guess || first ? undefined : narrow ? () => setFront(s) : () => choose(s)}
           aim={(on) => scene.current && !narrow && !guess && !first && hover(scene.current, on ? s : null)}
-          foot={!guess && !first && !narrow ? button(s) : null} />)}
+          foot={!guess && !narrow ? button(s) : null} />)}
         <Stamp />
       </div>
 
@@ -121,7 +123,7 @@ function Doubt({ pair, first, settle, box }: { pair: Pair; first: Side; settle: 
   return (
     <section class="doubt" ref={box} tabIndex={-1} role="dialog" aria-labelledby="doubt">
       <h2 id="doubt">Claude disagrees with you</h2>
-      <p>It says letter {r.pick}, {r.sure} out of 100 sure. {best ? <>It thinks this sentence in letter {first} is an answer:</> : `It found no single sentence in letter ${first} to show for it.`}</p>
+      <p>You say letter {first}. Claude Haiku says letter {r.pick}, and it is {r.sure} out of 100 sure. {best ? <>It thinks this sentence in letter {first} is an answer:</> : `It found no single sentence in letter ${first} to show for it.`}</p>
       {best && <blockquote>{best.t}</blockquote>}
       <p>Claude is not always right. What do you say now?</p>
       <p class="pick"><button class="btn" onClick={() => settle(first)}>Stay with {first}</button> <button class="btn" onClick={() => settle(r.pick)}>Switch to {r.pick}</button></p>
@@ -190,7 +192,7 @@ function shown(pair: Pair, letter: Letter, point?: number): Set<number> | null {
   if (canFold(pair)) return new Set(all.filter((s) => !s.same || s.n === point).map((s) => s.n));
   const keep = new Set(all.filter((s) => !s.same || s.n === point).map((s) => s.n));
   let n = all.filter((s) => keep.has(s.n)).reduce((n, s) => n + s.t.length, 0);
-  for (const s of all) { if (keep.has(s.n)) continue; if (n + s.t.length > 400) break; keep.add(s.n); n += s.t.length; }
+  for (const s of all) { if (keep.has(s.n)) continue; if (n + s.t.length > 520) break; keep.add(s.n); n += s.t.length; }
   return keep.size < all.length ? keep : null;
 }
 
