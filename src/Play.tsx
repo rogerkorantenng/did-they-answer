@@ -262,17 +262,19 @@ function Sheet({ pair, side, told, stamped, live, front, press, aim, foot }: { p
   }, []);
   const stop = told || open ? Infinity : cut;
   const rest = letter.flat().filter((s) => (keep && !keep.has(s.n)) || s.n >= cut && !told);
+  // Bring the settling sentence into the sheet's own window before the pen reaches it, with a whole line at the top.
+  const aimAt = () => {
+    const box = text.current, m = box?.querySelector<HTMLElement>('.key');
+    if (!box || !m) return;
+    const want = m.offsetTop + m.offsetHeight < box.clientHeight - 24 ? 0 : m.offsetTop - (box.clientHeight > 400 ? box.clientHeight * .3 : 4);
+    box.scrollTo({ top: want > 0 ? wholeLine(box, Math.min(want, box.scrollHeight - box.clientHeight)) : 0, behavior: live && !calm() ? 'smooth' : 'auto' });
+  };
+  useLayoutEffect(aimAt, [told]);
   // Once the ruling is in there is room for the whole of a short letter that answered.
   useEffect(() => {
     if (!told || sentBack || letter.flat().reduce((n, s) => n + s.t.length, 0) > 1250 || matchMedia('(max-width: 1151px)').matches) return;
-    const t = setTimeout(() => setOpen(true), live && !calm() ? 300 : 0);
+    const t = setTimeout(() => { setOpen(true); requestAnimationFrame(() => requestAnimationFrame(aimAt)); }, live && !calm() ? 300 : 0);
     return () => clearTimeout(t);
-  }, [told]);
-  // Bring the settling sentence into the sheet's own window before the pen reaches it.
-  useLayoutEffect(() => {
-    const box = text.current, m = box?.querySelector<HTMLElement>('.key');
-    // stay at the top when the sentence is in view there; otherwise bring it up
-    if (box && m) box.scrollTo({ top: m.offsetTop + m.offsetHeight < box.clientHeight - 24 ? 0 : Math.max(0, m.offsetTop - (box.clientHeight > 400 ? box.clientHeight * .3 : 4)), behavior: live && !calm() ? 'smooth' : 'auto' });
   }, [told]);
   const tap = (e: MouseEvent) => { if (!(e.target as Element).closest('button, a, summary') && !String(getSelection())) press?.(); };
   return (
@@ -290,6 +292,17 @@ function Sheet({ pair, side, told, stamped, live, front, press, aim, foot }: { p
       {foot && <footer>{foot}</footer>}
     </section>
   );
+}
+
+/** The nearest scroll position at or above `want` that starts on a whole line. */
+function wholeLine(box: HTMLElement, want: number) {
+  let top = 0;
+  for (const p of box.querySelectorAll<HTMLElement>('p')) {
+    if (p.offsetTop > want) break;
+    const line = parseFloat(getComputedStyle(p).lineHeight), lines = Math.round(p.offsetHeight / line);
+    top = p.offsetTop + Math.min(lines - 1, Math.floor((want - p.offsetTop) / line)) * line;
+  }
+  return top;
 }
 
 function Paras({ letter, own, stop, base, mark, point }: { stop: number; letter: Letter; own: Set<number> | null; base: Set<number> | null; mark?: number; point?: number }) {
