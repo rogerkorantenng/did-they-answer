@@ -13,7 +13,7 @@ export function loadFilm() {
 
 export const Stamp = () => <>
   <img class="pad" src="/desk/scene/pad.webp" alt="" />
-  <div class="stamp" aria-hidden="true"><img src="/desk/scene/stamp-rest.webp" alt="" /></div>
+  <div class="stamp" aria-hidden="true"><img src="/desk/scene/stamp-fly.webp" alt="" /></div>
   <canvas class="press" width="840" height="960" aria-hidden="true" />
 </>;
 
