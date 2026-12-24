@@ -1,0 +1,33 @@
+{
+ "pairs": 153,
+ "refusal": {
+  "first": 15,
+  "second": 76,
+  "onlyFirst": 2,
+  "onlySecond": 63
+ },
+ "noPlans": {
+  "first": 3,
+  "second": 56,
+  "onlyFirst": 0,
+  "onlySecond": 53
+ },
+ "understands": {
+  "first": 75,
+  "second": 75,
+  "onlyFirst": 7,
+  "onlySecond": 7
+ },
+ "committed": {
+  "first": 71,
+  "second": 67,
+  "onlyFirst": 7,
+  "onlySecond": 3
+ },
+ "money": {
+  "first": 46,
+  "second": 43,
+  "onlyFirst": 4,
+  "onlySecond": 1
+ }
+}
