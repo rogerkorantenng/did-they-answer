@@ -48,6 +48,7 @@ export function Record({ index }: { index: Index }) {
         </tbody>
       </table></div>
       <p class="small">The range is a 95% interval. In the {t.aiOnlyRight + t.shorterOnlyRight} petitions where one was right and the other wrong, the AI was right in {t.aiOnlyRight}.</p>
+      <p>It also says how sure it is, and that is worth something: {t.bySureness.map((b, i) => `${i ? (i === 2 ? ' and ' : ', ') : ''}${b.ai} of ${b.pairs} right when it said ${b.low} to ${b.high} out of 100`).join('')}.</p>
 
       <h2>The {wrong.length} it got wrong</h2>
       <ul class="misses">{wrong.map((p) => <li key={p.id}><a href={`/pair/${p.id}`} onClick={go}>{p.request}</a>, {p.sure} out of 100 sure</li>)}</ul>
@@ -62,7 +63,7 @@ export function Record({ index }: { index: Index }) {
 
       <h2>Where the letters come from</h2>
       <p>Petitions with 10,000 signatures get a written reply from the Government. The Petitions Committee, a group of MPs from different parties, can ask for a better one. We found 161 petitions since 2020 where the page shows a second reply after the first. We left out 8: in 6 both letters have the same main text, and in 2 the page gives a different reason or none.</p>
-      <p>Both letters lose the same things: the one-line summary, the notice about the second reply, the department’s sign-off and web addresses. The summary line sometimes answers the request by itself, so you can open it once you have chosen. The opening round starts with a short, clear example we picked by hand. The rest follow a rule: under 1,100 words together, similar in length, mostly different wording, and as many where the second letter is longer as where it is not. The AI got all of those right, so we added its shortest mistake of the same kind for visitors to see.</p>
+      <p>Both letters lose the same things: the one-line summary, the notice about the second reply, the department’s sign-off and web addresses. The summary line sometimes answers the request by itself, so you can open it once you have chosen. The opening round starts with a short, clear example we picked by hand. The rest follow a rule: under 1,100 words together, similar in length, mostly different wording, and as many where the second letter is longer as where it is not. The AI got all of those right, so we added its shortest mistake of the same kind, in second place, for visitors to see.</p>
       <p>The code marks which words are new. The AI only returns letter names, a number and sentence numbers; the page looks up the words, so it cannot misquote.</p>
     </article>
   );

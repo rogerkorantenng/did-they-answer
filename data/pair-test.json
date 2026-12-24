@@ -105,6 +105,26 @@
    0.832
   ]
  },
+ "bySureness": [
+  {
+   "low": 80,
+   "high": 100,
+   "pairs": 81,
+   "ai": 80
+  },
+  {
+   "low": 65,
+   "high": 79,
+   "pairs": 43,
+   "ai": 40
+  },
+  {
+   "low": 50,
+   "high": 64,
+   "pairs": 29,
+   "ai": 23
+  }
+ ],
  "aiOnlyRight": 28,
  "shorterOnlyRight": 5,
  "pValue": 0.0001,

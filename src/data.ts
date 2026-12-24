@@ -5,11 +5,11 @@ export type Reading = { pick: Side; sure: number; answers: Record<Side, number[]
 export type Pair = {
   id: number; url: string; request: string; background: string; signatures: number;
   firstReply: string; secondReply: string; department: string | null;
-  first: Letter; second: Letter; firstSummary: string | null; secondSummary: string | null; firstWords: number; secondWords: number; sentBack: Side; reading: Reading | null;
+  first: Letter; second: Letter; firstSummary: string | null; secondSummary: string | null; firstWords: number; secondWords: number; sentBack: Side; reading: Reading | null; key: { n: number; by: 'ai' | 'code' } | null;
 };
 export type Listed = { id: number; request: string; year: string; signatures: number; department: string | null; right: boolean; sure: number | null; shorter: number };
 export type Tally = { pairs: number; ai: number; aiInterval: [number, number]; shorter: number; shorterInterval: [number, number] };
-export type Test = Record<'all' | 'lengthBalanced' | 'secondNotLonger' | 'beforeElection' | 'afterElection' | 'y2026' | 'openingRound', Tally> & { aiOnlyRight: number; shorterOnlyRight: number; pValue: number };
+export type Test = Record<'all' | 'lengthBalanced' | 'secondNotLonger' | 'beforeElection' | 'afterElection' | 'y2026' | 'openingRound', Tally> & { bySureness: { low: number; high: number; pairs: number; ai: number }[]; aiOnlyRight: number; shorterOnlyRight: number; pValue: number };
 export type Index = { round: number[]; shownMiss: number | null; balanced: number[]; pairs: Listed[]; test: Test };
 
 const kept = new Map<string, Promise<unknown>>();

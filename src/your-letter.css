@@ -2,7 +2,7 @@
 .yl h1 { font: 800 clamp(2.3rem, 5.6vw, 4rem)/.97 var(--big); margin: 0 0 .8rem; max-width: 44ch; }
 .yl h1:focus { outline: none; }
 .yl-lead { font-size: clamp(1.15rem, 2vw, 1.3rem); max-width: 60ch; margin: 0 0 1.4rem; }
-.yl-hint { font-size: 1rem; color: #3c4876; margin: 0; max-width: 68ch; }
+.yl-hint { font-size: 1rem; color: var(--hush); margin: 0; max-width: 68ch; }
 
 .yl-try > p:first-child { margin: 0 0 .5rem; }
 .yl-try div { display: flex; flex-wrap: wrap; gap: .6rem; }
@@ -13,18 +13,18 @@
 /* Two sheets on the table: the note you sent, and the longer letter that came back. */
 .yl-pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.4rem clamp(1.2rem, 3vw, 2.5rem); align-items: start; margin-top: .8rem; }
 .yl-field label { display: block; font: 800 1.9rem/1.05 var(--big); }
-.yl-field textarea { font: 400 1.09rem/1.6 var(--letter); border-radius: 0; margin-top: .6rem; padding: 1.1rem 1.2rem; resize: vertical; box-shadow: 0 14px 30px -18px #17244f80; }
+.yl-field textarea { font: 400 1.09rem/1.6 var(--letter); border-radius: 0; margin-top: .6rem; padding: 1.1rem 1.2rem; resize: vertical; box-shadow: 0 14px 30px -18px #2b1a0e80; }
 .yl-field textarea[aria-invalid='true'] { border-width: 4px; padding: calc(1.1rem - 2px) calc(1.2rem - 2px); }
 .yl-problem { font-weight: 650; margin: .6rem 0 0; padding: .6rem .9rem; background: var(--ink); color: #fff; max-width: 60ch; }
 
 .yl-send { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; margin-top: 1.3rem; }
-.yl-send .btn[aria-disabled='true'] { background: #3c4876; border-color: #3c4876; cursor: progress; }
+.yl-send .btn[aria-disabled='true'] { background: var(--hush); border-color: var(--hush); cursor: progress; }
 .yl-status { margin: 0; }
 .yl-plain { margin-top: 1.8rem; }
 .yl-plain p { margin: 0 0 .5rem; max-width: 72ch; }
 
 .yl-result { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 1.4rem clamp(1.4rem, 4vw, 3.5rem); align-items: start; }
-.yl-asked { background: var(--paper); border-radius: 14px; box-shadow: inset 0 0 0 2px var(--deep), inset 0 5px 12px #17244f2e; padding: 1.1rem 1.3rem 1.2rem; }
+.yl-asked { background: var(--paper); border-radius: 14px; box-shadow: inset 0 0 0 2px var(--deep), inset 0 5px 12px #2b1a0e2e; padding: 1.1rem 1.3rem 1.2rem; }
 .yl-asked h2 { font: 800 1.6rem/1.05 var(--big); margin: 0 0 .5rem; }
 .yl-asked p { margin: 0; white-space: pre-line; }
 .yl-sheet { padding: clamp(1.2rem, 4vw, 3rem); font: 400 1.13rem/1.65 var(--letter); }

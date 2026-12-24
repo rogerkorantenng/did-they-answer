@@ -5,6 +5,7 @@ import json, math, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ELECTION = '2024-07-05'
 LEAD = 624406  # chosen by hand as a short, clear first example; everything after it follows the rule
+DECIDES = re.compile(r"no (current )?plans|will not|does not intend|do(es)? not believe|not planning|we will introduce|ha(ve|s) no intention", re.I)
 LINE = re.compile(r'^\s*(\d{4})\s*\|\s*([AB])\s*\|\s*(\d{1,3})\s*\|\s*([^|]*)\|\s*([^|]*)\|\s*([^|]*?)\s*$')
 
 def refs(text, side, top):
@@ -62,7 +63,8 @@ def balanced(R):
 def opening_round(R, missed=()):
     """Short pairs of like length with mostly different wording. As many where the second reply is
     longer as where it is not, so length gives nothing away.
-    The model got all eight right, so its shortest miss that meets the same limits goes in fourth
+    The model got all eight right, so its shortest miss that meets the same limits goes in first,
+    right after the hand-picked example: the best sign we have that a pair is hard to call
     (rule added after scoring, so that visitors meet a mistake)."""
     ok = [r for r in R if .8 <= r['secondWords'] / r['firstWords'] <= 1.25 and r['alike'] < .75 and r['firstWords'] + r['secondWords'] <= 1100]
     no = [r for r in ok if not_longer(r)]
@@ -75,8 +77,17 @@ def opening_round(R, missed=()):
         if new: out.append(new.pop(0))
     ids = {r['id'] for r in R if .8 <= r['secondWords'] / r['firstWords'] <= 1.25 and r['alike'] < .75 and r['firstWords'] + r['secondWords'] <= 1100}
     miss = sorted((r for r in missed if r['id'] in ids and r['id'] not in out), key=lambda r: r['firstWords'] + r['secondWords'])
-    if miss: out.insert(3, miss[0]['id'])
+    if miss: out.insert(0, miss[0]['id'])
     return out
+
+def key_sentence(r, reading):
+    """The sentence shown beside the ruling: the model's choice when it picked the right letter,
+    otherwise the first new sentence in the second reply with a plain deciding phrase, found by code."""
+    if reading and reading['pick'] == r['sentBack'] and reading['best']: return dict(n=reading['best'][0], by='ai')
+    for p in r['second']:
+        for s in p:
+            if any(DECIDES.search(s['t'][a:b]) for a, b in s['new']): return dict(n=s['n'], by='code')
+    return None
 
 def main():
     out, keyfile = sys.argv[1:3]
@@ -110,6 +121,7 @@ def main():
         y2026=tally([x for x in readings if R[x['id']]['firstReply'] >= '2026']),
         lengthBalanced=tally([x for x in readings if x['id'] in bal]),
         openingRound=tally([x for x in readings if x['id'] in rd]),
+        bySureness=[dict(low=a, high=b, pairs=sum(a <= x['reading']['sure'] <= b for x in readings if x['reading']), ai=sum(x['right'] for x in readings if x['reading'] and a <= x['reading']['sure'] <= b)) for a, b in ((80, 100), (65, 79), (50, 64))],
         aiOnlyRight=ai_only, shorterOnlyRight=rule_only, pValue=round(sign_test(ai_only, rule_only), 4), unreadable=bad, missing=[key[c]['id'] for c in key if c not in got])
     json.dump(readings, open(os.path.join(ROOT, 'data', 'readings.json'), 'w'), indent=0)
     json.dump(test, open(os.path.join(ROOT, 'data', 'pair-test.json'), 'w'), indent=1)
@@ -117,7 +129,8 @@ def main():
     index = []
     for x in readings:
         r = R[x['id']]
-        json.dump({**r, 'sentBack': x['sentBack'], 'reading': x['reading']}, open(os.path.join(pub, 'pairs', f"{r['id']}.json"), 'w'), ensure_ascii=False)
+        full = {**r, 'sentBack': x['sentBack'], 'reading': x['reading']}
+        json.dump({**full, 'key': key_sentence(full, x['reading'])}, open(os.path.join(pub, 'pairs', f"{r['id']}.json"), 'w'), ensure_ascii=False)
         index.append(dict(id=r['id'], request=r['request'], year=r['firstReply'][:4], signatures=r['signatures'], department=r['department'], right=x['right'], sure=x['reading'] and x['reading']['sure'], shorter=shorter(r)))
     json.dump(dict(round=rd, shownMiss=next((i for i in rd if not next(x['right'] for x in readings if x['id'] == i)), None), balanced=sorted(bal), pairs=index, test=test), open(os.path.join(pub, 'index.json'), 'w'), ensure_ascii=False)
     print(json.dumps(test, indent=1)); print('opening round', len(rd), [(i, R[i]['request'], next(x['right'] for x in readings if x['id'] == i)) for i in rd])

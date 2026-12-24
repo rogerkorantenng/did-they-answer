@@ -72,7 +72,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
         ? <div class="bar"><span id="q">Which one was sent back?</span><div role="group" aria-labelledby="q">{SIDES.map((s) => <button key={s} class="btn" onClick={() => choose(s)}>Letter {s}</button>)}</div></div>
         : <div class="after">
             {tally.seen > 0 && <p>So far: you {tally.you} of {tally.seen}, the AI {tally.ai} of {tally.seen}. Always choosing the shorter letter would have got {tally.shorter}.</p>}
-            <p>Over all {index.test.all.pairs} petitions, the AI matched the MPs in {index.test.all.ai} and the shorter-letter rule in {index.test.all.shorter}, counting ties as half.{id === index.shownMiss && only === undefined && ' The rule for this round brought up no AI mistakes, so we added this one for you to see.'}</p>
+            <p>Over all {index.test.all.pairs} petitions, the AI matched the MPs in {index.test.all.ai} and always choosing the shorter letter in about {Math.round(index.test.all.shorter)}.{id === index.shownMiss && only === undefined && ' The rule for this round brought up no AI mistakes, so we added this one for you to see.'}</p>
             {last
               ? <p>{only === undefined && 'That is the whole opening round. '}<a class="btn" href="/find" onClick={go}>Find another petition</a> <a class="btn-quiet" href="/record" onClick={go}>See the AI’s full record</a></p>
               : <button class="btn" onClick={next}>Next petition</button>}
@@ -86,17 +86,20 @@ function Verdict({ pair, guess, box }: { pair: Pair; guess: Side; box: { current
   const back = pair.sentBack, second = other(back);
   const right = guess === back, aiRight = r?.pick === back;
   const best = r?.best.length ? find(letterOn(pair, other(r.pick)), r.best[0]) : undefined;
+  const key = pair.key && find(pair.second, pair.key.n);
   return (
     <section class="verdict" ref={box} tabIndex={-1} aria-live="polite">
       <h2>{right ? `Yes. MPs sent back letter ${back}.` : `MPs sent back letter ${back}, not letter ${guess}.`}</h2>
-      <p>The petition page says: <q>The Petitions Committee requested a response which more directly addressed the request of the petition.</q> The first reply is dated {day(pair.firstReply)}; letter {second} followed on {day(pair.secondReply)}. <a href={pair.url}>See the petition page</a></p>
-      {r && <p class="ai">
-        Claude Haiku read the same two letters in the same order, without being told. It picked letter {r.pick}, {r.sure} out of 100 sure. {aiRight ? 'That matches the MPs.' : 'That does not match the MPs.'}{' '}
-        {!best ? `It found no sentence in letter ${other(r.pick)} that gives an answer the other lacks.`
-          : aiRight ? <>The sentence it chose as the best answer is underlined in letter {second}.</>
-          : <>It chose this from letter {back} as the best answer: <q>{best.t}</q></>}
-      </p>}
-      <p class="look">In letter {second}, <mark>the marked words</mark> are new or reworded. Do they answer the request? MPs asked for that, but you can read it differently.</p>
+      {key && <figure class="slip">
+        <blockquote>{stretches(key).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</blockquote>
+        <figcaption>Letter {second} says this. Letter {back} did not. {pair.key!.by === 'ai' ? 'Claude Haiku chose it as the best answer.' : 'Our code found it, by its deciding words. The AI missed it.'} Does it answer the request? You can disagree.</figcaption>
+      </figure>}
+      <div class="said">
+        <p>The petition page says: <q>The Petitions Committee requested a response which more directly addressed the request of the petition.</q> The first reply is dated {day(pair.firstReply)}; letter {second} followed on {day(pair.secondReply)}. <a href={pair.url}>See the petition page</a></p>
+        {r && <p>Claude Haiku read the same two letters in the same order, without being told. It picked letter {r.pick}, {r.sure} out of 100 sure. {aiRight ? 'That matches the MPs.' : 'That does not match the MPs.'}{' '}
+          {!best ? `It found no sentence in letter ${other(r.pick)} that gives an answer the other lacks.` : !aiRight && <>It chose this from letter {back} as the best answer: <q>{best.t}</q></>}</p>}
+        <p>In letter {second} below, all the <mark>marked words</mark> are new or reworded.</p>
+      </div>
     </section>
   );
 }

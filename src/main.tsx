@@ -43,7 +43,7 @@ function App() {
           : <p class="note">There is no page here. <a href="/" onClick={go}>Go to the letters</a>.</p>}
       </main>
       <footer class="foot">
-        <p>Petitions and replies: <a href="https://petition.parliament.uk">petition.parliament.uk</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. We removed web addresses, sign-offs and summary lines from the letters.</p>
+        <p>Petitions and replies: <a href="https://petition.parliament.uk">petition.parliament.uk</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. In the game, the letters are shown without web addresses, sign-offs and summary lines.</p>
         <p>This site is not run by Parliament or the Government. It asks whether a reply deals with the request, never whether the request is a good idea.</p>
       </footer>
     </>
