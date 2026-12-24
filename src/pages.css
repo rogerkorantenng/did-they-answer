@@ -49,7 +49,7 @@
 .record .note-paper > div { padding-bottom: 0; }
 .record .note-paper h2 { font-size: 31px; } .note-paper h3 { font: 600 21px/1.2 var(--display); margin: 26px 0 8px; }
 .record .note-paper > div > .btn-quiet { position: sticky; bottom: 0; display: block; width: calc(100% + 64px); min-height: 60px; margin: 22px -32px 0; border: 0; border-top: 1.5px solid #1b151055; border-radius: 0; background: #ece1c8; }
-.record .note-paper > div > .btn-quiet:hover { background: #ffe781; }
+@media (hover: hover) { .record .note-paper > div > .btn-quiet:hover { background: #ffe781; } }
 .record .note-paper > div > .btn-quiet:focus-visible { outline-color: var(--ink); outline-offset: -5px; }
 .note-paper table { width: 100%; border-collapse: collapse; font: 400 15px/1.35 var(--sans); font-variant-numeric: tabular-nums; margin: 4px 0 16px; }
 .note-paper th, .note-paper td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid #5c534640; font-weight: 500; }
@@ -73,7 +73,7 @@
 .ledger::before { content: ''; position: absolute; inset: 3px -3px -4px 4px; z-index: -1; rotate: .9deg; background: linear-gradient(142deg, #e9dcc0, #cbb993); box-shadow: 6px 9px 14px #0009, 20px 32px 50px #0009; border-radius: 2px; }
 .ledger > .paper { position: absolute; inset: 0; }
 .leaf { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; padding: calc(34 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u)); mask: linear-gradient(#0000, #000 calc(20 * var(--u)) calc(100% - 46 * var(--u)), #0000); }
-.leaf::-webkit-scrollbar { width: 12px; } .leaf::-webkit-scrollbar-track { background: none; } .leaf::-webkit-scrollbar-thumb { background: #5c534680; background-clip: content-box; border: 3px solid #0000; border-radius: 9px; }
+.leaf::-webkit-scrollbar, .record .note-paper::-webkit-scrollbar { width: 14px; } .leaf::-webkit-scrollbar-track, .record .note-paper::-webkit-scrollbar-track { background: #e3d6b8; box-shadow: inset 1px 0 0 #5c534630; } .leaf::-webkit-scrollbar-thumb, .record .note-paper::-webkit-scrollbar-thumb { background: #7d6f5a; background-clip: content-box; border: 4px solid #0000; border-radius: 9px; }
 .leaf section + section { margin-top: calc(40 * var(--u)); }
 .leaf h2 { font: 600 calc(29 * var(--u))/1.2 var(--display); margin: 0; padding-bottom: calc(12 * var(--u)); border-bottom: 2px solid var(--ink); }
 .leaf .small { font: 400 max(14px, calc(15 * var(--u)))/1.45 var(--sans); color: var(--soft); margin-top: calc(14 * var(--u)); }
@@ -98,11 +98,11 @@
   .count-sheet .rule { font-size: 16.5px; }
   .record .more { flex-direction: column; margin-top: 18px; } .record .more .quiet { font-size: 16px; text-align: left; }
   .record .note-paper > div { padding: 24px 20px 0; } .record .note-paper > div > .btn-quiet { margin: 20px -20px 0; width: calc(100% + 40px); }
-  .rows li { flex-wrap: wrap; gap: 3px 8px; padding: 11px 8px; margin: 0 -8px; } .rows a { flex: 1 0 100%; } .rows span:not(.unseen) { margin-left: auto; }
+  .rows li { flex-wrap: wrap; gap: 3px 8px; padding: 11px 8px; margin: 0 -8px; } .rows a, .on-desk .note-paper .rows a { flex: 1 0 100%; } .rows span:not(.unseen) { margin-left: auto; }
 
   .note-paper table, .note-paper tbody, .note-paper tr, .note-paper th[scope=row], .note-paper td { display: block; } .note-paper thead { position: absolute; clip-path: inset(50%); }
   .note-paper tr { padding: 12px 0; border-bottom: 1px solid #5c534640; } .note-paper tbody th { font-weight: 600; font-size: 16px; padding: 0 0 4px; border: 0; }
-  .note-paper td { display: flex; gap: 6px; align-items: baseline; padding: 2px 0; border: 0; flex-wrap: wrap; } .note-paper td::before { content: attr(data-l); flex: 0 0 9.4em; color: var(--soft); }
+  .note-paper td { display: grid; grid-template-columns: 9.4em 1fr; align-items: baseline; padding: 3px 0; border: 0; } .note-paper td::before { content: attr(data-l); color: var(--soft); } .note-paper td span { grid-column: 2; }
 
   .finder { display: flex; flex-direction: column; height: max(100dvh, 700px); padding: 66px var(--m) 20px; }
   .ask { position: static; width: auto; } .ask h1 { font-size: 34px; line-height: 1.04; letter-spacing: -.02em; }
