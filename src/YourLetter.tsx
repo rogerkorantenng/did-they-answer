@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import saved from '../data/saved-readings.json';
 import './your-letter.css';
 
@@ -47,7 +47,7 @@ export default function YourLetter() {
   const boxes = { question: useRef<HTMLTextAreaElement>(null), letter: useRef<HTMLTextAreaElement>(null) };
 
   useEffect(() => () => waiting.current?.abort(), []);
-  useEffect(() => { // back from a result: start again at the top of the form
+  useLayoutEffect(() => { // back from a result: start again at the top of the form
     if (!result && came.current) top.current?.focus();
     came.current = !!result;
   }, [result]);
@@ -153,7 +153,7 @@ function Answer({ reading, question, example, back, fresh }: Result & { back: ()
   const picked = reading.answers.length;
   const nth = picked > 1 ? 'sentences' : 'sentence';
 
-  useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, []);
+  useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, []);
 
   return (
     <div class="yl">
