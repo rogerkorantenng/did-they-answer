@@ -46,16 +46,24 @@ const settled = (page) => page.waitForSelector('.letter, .note:not([role=status]
 /** The words of a letter as shown, without our own small labels. */
 const shown = (page, side) => page.evaluate((s) => {
   const el = document.querySelector(`.letter[aria-label="Letter ${s}"]`).cloneNode(true);
-  el.querySelectorAll('small').forEach((x) => x.replaceWith(' '));
+  el.querySelectorAll('small, .gap').forEach((x) => x.replaceWith(' '));
   return {
     text: [...el.querySelectorAll(':scope > p:not(.fold):not(.from)')].map((x) => x.textContent).join(' ').replace(/\s+/g, ' ').trim(),
     marks: [...el.querySelectorAll('mark')].map((x) => x.textContent),
     point: [...el.querySelectorAll('.point')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()),
-    folds: [...el.querySelectorAll('.fold')].map((x) => +x.textContent.match(/for (\d+) words/)[1]),
+    folds: [...el.querySelectorAll('.fold')].map((x) => +(x.textContent.match(/(\d+) words are the same/)?.[1] ?? 0)),
     returned: !!el.querySelector('.returned'),
     from: el.querySelector('.from')?.textContent ?? null,
   };
 }, side);
+
+const width = (page) => page.viewportSize().width;
+/** Choose, and stay with it if the AI objects. */
+async function answer(page) {
+  await page.click('.bar button >> nth=0'); await page.waitForSelector('.doubt, .verdict');
+  if (await page.$('.doubt')) await page.click('.doubt button >> nth=0');
+  await page.waitForSelector('.verdict');
+}
 
 /** On a loaded pair page: read both letters, choose, and check everything the ruling says. */
 async function playOne(page, id, wrong, where) {
@@ -71,9 +79,20 @@ async function playOne(page, id, wrong, where) {
     const left = v.text ? v.text.split(' ').length : 0;
     same(left + v.folds.reduce((a, b) => a + b, 0), all, where, `letter ${s} words shown and folded`);
     ok(left >= 25, where, `letter ${s} shows only ${left} of its own words when folded`);
+    if (width(page) < 760) ok(await page.isVisible(`.letter[aria-label="Letter ${s}"]`), where, `letter ${s} is hidden on a phone`);
   }
-  await page.click(`.bar button:text-is("${wrong ? second : back} was sent back")`);
+  const guess = wrong ? second : back;
+  await page.click(`.bar button:text-is("${guess} was sent back")`);
+  if (r.pick !== guess) { // the AI objects, shows its sentence, and leaves the choice open
+    await page.waitForSelector('.doubt');
+    const why = flat(await page.textContent('.doubt')), its = r.best.length && on(guess).flat().find((s) => s.n === r.best[0]).t;
+    ok(why.includes(`You say MPs sent back letter ${guess}. Claude Haiku says letter ${r.pick}, and it is ${r.sure} out of 100 sure.`), where, 'what the AI says when it disagrees');
+    ok(!its || why.includes(flat(its)), where, 'the AI’s sentence when it disagrees');
+    ok(!(await page.$('.returned, .point, mark, .verdict')), where, 'the ruling shows before the second choice');
+    await page.click(`.doubt button:text-is("Stay with ${guess}")`);
+  } else ok(!(await page.$('.doubt')), where, 'the AI objects although it agrees');
   await page.waitForSelector('.verdict');
+  same(!!(await page.$('.turn')), r.pick !== guess, where, 'line about staying');
   same(await page.textContent('.verdict h2'), wrong ? `MPs sent back letter ${back}, not letter ${second}.` : `Yes. MPs sent back letter ${back}.`, where, 'ruling');
   const said = flat(await page.textContent('.verdict'));
   ok(said.includes(`The first reply is dated ${day(p.firstReply)}; letter ${second} followed on ${day(p.secondReply)}.`), where, 'dates');
@@ -86,11 +105,7 @@ async function playOne(page, id, wrong, where) {
     const v = await shown(page, other(r.pick));
     ok(v.point.length === 1, where, 'the underlined sentence is folded away');
   }
-  for (const b of await page.$$('.unfold')) if (await b.isVisible()) await b.click();
-  if (await page.isVisible('.tabs')) { // phone: the other letter’s fold button is behind its tab
-    for (const s of 'AB') { await page.click(`.tabs button:text-is("Letter ${s}")`); for (const b of await page.$$('.unfold[aria-expanded=false]')) if (await b.isVisible()) await b.click(); }
-    await page.click(`.tabs button:text-is("Letter ${second}")`);
-  }
+  for (const b of await page.$$('.fold button')) await b.click();
   for (const s of 'AB') {
     const v = await shown(page, s);
     same(v.text, letterText(on(s)), where, `letter ${s} word for word`);
@@ -104,7 +119,7 @@ async function playOne(page, id, wrong, where) {
   ok(slip || !k2, where, 'no key sentence');
   if (!k2) { // no sentence settles it: the summary line stands in, and says so
     same(slip && flat(await slip.textContent()), p.secondSummary && flat(p.secondSummary), where, 'summary line in place of a key sentence');
-    ok(p.secondSummary ? /summary line printed above letter/.test(said) : /found one new sentence/.test(said), where, 'the page does not say why there is no key sentence');
+    ok(p.secondSummary ? /The petition page prints this above the letter/.test(said) : /no single new sentence/.test(said), where, 'the page does not say why there is no key sentence');
   }
   const fresh = p.second.flat().some((x) => x.new.length);
   same(/all the marked words are new or reworded/.test(said), fresh, where, 'line about marked words');
@@ -148,7 +163,7 @@ async function round(width, height) {
       if (width > 1000) { // start again
         await page.click('text=Play the round again'); await page.waitForSelector('.bar');
         same(await page.textContent('h1'), pairs.get(index.round[0]).request, where, 'petition after starting again');
-        await page.click('.bar button >> nth=0'); ok(/of 1, the AI/.test(await page.textContent('.after')), where, 'score is not reset by starting again');
+        await answer(page); ok(/of 1, the AI/.test(await page.textContent('.after')), where, 'score is not reset by starting again');
       }
     }
   }
@@ -300,10 +315,10 @@ async function looks() {
       if (path === '/') {
         const bar = await page.$eval('.bar', (b) => b.getBoundingClientRect().height / innerHeight);
         ok(bar < 0.35, `/ ${w}px, text at 200%`, `the answer bar covers ${Math.round(bar * 100)}% of the screen`);
-        await page.click('.bar button >> nth=0'); await noSideways(page, `ruling ${w}px, text at 200%`); await shot(page, `zoom-${w}-ruling`);
+        await answer(page); await noSideways(page, `ruling ${w}px, text at 200%`); await shot(page, `zoom-${w}-ruling`);
       }
     }
-    await page.goto(`${URL_}/`); await settled(page); await page.click('.bar button >> nth=0'); await page.waitForSelector('.verdict'); await readable(page, `ruling ${w}px`);
+    await page.goto(`${URL_}/`); await settled(page); await answer(page); await readable(page, `ruling ${w}px`);
     const moving = await page.evaluate(() => document.getAnimations().length); ok(!moving, `ruling ${w}px`, 'something moves although the visitor asked for less motion');
     await page.context().close();
   }
@@ -326,8 +341,9 @@ async function keyboard() {
   await page.keyboard.press('Tab'); ok((await at()).what.includes('Skip'), where, 'the skip link is not first');
   await page.keyboard.press('Enter'); same(await page.evaluate(() => document.activeElement.id), 'main', where, 'skip link target');
   await tabTo('Why they asked'); await page.keyboard.press('Enter'); ok(await page.isVisible('.window details p'), where, 'Why they asked does not open');
-  const answer = await page.$eval('.bar button >> nth=0', (b) => b.textContent);
-  await tabTo(answer); await page.keyboard.press('Enter'); await page.waitForSelector('.verdict'); await page.waitForTimeout(600);
+  const first = await page.$eval('.bar button >> nth=0', (b) => b.textContent);
+  await tabTo(first); await page.keyboard.press('Enter'); await page.waitForSelector('.doubt, .verdict'); await page.waitForTimeout(600);
+  if (await page.$('.doubt')) { ok(await page.evaluate(() => document.activeElement.classList.contains('doubt')), where, 'focus does not land on the AI’s objection'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); await page.waitForSelector('.verdict'); await page.waitForTimeout(600); }
   ok(await page.evaluate(() => document.activeElement.classList.contains('verdict')), where, 'focus does not land on the ruling');
   ok(await page.$eval('.verdict', (v) => { const t = v.getBoundingClientRect().top; return t >= 0 && t < innerHeight / 2; }), where, 'the ruling is not brought into view');
   await tabTo('Next petition'); await page.keyboard.press('Enter'); await page.waitForSelector('.bar'); await page.waitForTimeout(300);

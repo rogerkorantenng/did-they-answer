@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import patterns from '../data/patterns.json';
-import { canFold, find, getPair, letterOn, num, other, stretches, words, type Index, type Letter, type Pair, type Side } from './data';
+import { canFold, find, getPair, letterOn, num, other, stretches, words, type Index, type Letter, type Pair, type Sentence, type Side } from './data';
 import { go } from './route';
 
 type Tally = { seen: number; you: number; ai: number; shorter: number };
@@ -178,8 +178,9 @@ function Sheet({ pair, side, told }: { pair: Pair; side: Side; told: boolean }) 
 }
 
 function Paras({ letter, own, marks, point }: { letter: Letter; own: boolean; marks: boolean; point?: number }) {
-  return <>{letter.filter((p) => !own || p.some((s) => !s.same)).map((p) => <p key={p[0].n}>{p.map((s, i) => {
-    if (own && s.same) return i && p[i - 1].same ? null : <span key={s.n} class="gap" aria-hidden="true">[…] </span>;
+  return <>{letter.filter((p) => !own || p.some((s) => !s.same || s.n === point)).map((p) => <p key={p[0].n}>{p.map((s, i) => {
+    const hidden = (x: Sentence) => own && x.same && x.n !== point;
+    if (hidden(s)) return i && hidden(p[i - 1]) ? null : <span key={s.n} class="gap" aria-hidden="true">[…] </span>;
     const text = marks ? stretches(s).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t)) : s.t;
     return s.n === point ? <span key={s.n}><span class="point">{text}</span><small class="by"> Claude Haiku pointed here. </small></span> : <span key={s.n}>{text} </span>;
   })}</p>)}</>;

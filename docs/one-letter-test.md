@@ -67,3 +67,5 @@ Draft 3 on the design set: catch 14%, false alarm 2% (or 74% and 36% when an imp
 - Whole-letter rule: score below 56; a letter for which no sentence is named counts as 0.
 - Length rule: fewer than 310 words.
 - Each batch file is read by a fresh Haiku with the prompt and nothing else, once per method. The second replies sit in batches of their own, so their rates are a side note and not part of the pass mark. A batch is read again only if lines are missing or unreadable, and that is recorded here.
+
+**Added after the freeze, before any test answer was written:** a second rule with no AI, for comparison only. It faults a letter with none of the plain refusal wordings in `pipeline/patterns.py`. On the design set: catch 88%, false alarm 60%. It is not part of the pass mark.

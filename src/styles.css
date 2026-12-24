@@ -129,7 +129,8 @@ input, textarea { display: block; width: 100%; font: 400 1.1rem/1.4 var(--ui); c
   .told .letter header { min-height: 4.2rem; padding-right: 9rem; flex-wrap: wrap; gap: 0 1rem; align-content: flex-start; }
 .letter h2 { font-size: 1.6rem; }
   .bar { flex-direction: column; align-items: stretch; gap: .45rem; font-size: 1.05rem; line-height: 1.15; padding-block: .6rem .7rem; }
-  .bar .btn { flex: 1 1 0; min-width: 0; padding: .75rem .4rem; }
+  .bar span { font-size: min(1.05rem, 5vw); }
+  .bar .btn { flex: 1 1 0; min-width: 0; padding: .75rem .4rem; font-size: min(1.1rem, 5.2vw); }
   table { min-width: 0; }
   thead { position: absolute; left: -99em; }
   tr { display: block; border-bottom: 1px solid #2b1a0e40; padding: .6rem 0; }
