@@ -38,7 +38,7 @@ export function bringDown(scene: HTMLElement) {
   if (!stamp || !mark || !press || calm()) return;
   const start = from; from = 'none';
   stamp.style.transition = 'none'; stamp.style.transform = '';
-  const m = mark.getBoundingClientRect(), o = press.offsetParent!.getBoundingClientRect(), k = (mark.parentElement!.offsetWidth * .74) / 400;
+  const m = mark.getBoundingClientRect(), o = press.offsetParent!.getBoundingClientRect(), k = (parseFloat(getComputedStyle(mark).width) || 400) / 400;
   const mx = m.left + m.width / 2, my = m.top + m.height / 2, w = 560 * k;
   press.style.width = `${w}px`; press.style.left = `${mx - o.left - 280 * k}px`; press.style.top = `${my - o.top - 360 * k}px`;
   const pen = press.getContext('2d')!, began = performance.now(), away = FLY + FRAMES * STEP;
