@@ -40,7 +40,7 @@
 .yl-end { margin-top: 1.8rem; scroll-margin-top: 1rem; }
 .yl-end h2:focus { outline: none; }
 .yl-end p { margin: .5rem 0 0; max-width: 64ch; }
-.yl-end textarea { font: 400 1.09rem/1.6 var(--letter); border-radius: 0; margin-top: .8rem; padding: 1.1rem 1.2rem; resize: vertical; }
+.yl-end textarea { field-sizing: content; min-height: 14rem; font: 400 1.09rem/1.6 var(--letter); border-radius: 0; margin-top: .8rem; padding: 1.1rem 1.2rem; resize: vertical; }
 .yl-off { font-weight: 650; margin: -.4rem 0 1.4rem; }
 .yl-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
 
