@@ -9,9 +9,9 @@ def reset(w, h, px, clear=True, samples=160, tilt=0):
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
     p = bpy.context.preferences.addons['cycles'].preferences
-    p.compute_device_type = 'OPTIX'; p.get_devices()
-    for d in p.devices: d.use = d.type != 'CPU'
-    s.cycles.device = 'GPU'; s.cycles.samples = samples; s.cycles.use_denoising = not (not clear)
+    p.compute_device_type = 'CUDA'; p.refresh_devices()
+    for d in p.devices: d.use = d.type == 'CUDA'
+    s.cycles.device = 'GPU'; s.cycles.samples = samples; s.cycles.use_denoising = True
     s.render.resolution_x, s.render.resolution_y = int(w * px), int(h * px)
     s.render.film_transparent = clear
     s.view_settings.view_transform = 'Standard'
@@ -43,7 +43,7 @@ def mat(name, col, rough=.5, metal=0, coat=0, bump=None, noise=None, img=None, s
         nm = t.nodes.new('ShaderNodeNormalMap'); L(image('nor_gl', True).outputs[0], nm.inputs['Color']); nm.inputs['Strength'].default_value = bump or 1; L(nm.outputs[0], b.inputs['Normal'])
         if tint:
             mx = t.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1
-            L(image('diff').outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (*tint, 1); L(mx.outputs[2], b.inputs['Base Color'])
+            hs = t.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value = .62 if img == 'dark_wood' else 1; hs.inputs['Value'].default_value = 1.15; L(image('diff').outputs[0], hs.inputs['Color']); L(hs.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (*tint, 1); L(mx.outputs[2], b.inputs['Base Color'])
     elif bump:
         n = t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = noise or 8; n.inputs['Detail'].default_value = 9; n.inputs['Roughness'].default_value = .65
         L(mp.outputs[0], n.inputs[0]); bp = t.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = .02
@@ -102,14 +102,14 @@ def render(name): bpy.context.scene.render.filepath = f'{out}/{name}.png'; bpy.o
 def want(n): return not only or n in only
 
 if want('desk'):
-    reset(19.2, 12, 150, clear=False, samples=128); lamp(-5.5, 5, 5.2, 1500, 1.4)
+    reset(19.2, 12, 150, clear=False, samples=128); lamp(-6.5, 5.5, 7, 1900, 3)
     bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value = .1
     bpy.ops.mesh.primitive_plane_add(size=40)
-    bpy.context.object.data.materials.append(mat('w', (.1, .05, .02), .4, coat=.3, img='dark_wood', scale=.11, bump=.8, tint=(.95, .55, .33))); render('desk')
+    bpy.context.object.data.materials.append(mat('w', (.1, .05, .02), 1, img='dark_wood', scale=.11, bump=1.1, tint=(.60, .50, .38))); render('desk')
 if want('marker'):
-    reset(1.4, 3.4, 260); lamp(); catcher()
+    reset(2.2, 4, 240); lamp(); catcher()
     y = mat('y', (.95, .70, .02), .3, coat=.7); k = mat('k', (.03, .03, .03), .35); l = mat('l', (.92, .9, .84), .5)
-    for prof, m in [(smooth([(0, -1.45), (.17, -1.44), (.2, -1.3), (.21, -.4), (.21, .55)], 10), y), ([(.21, .55), (.225, .56), (.225, .62), (.2, .63)], k), (smooth([(.215, .62), (.22, .8), (.215, 1.35), (.19, 1.47), (0, 1.48)], 10), k), ([(.213, -.95), (.2145, -.95), (.2145, .25), (.213, .25)], l)]:
+    for prof, m in [(smooth([(0, -1.45), (.17, -1.44), (.2, -1.3), (.21, -.4), (.21, .55)], 10), y), ([(.21, .55), (.225, .56), (.225, .62), (.2, .63)], k), (smooth([(.215, .62), (.22, .8), (.215, 1.35), (.19, 1.47), (0, 1.48)], 10), k)]:
         o = lathe(prof, m); o.rotation_euler = (R(-90), 0, 0); o.scale = (1.35, .95, 1); o.location = (0, 0, .24)
     box((.09, .62, .04), (0, .98, .46), k, .015); render('marker')
 if want('leather'):

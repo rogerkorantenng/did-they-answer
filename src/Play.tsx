@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import patterns from '../data/patterns.json';
-import { canFold, find, getPair, letterOn, num, other, stretches, words, type Index, type Letter, type Pair, type Sentence, type Side } from './data';
+import { canFold, find, getPair, letterOn, num, other, stretches, type Index, type Letter, type Pair, type Sentence, type Side } from './data';
 import { go } from './route';
 import { bringDown } from './stamp';
 import { calm, Note, SentBack, useNarrow } from './ui';
