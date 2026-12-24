@@ -57,3 +57,13 @@ At the same false-alarm rate, parts and whole letter are about level here. With 
 - *Limits met (catch at least 50%, false alarm at most 25%), and both comparisons with the whole-letter score have a 95% interval above zero:* this becomes the main claim for Your letter.
 - *Limits met, but not clearly better:* the site may use the parts task, because it says which part was not answered. Both error rates are shown beside it, with no claim that it is better.
 - *Limits missed:* Your letter only points to sentences and gives no verdict.
+
+## Frozen
+
+Draft 3 on the design set: catch 14%, false alarm 2% (or 74% and 36% when an implied answer also counts as no answer). By the rule above, **draft 2 is kept**.
+
+- Prompt: `pipeline/prompt-parts.txt`. Whole-letter prompt: `pipeline/prompt-single.txt`.
+- Parts rule: a letter is called "not fully answered" when its main part, the first one, is coded H or N.
+- Whole-letter rule: score below 56; a letter for which no sentence is named counts as 0.
+- Length rule: fewer than 310 words.
+- Each batch file is read by a fresh Haiku with the prompt and nothing else, once per method. The second replies sit in batches of their own, so their rates are a side note and not part of the pass mark. A batch is read again only if lines are missing or unreadable, and that is recorded here.
