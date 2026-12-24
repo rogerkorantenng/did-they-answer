@@ -1,6 +1,6 @@
 // Reads one question and one letter, and asks Claude Haiku 5.5 which sentences respond.
 // The model returns only a score and sentence numbers. Code looks up the words.
-// Nothing pasted here is written to disk or to a log.
+// Nothing pasted here is written to disk or to a log. A failed call logs its kind and how long it took.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
@@ -8,7 +8,11 @@ import Anthropic from '@anthropic-ai/sdk';
 export const MODEL = 'claude-haiku-5-5';
 export const LIMITS = { question: [10, 600], letter: [60, 12000], bodyBytes: 80_000, answers: 3 };
 export const RATE = { calls: 12, windowMs: 10 * 60_000, addresses: 5000 };
-const TIMEOUT_MS = 25_000; // one retry at most, so under a minute in all
+const TIMEOUT_MS = 25_000; // for one try
+const TOTAL_MS = 52_000; // for all tries: the host stops the route at a minute
+const WAITS_MS = [1000, 3000]; // before the second and the third try
+const SHORTEST_TRY_MS = 8000;
+const OURS = new Set(['unreachable', 'busy', 'timeout', 'key_rejected']); // failures a visitor does not pay for
 
 // ---- splitting: the rules of sentences() in pipeline/build_pairs.py ----
 
@@ -166,17 +170,38 @@ function modelError(e) {
   return new ReadError('unreachable');
 }
 
-async function askClaude(client, question, paragraphs) {
+/** Lost connections, timeouts, rate limits and server errors may pass. A wrong key or a wrong request will not. */
+const passing = (e) => e instanceof Anthropic.APIConnectionError || e instanceof Anthropic.APIError && (e.status >= 500 || e.status === 408 || e.status === 409 || e.status === 429);
+
+/** The kind of failure and nothing else: a message could repeat the letter. */
+function kind(e) {
+  if (Number.isInteger(e?.status)) return String(e.status);
+  const code = [e?.cause?.code, e?.cause?.cause?.code].find((c) => /^[A-Z][A-Z0-9_]{2,40}$/.test(c ?? ''));
+  return [e?.constructor?.name ?? 'Error', code].filter(Boolean).join(' ');
+}
+
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+
+async function askClaude(client, question, paragraphs, { now = Date.now, wait = pause, log = console.error } = {}) {
   let message;
-  try {
-    message = await client.messages.create({
-      model: MODEL,
-      max_tokens: 8000, // thinking counts towards this
-      system: SYSTEM,
-      messages: [{ role: 'user', content: buildPrompt(question, paragraphs) }],
-      output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
-    }, { timeout: TIMEOUT_MS, maxRetries: 1 });
-  } catch (e) { throw modelError(e); }
+  const start = now();
+  for (let i = 0; !message; i++) {
+    const began = now();
+    try {
+      message = await client.messages.create({
+        model: MODEL,
+        max_tokens: 8000, // thinking counts towards this
+        system: SYSTEM,
+        messages: [{ role: 'user', content: buildPrompt(question, paragraphs) }],
+        output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
+      }, { timeout: Math.min(TIMEOUT_MS, TOTAL_MS - (began - start)), maxRetries: 0 });
+    } catch (e) {
+      log(`read: try ${i + 1}, ${kind(e)}, ${now() - began} ms`);
+      const left = TOTAL_MS - (now() - start) - WAITS_MS[i];
+      if (!passing(e) || !(left >= SHORTEST_TRY_MS)) throw modelError(e);
+      await wait(WAITS_MS[i]);
+    }
+  }
   if (message.stop_reason === 'refusal') throw new ReadError('refused');
   if (message.stop_reason === 'max_tokens') throw new ReadError('cut_off');
   if (message.stop_reason !== 'end_turn') throw new ReadError('bad_answer');
@@ -184,15 +209,20 @@ async function askClaude(client, question, paragraphs) {
   return checkAnswer(text, paragraphs.flat().length);
 }
 
-export async function readLetter({ question, letter }, { client, beforeCall } = {}) {
+export async function readLetter({ question, letter }, { client, beforeCall, ...tools } = {}) {
   const paragraphs = splitLetter(letter);
   if (!client) {
     const reading = savedReading(question, letter);
     if (!reading) throw new ReadError('no_key');
     return { paragraphs, ...checkAnswer(JSON.stringify(reading), paragraphs.flat().length), source: 'saved' };
   }
-  beforeCall?.();
-  return { paragraphs, ...await askClaude(client, question, paragraphs), source: 'live' };
+  const giveBack = beforeCall?.();
+  try {
+    return { paragraphs, ...await askClaude(client, question, paragraphs, tools), source: 'live' };
+  } catch (e) {
+    if (OURS.has(e.code)) giveBack?.();
+    throw e;
+  }
 }
 
 // ---- the route ----
@@ -201,6 +231,7 @@ const reply = (status, body, extra) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra },
 });
 
+/** Counts a call before it is made, so many at once cannot slip through. Returns the way to take it back. */
 function limiter(now) {
   const seen = new Map(); // address -> times of recent calls, in memory only
   return (address) => {
@@ -209,7 +240,13 @@ function limiter(now) {
     if (seen.size >= RATE.addresses && !seen.has(address)) throw new ReadError('too_many');
     const times = (seen.get(address) ?? []).filter((t) => t > since);
     if (times.length >= RATE.calls) throw new ReadError('too_many');
-    seen.set(address, [...times, now()]);
+    const at = now();
+    seen.set(address, [...times, at]);
+    return () => {
+      const kept = [...seen.get(address) ?? []], i = kept.indexOf(at);
+      if (i >= 0) kept.splice(i, 1);
+      if (kept.length) seen.set(address, kept); else seen.delete(address);
+    };
   };
 }
 
@@ -228,13 +265,13 @@ function clientFromEnv() {
   return apiKey ? new Anthropic({ apiKey }) : null;
 }
 
-export function createHandler({ getClient = clientFromEnv, now = Date.now, log = console.error } = {}) {
+export function createHandler({ getClient = clientFromEnv, now = Date.now, log = console.error, wait } = {}) {
   const allow = limiter(now);
   return async function POST(request) {
     try {
       const input = checkInput(await readBody(request));
       const address = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown';
-      return reply(200, await readLetter(input, { client: getClient(), beforeCall: () => allow(address) }));
+      return reply(200, await readLetter(input, { client: getClient(), beforeCall: () => allow(address), now, wait, log }));
     } catch (e) {
       const known = e instanceof ReadError ? e : new ReadError('unreachable');
       if (known.status >= 500 && known.code !== 'no_key') log(`read: ${e instanceof ReadError ? e.code : 'unexpected'}`);

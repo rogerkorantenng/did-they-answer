@@ -21,8 +21,9 @@ const post = (body, headers = {}) => new Request('http://x/api/read', {
 });
 const message = (text, stop_reason = 'end_turn') => ({ stop_reason, content: [{ type: 'thinking', thinking: '', signature: 'x' }, { type: 'text', text }] });
 function fake(result) {
-  const calls = [];
-  return { calls, messages: { create: async (...a) => { calls.push(a); if (result instanceof Error) throw result; return result; } } };
+  const calls = []; // a list of results is used one call at a time, the last one again and again
+  const next = () => (Array.isArray(result) ? result[Math.min(calls.length, result.length) - 1] : result);
+  return { calls, messages: { create: async (...a) => { calls.push(a); const r = next(); if (r instanceof Error) throw r; return r; } } };
 }
 const send = async (handler, ...a) => { const r = await handler(post(...a)); return [r.status, await r.json(), r]; };
 
@@ -132,7 +133,8 @@ test('a live reading sends the right request and returns the agreed shape', asyn
   assert.equal(sent.output_config.effort, 'medium');
   assert.equal(sent.output_config.format.type, 'json_schema');
   assert.equal('temperature' in sent, false);
-  assert.ok(options.timeout * (options.maxRetries + 1) < 60_000);
+  assert.ok(options.timeout <= 25_000);
+  assert.equal(options.maxRetries, 0); // the route does its own retries
 });
 
 test('refusals, cut-off answers, bad answers and failed calls each get their own error, and logs hold only the code', async () => {
@@ -147,10 +149,11 @@ test('refusals, cut-off answers, bad answers and failed calls each get their own
   ];
   for (const [result, status, code] of cases) {
     const logs = [];
-    const [got, body] = await send(createHandler({ getClient: () => fake(result), log: (...x) => logs.push(...x) }), { question, letter });
+    const [got, body] = await send(createHandler({ getClient: () => fake(result), log: (...x) => logs.push(...x), wait: async () => {} }), { question, letter });
     assert.deepEqual([got, body.error], [status, code]);
     assert.ok(body.message.length > 20 && !body.message.includes('street') && !body.message.includes('March'));
-    assert.deepEqual(logs, status >= 500 ? [`read: ${code}`] : []);
+    assert.equal(logs.at(-1), status >= 500 ? `read: ${code}` : undefined);
+    for (const line of logs.slice(0, -1)) assert.match(line, /^read: try [123], (\d{3}|[A-Za-z]+( [A-Z0-9_]+)?), \d+ ms$/);
   }
 });
 
@@ -173,6 +176,54 @@ test('each address gets a set number of live readings, then waits', async () => 
   assert.equal(await from('2.2.2.2'), 200);
   now += RATE.windowMs + 1;
   assert.equal(await from('1.1.1.1'), 200);
+});
+
+const good = message('{"score":1,"sentences":[]}');
+const lost = () => new Anthropic.APIConnectionError({ message: letter, cause: Object.assign(new Error(letter), { code: 'ECONNRESET' }) });
+const failed = (C, status) => new C(status, { type: 'error', error: { type: 'x', message: letter } }, letter, new Headers());
+
+test('a call lost on the way is tried again, with a short wait, and the visitor sees only the reading', async () => {
+  for (const [results, waits] of [[[lost(), good], [1000]], [[failed(Anthropic.InternalServerError, 500), failed(Anthropic.InternalServerError, 529), good], [1000, 3000]]]) {
+    const client = fake(results), waited = [], logs = [];
+    const [status] = await send(createHandler({ getClient: () => client, wait: async (ms) => waited.push(ms), log: (x) => logs.push(x) }), { question, letter });
+    assert.equal(status, 200);
+    assert.equal(client.calls.length, results.length);
+    assert.deepEqual(waited, waits);
+    assert.equal(logs.length, waits.length);
+  }
+});
+
+test('three tries at most, one when trying again cannot help', async () => {
+  for (const [error, tries] of [[lost(), 3], [failed(Anthropic.InternalServerError, 503), 3], [failed(Anthropic.RateLimitError, 429), 3], [failed(Anthropic.AuthenticationError, 401), 1], [failed(Anthropic.BadRequestError, 400), 1], [new Error(letter), 1]]) {
+    const client = fake(error), logs = [];
+    await send(createHandler({ getClient: () => client, wait: async () => {}, log: (x) => logs.push(x) }), { question, letter });
+    assert.equal(client.calls.length, tries);
+    assert.ok(!/Thank|street|March/.test(logs.join()));
+  }
+  const logs = [];
+  await send(createHandler({ getClient: () => fake(lost()), now: () => 5, wait: async () => {}, log: (x) => logs.push(x) }), { question, letter });
+  assert.deepEqual(logs, ['read: try 1, APIConnectionError ECONNRESET, 0 ms', 'read: try 2, APIConnectionError ECONNRESET, 0 ms', 'read: try 3, APIConnectionError ECONNRESET, 0 ms', 'read: unreachable']);
+});
+
+test('all the tries together stay under a minute', async () => {
+  let now = 0;
+  const client = { calls: 0, messages: { create: async (_, { timeout }) => { client.calls++; now += timeout; throw new Anthropic.APIConnectionTimeoutError(); } } };
+  const [status, body] = await send(createHandler({ getClient: () => client, now: () => now, wait: async (ms) => { now += ms; }, log: () => {} }), { question, letter });
+  assert.deepEqual([status, body.error], [504, 'timeout']);
+  assert.equal(client.calls, 2);
+  assert.ok(now < 55_000);
+});
+
+test('a call that failed on our side does not count towards the limit', async () => {
+  for (const [error, counts] of [[lost(), false], [failed(Anthropic.InternalServerError, 500), false], [failed(Anthropic.AuthenticationError, 401), false], [message('', 'refusal'), true]]) {
+    let result = error;
+    const h = createHandler({ getClient: () => fake(result), wait: async () => {}, log: () => {} });
+    const from = async () => (await send(h, { question, letter }, { 'x-real-ip': '1.1.1.1' }))[0];
+    for (let i = 0; i < RATE.calls; i++) assert.notEqual(await from(), 429);
+    result = good;
+    if (counts) assert.equal(await from(), 429);
+    else { for (let i = 0; i < RATE.calls; i++) assert.equal(await from(), 200); assert.equal(await from(), 429); }
+  }
 });
 
 test('the server cannot be walked out of its folder', () => {
