@@ -100,6 +100,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
         {SIDES.map((s) => <Sheet key={`${id}${s}`} pair={pair} side={s} told={!!guess} live={live} up={up === s} front={front === s}
           press={() => (narrow ? setFront(s) : setUp(up === s ? null : s))}
           foot={!guess && !first && !narrow ? buttons(s) : null} />)}
+        {guess && <Strip pair={pair} />}
         <img class="marker" src="/desk/marker.webp" alt="" />
         <div class="stamp" aria-hidden="true"><i /><img class="lying" src="/desk/lying.webp" alt="" /><img class="standing" src="/desk/stamp.webp" alt="" /></div>
       </div>
@@ -172,6 +173,19 @@ function Verdict({ pair, guess, first, box, live, children }: { pair: Pair; gues
       </div>
       {children}
     </section>
+  );
+}
+
+/** The settling sentence, torn out and laid across the two letters. */
+function Strip({ pair }: { pair: Pair }) {
+  const key = pair.key && find(pair.second, pair.key.n), second = other(pair.sentBack);
+  if (!key && !pair.secondSummary) return null;
+  const said = key ? key.t : pair.secondSummary!;
+  return (
+    <figure class={`slip${said.length > 170 ? ' long' : ''}`}>
+      <blockquote>{key ? stretches(key).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t)) : said}</blockquote>
+      <figcaption>{key ? `From letter ${second}. The marked words are not in letter ${pair.sentBack}.` : 'The petition page prints this above the letter. Neither you nor the AI saw it before choosing. No single new sentence stood out in this letter, so we show the summary instead.'}</figcaption>
+    </figure>
   );
 }
 

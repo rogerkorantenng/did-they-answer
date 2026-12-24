@@ -38,7 +38,7 @@ export const SentBack = () => (
     <g filter="url(#ink)" fill="none" stroke="currentColor">
       <rect x="7" y="7" width="406" height="116" rx="15" stroke-width="7" />
       <rect x="18" y="18" width="384" height="94" rx="8" stroke-width="2.5" />
-      <text x="210" y="87" text-anchor="middle" textLength="346" fill="currentColor" stroke="none">SENT BACK</text>
+      <text x="210" y="86" text-anchor="middle" fill="currentColor" stroke="none">SENT BACK</text>
     </g>
   </svg>
 );

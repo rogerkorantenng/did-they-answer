@@ -4,7 +4,7 @@ import bpy, sys, math, os
 tex, out, *only = sys.argv[sys.argv.index('--') + 1:]
 R = math.radians
 
-def reset(w, h, px, clear=True, samples=160, tilt=0):
+def reset(w, h, px, clear=True, samples=64, tilt=0):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     s.render.engine = 'CYCLES'
@@ -113,19 +113,19 @@ if want('marker'):
         o = lathe(prof, m); o.rotation_euler = (R(-90), 0, 0); o.scale = (1.35, .95, 1); o.location = (0, 0, .24)
     box((.09, .62, .04), (0, .98, .46), k, .015); render('marker')
 if want('leather'):
-    reset(19.2, 12, 150, clear=False, samples=96); lamp(-8, 7, 7, 2300, 1.2)
-    bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value = .18
+    reset(19.2, 12, 150, clear=False, samples=48); lamp(-4.6, 3.4, 4.6, 780, 1.3, (1, .84, .62))
+    bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value = .10
     bpy.ops.mesh.primitive_plane_add(size=40)
-    bpy.context.object.data.materials.append(mat('g', (.021, .092, .062), .46, img='brown_leather', scale=.32, bump=.75)); render('leather')
+    bpy.context.object.data.materials.append(mat('g', (.036, .118, .078), .62, img='brown_leather', scale=.42, bump=.9)); render('leather')
 if want('wood'):
     reset(19.2, 1.2, 150, clear=False, samples=96); lamp(-6, 5, 7, 1700, 2)
     bpy.ops.mesh.primitive_plane_add(size=40)
     bpy.context.object.data.materials.append(mat('w', (.1, .05, .02), .4, coat=.25, img='dark_wood', scale=.13, bump=.6, tint=(.62, .40, .27))); render('wood')
 if want('paper'):
-    reset(8, 10, 150, clear=False, samples=64); lamp(-9, 8, 5, 1900, 1.0, (1, .93, .82))
+    reset(8, 10, 150, clear=False, samples=64); lamp(-9, 9, 9, 3300, 1.0, (1, .95, .86))
     bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value = .8
     bpy.ops.mesh.primitive_plane_add(size=40)
-    bpy.context.object.data.materials.append(mat('p', (.86, .82, .73), .9, bump=.35, noise=5)); render('paper')
+    bpy.context.object.data.materials.append(mat('p', (.88, .80, .655), 1, bump=.16, noise=26)); render('paper')
 if want('envelope'):
     reset(7, 5, 200); lamp(); catcher(); k = mat('k', (.50, .27, .115), .8, bump=.5, noise=7)
     W, H = 3.0, 2.0
@@ -137,7 +137,7 @@ if want('pad'):
     tin = mat('t', (.03, .032, .035), .32, .3, coat=.5); ink = mat('i', (.23, .006, .022), .62, bump=1.0, noise=60)
     box((3.1, 2.0, .26), (0, 0, .13), tin, .1, 8); box((2.82, 1.72, .1), (0, 0, .26), mat('e', (.72, .5, .2), .3, 1), .04); box((2.7, 1.6, .13), (0, 0, .275), ink, .05); render('pad')
 if want('lying'):
-    reset(3, 4, 240); lamp(); catcher(); e = stamp(); e.rotation_euler = (R(90), 0, R(180)); e.location = (0, -1.0, .41); render('lying')
+    reset(3, 4, 300, samples=64); lamp(); catcher(); e = stamp(); e.rotation_euler = (R(90), 0, R(180)); e.location = (0, -1.0, .41); render('lying')
 if want('stamp'):
     reset(3.2, 3.6, 260, tilt=48); lamp(-6, 3, 8, 1500); e = stamp(); e.location = (0, 0, -1.0); render('stamp')
 if want('pen'):
