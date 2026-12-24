@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import saved from '../data/saved-readings.json';
-import { writeBack } from './reply';
+import { parts, quotes, writeBack } from './reply';
 import './your-letter.css';
 
 type Sentence = { n: number; t: string };
 type Reading = { paragraphs: Sentence[][]; answers: number[]; score: number; source: 'live' | 'saved' };
 type Field = 'question' | 'letter';
 type Problem = { field?: Field; message: string };
-type Result = { reading: Reading; question: string; example?: Example; said: 'yes' | 'no' | null; text: string };
+type Result = { reading: Reading; question: string; example?: Example; said: 'yes' | 'no' | null; marks: number[]; text: string; edited: boolean };
 type Example = (typeof saved.examples)[number];
 
 const LIMITS: Record<Field, [number, number]> = { question: [10, 600], letter: [60, 12000] };
@@ -96,7 +96,7 @@ export default function YourLetter() {
       if (control.signal.aborted) return;
       const example = saved.examples.find((x) => x.question === question && x.letter === letter);
       const picked = found.paragraphs.flat().filter((s) => found.answers.includes(s.n)).map((s) => s.t);
-      kept.result = { reading: found, question: question.trim(), example, said: null, text: writeBack(question, picked) };
+      kept.result = { reading: found, question: question.trim(), example, said: null, marks: [], text: writeBack(question, picked), edited: false };
       if (!history.state?.letterRead) history.pushState({ letterRead: true }, '');
       setResult(kept.result);
     } catch (err) {
@@ -167,6 +167,10 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   const [said, setSaid] = useState(result.said);
   const [text, setText] = useState(result.text);
   const say = (x: 'yes' | 'no') => { result.said = x; setSaid(x); }; // written at once, so Back cannot lose it
+  const asked = parts(question);
+  const [marks, setMarks] = useState(result.marks);
+  const [edited, setEdited] = useState(result.edited);
+  const checked = quotes(text, question, reading.paragraphs.flat().map((s) => s.t).join(' ')), changed = checked.filter((q) => !q.exact);
   const [copied, setCopied] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const end = useRef<HTMLHeadingElement>(null);
@@ -175,6 +179,15 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
 
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, []);
   useEffect(() => { if (said) { end.current?.focus({ preventScroll: true }); end.current?.scrollIntoView({ block: 'start' }); } }, [said]);
+
+  const write = (t: string, own: boolean) => { result.text = t; result.edited = own; setText(t); setEdited(own); setCopied(''); };
+  const fromMarks = (m: number[]) => write(writeBack(question, picked, m.map((i) => asked[i])), false);
+  // The visitor marks what went unanswered. Their own edits are never overwritten without asking.
+  function mark(i: number) {
+    const m = marks.includes(i) ? marks.filter((x) => x !== i) : [...marks, i].sort((a, b) => a - b);
+    result.marks = m; setMarks(m); setCopied('');
+    if (!edited) fromMarks(m);
+  }
 
   async function copy() {
     try { await navigator.clipboard.writeText(text); setCopied('Copied. Paste it into an email or a letter.'); }
@@ -221,9 +234,16 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
           {said === 'yes' && <div class="yl-end"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
           {said === 'no' && (
             <div class="yl-end yl-post">
-              <h2 ref={end} tabIndex={-1}><label for="yl-draft">Your reply, ready to send</label></h2>
-              <p id="yl-draft-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a plain answer. Change anything you like.</p>
-              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => { result.text = e.currentTarget.value; setText(result.text); setCopied(''); }} />
+              <h2 ref={end} tabIndex={-1}>Which part did they not answer?</h2>
+              <fieldset class="yl-parts">
+                <legend>Mark each part of the question that nothing in the letter deals with.</legend>
+                {asked.map((p, i) => <label key={i}><input type="checkbox" checked={marks.includes(i)} onChange={() => mark(i)} /> <span>{p}</span></label>)}
+              </fieldset>
+              <h2><label for="yl-draft">Your reply, ready to send</label></h2>
+              <p id="yl-draft-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a yes, a no or a date. Change anything you like.</p>
+              {edited && <p class="yl-redo"><button type="button" class="link" onClick={() => fromMarks(marks)}>Write it again from my marks</button> This replaces your changes.</p>}
+              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => write(e.currentTarget.value, true)} />
+              <p class="yl-exact" role="status">{changed.length ? <>This quote is no longer word for word: “{changed[0].text}”</> : checked.length > 0 && (checked.length > 1 ? `All ${checked.length} quotes match the question and the letter, word for word.` : 'The quote matches the question, word for word.')}</p>
               <div class="yl-send">
                 <button type="button" class="btn" onClick={copy}>Copy the reply</button>
                 <a class="btn-quiet" href={`mailto:?subject=${encodeURIComponent('Your letter did not answer my question')}&body=${encodeURIComponent(text)}`}>Open it in email</a>

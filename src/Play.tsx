@@ -23,6 +23,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   const verdict = useRef<HTMLDivElement>(null);
   const doubt = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
 
   const fetchPair = () => {
     setFailed(false); setPair(null);
@@ -31,6 +32,8 @@ export function Play({ index, only }: { index: Index; only?: number }) {
     return () => { live = false; };
   };
   useEffect(fetchPair, [id]);
+  // after Next, focus goes to the new petition as soon as it is there, however slow the connection
+  useEffect(() => { if (pair?.id === id && moved.current) { moved.current = false; top.current?.focus({ preventScroll: true }); } }, [pair, id]);
   useEffect(() => { if (pair && only) document.title = `${pair.request} | Did they answer?`; }, [pair, only]);
 
   if (failed) return <p class="note">This petition did not load. <button class="link" onClick={fetchPair}>Try again</button></p>;
@@ -51,15 +54,13 @@ export function Play({ index, only }: { index: Index; only?: number }) {
     setGuess(s); show(verdict);
   };
   const next = () => {
-    place = at + 1; setAt(place); scrollTo(0, 0);
-    setTimeout(() => top.current?.focus({ preventScroll: true }), 60);
+    moved.current = true; place = at + 1; setAt(place); scrollTo(0, 0);
   };
 
   const again = () => {
     index.round.forEach((i) => guesses.delete(i));
     tally = { seen: 0, you: 0, ai: 0, shorter: 0 };
-    place = 0; setGuess(null); setFirst(null); setAt(0); scrollTo(0, 0);
-    setTimeout(() => top.current?.focus({ preventScroll: true }), 60);
+    moved.current = true; place = 0; setGuess(null); setFirst(null); setAt(0); scrollTo(0, 0);
   };
 
   const last = only !== undefined || at >= index.round.length - 1;

@@ -59,7 +59,7 @@ export function Record({ index }: { index: Index }) {
       <p>We checked the sentence it pointed to in 30 petitions. All 30 were new in the second letter. A second Claude model read them: 23 answered the request in full, 6 in part and 1 did not.</p>
 
       <h2>Where the letters come from</h2>
-      <p>Petitions with 10,000 signatures get a written reply from the Government. The Petitions Committee, a group of MPs from different parties, can ask for a better one. We found 161 petitions since 2020 where the page shows a second reply after the first. We left out 8: in 6 both letters have the same main text, and in 2 the page gives a different reason or none.</p>
+      <p>Petitions with 10,000 signatures get a written reply from the Government. The Petitions Committee, a group of MPs from different parties, can ask for a better one. We compared 153 petitions, first answered between March 2020 and November 2026, where the page keeps both letters.</p>
       <p>Both letters lose the same things: the one-line summary, the notice about the second reply, the department’s sign-off and web addresses. The summary line sometimes answers the request by itself, so you can open it once you have chosen. The opening round starts with a short, clear example we picked by hand. The rest follow a rule: under 1,100 words together, similar in length, mostly different wording, as many where the second letter is longer as where it is not, and letter A sent back as often as letter B over the round. The AI got all of those right, so we added its shortest mistake of the same kind, in second place, for visitors to see.</p>
     </article>
   );
