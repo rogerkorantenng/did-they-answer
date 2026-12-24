@@ -29,6 +29,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   const scene = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false); // the stamp is played once, when the visitor settles
   const [front, setFront] = useState<Side>('A'); // the letter on top of the pile on a phone
+  const [leaving, setLeaving] = useState(false);
   const narrow = useNarrow();
 
   const fetchPair = () => {
@@ -58,10 +59,12 @@ export function Play({ index, only }: { index: Index; only?: number }) {
     if (only === undefined) guesses.set(id, s); // a petition opened from a link stays out of the round and its score
     if (only === undefined) tally = { seen: tally.seen + 1, you: tally.you + +(s === pair.sentBack), ai: tally.ai + +listed.right, shorter: tally.shorter + listed.shorter };
     setLive(true); setGuess(s); show(verdict);
+    if (only === undefined && index.round[at + 1]) getPair(index.round[at + 1]).catch(() => {}); // ready before it is asked for
   };
   const next = () => {
-    place = at + 1; setAt(place); scrollTo(0, 0);
-    setTimeout(() => top.current?.focus({ preventScroll: true }), 60);
+    setLeaving(true);
+    setTimeout(() => { setLeaving(false); place = at + 1; setAt(place); scrollTo(0, 0); }, calm() ? 0 : 330);
+    setTimeout(() => top.current?.focus({ preventScroll: true }), 450);
   };
 
   const again = () => {
@@ -84,7 +87,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
 
       {narrow && !guess && <div class="tabs" role="group" aria-label="Which letter is on top">{SIDES.map((s) => <button key={s} aria-pressed={front === s} onClick={() => setFront(s)}>Letter {s}</button>)}</div>}
 
-      <div ref={scene} class={`desk${guess ? ' told' : first ? ' doubted' : ''}${live ? ' live' : ''}`}>
+      <div ref={scene} class={`desk${guess ? ' told' : first ? ' doubted' : ''}${live ? ' live' : ''}${leaving ? ' leaving' : ''}`}>
         {SIDES.map((s) => <Sheet key={`${id}${s}`} pair={pair} side={s} told={!!guess} live={live} front={front === s}
           press={guess || first ? undefined : narrow ? () => setFront(s) : () => choose(s)}
           aim={(on) => scene.current && !narrow && !guess && !first && hover(scene.current, on ? s : null)}
@@ -202,6 +205,12 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
   const own = open ? null : keep;
   const rest = keep ? letter.flat().filter((s) => !keep.has(s.n)) : [];
   const size = letter.flat().filter((s) => !own || own.has(s.n)).reduce((n, s) => n + s.t.length, 0);
+  // Once the ruling is in there is room for the whole of a short letter that answered.
+  useEffect(() => {
+    if (!told || sentBack || letter.flat().reduce((n, s) => n + s.t.length, 0) > 1250 || matchMedia('(max-width: 900px)').matches) return;
+    const t = setTimeout(() => setOpen(true), live && !calm() ? 1500 : 0);
+    return () => clearTimeout(t);
+  }, [told]);
   // Bring the settling sentence into the sheet's own window before the pen reaches it.
   useLayoutEffect(() => {
     const box = text.current, m = box?.querySelector<HTMLElement>('.key');
@@ -216,7 +225,7 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
         {point !== undefined && <small class="by">underlined by Claude Haiku</small>}
       </header>
       <div class={`text ${size < 520 ? 'large' : size < 900 ? 'middle' : 'small-type'}`} ref={text} tabIndex={0} role="group" aria-label={`Text of letter ${side}`}>
-        <Paras letter={letter} own={own} mark={key} point={point} />
+        <Paras letter={letter} own={own} base={keep} mark={key} point={point} />
         {rest.length > 0 && <p class="fold"><button class="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Fold away what is the same' : `${rest.length} more ${rest.length === 1 ? 'sentence' : 'sentences'}, the same in both`}</button></p>}
       </div>
       {back && <SentBack />}
@@ -225,12 +234,12 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
   );
 }
 
-function Paras({ letter, own, mark, point }: { letter: Letter; own: Set<number> | null; mark?: number; point?: number }) {
+function Paras({ letter, own, base, mark, point }: { letter: Letter; own: Set<number> | null; base: Set<number> | null; mark?: number; point?: number }) {
   const hidden = (x: Sentence) => !!own && !own.has(x.n);
   const last = Math.max(...letter.flat().filter((s) => !hidden(s)).map((s) => s.n));
   return <>{letter.filter((p) => p.some((s) => !hidden(s))).map((p) => <p key={p[0].n}>{p.map((s, i) => {
     if (hidden(s)) return s.n > last || (i && hidden(p[i - 1])) ? null : <span key={s.n} class="gap" aria-hidden="true">[…] </span>;
     const text = s.n === mark ? <span class="key">{stretches(s).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</span> : s.t;
-    return s.n === point ? <span key={s.n}><span class="point">{text}</span> </span> : <span key={s.n}>{text} </span>;
+    return s.n === point ? <span key={s.n}><span class="point">{text}</span> </span> : <span key={s.n} class={base && !base.has(s.n) ? 'same unfolded' : undefined}>{text} </span>;
   })}</p>)}</>;
 }
