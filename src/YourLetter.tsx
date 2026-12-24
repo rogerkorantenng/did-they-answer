@@ -166,7 +166,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   const [on, setOn] = useState(true);
   const [said, setSaid] = useState(result.said);
   const [text, setText] = useState(result.text);
-  useEffect(() => { result.said = said; result.text = text; }, [said, text]);
+  const say = (x: 'yes' | 'no') => { result.said = x; setSaid(x); }; // written at once, so Back cannot lose it
   const [copied, setCopied] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const end = useRef<HTMLHeadingElement>(null);
@@ -214,8 +214,8 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
 
           <div class="yl-decide" role="group" aria-labelledby="yl-decide">
             <h2 id="yl-decide">Did they answer?</h2>
-            <button type="button" class="btn" aria-pressed={said === 'yes'} onClick={() => setSaid('yes')}>Yes, they did</button>
-            <button type="button" class="btn" aria-pressed={said === 'no'} onClick={() => setSaid('no')}>No, write back</button>
+            <button type="button" class="btn" aria-pressed={said === 'yes'} onClick={() => say('yes')}>Yes, they did</button>
+            <button type="button" class="btn" aria-pressed={said === 'no'} onClick={() => say('no')}>No, write back</button>
           </div>
 
           {said === 'yes' && <div class="yl-end"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
@@ -223,7 +223,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
             <div class="yl-end yl-post">
               <h2 ref={end} tabIndex={-1}><label for="yl-draft">Your reply, ready to send</label></h2>
               <p id="yl-draft-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a plain answer. Change anything you like.</p>
-              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => { setText(e.currentTarget.value); setCopied(''); }} />
+              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => { result.text = e.currentTarget.value; setText(result.text); setCopied(''); }} />
               <div class="yl-send">
                 <button type="button" class="btn" onClick={copy}>Copy the reply</button>
                 <a class="btn-quiet" href={`mailto:?subject=${encodeURIComponent('Your letter did not answer my question')}&body=${encodeURIComponent(text)}`}>Open it in email</a>
