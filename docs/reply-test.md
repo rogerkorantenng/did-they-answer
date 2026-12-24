@@ -16,3 +16,11 @@ Rule written on 24 December 2026, before any of these replies was read.
 5. Nothing contradicts itself. If the quoted sentence plainly answers the marked part, saying that nothing deals with it is wrong, and the reply fails.
 
 A reply passes only when both readers pass it. The first count is reported whatever it is. If the wording is then changed, the later count is reported beside the first one, and said to be after changes.
+
+## First count
+
+Every quote was exact in all 153, for every choice of marks. **Both readers passed 90 of 153 (59%).** One passed 93, the other 112. Their lines are in `data/reply-test/`.
+
+- 36 failed with at least one reader on point 5. The reply said "I cannot find anything in it that deals with this part" straight after quoting a sentence that did deal with it, such as one saying who decides.
+- 35 failed with at least one reader on point 1. A quoted sentence began with "This includes" or "However" and leaned on the one before it, or it ended at a colon where a list or link had been.
+- None failed on points 2, 3 or 4.

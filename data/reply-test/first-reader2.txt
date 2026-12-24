@@ -1,0 +1,153 @@
+300019|PASS||All five hold.
+300025|PASS||All five hold.
+300032|PASS||All five hold.
+300050|PASS||All five hold.
+300105|PASS||All five hold.
+300122|FAIL|1|Question quote ends mid-phrase: 'stop slow, signal'.
+300239|PASS||All five hold.
+300257|PASS||All five hold.
+300297|PASS||All five hold.
+300535|PASS||All five hold.
+300705|PASS||All five hold.
+301422|PASS||All five hold.
+301461|FAIL|5|Letter says broadcasters are responsible, so who decides.
+301696|PASS||All five hold.
+302256|PASS||All five hold.
+302576|PASS||All five hold.
+304397|PASS||All five hold.
+304855|FAIL|5|Letter says rent waivers are between parties; universities decide.
+306054|FAIL|5|Letter says taxes are a matter for the Chancellor.
+307215|PASS||All five hold.
+310515|PASS||All five hold.
+310695|PASS||All five hold.
+318206|PASS||All five hold.
+318654|FAIL|5|Letter says no plans to allow public vote.
+319899|PASS||All five hold.
+320329|FAIL|5|Letter says quarantine introduced and passengers must self-isolate.
+320772|PASS||All five hold.
+321970|PASS||All five hold.
+323286|PASS||All five hold.
+323808|PASS||All five hold.
+323867|PASS||All five hold.
+323961|PASS||All five hold.
+324092|FAIL|5|Letter says schools and teachers determine topics.
+324208|PASS||All five hold.
+324879|PASS||All five hold.
+326261|PASS||All five hold.
+326850|PASS||All five hold.
+328408|PASS||All five hold.
+329500|PASS||All five hold.
+330298|PASS||All five hold.
+330333|PASS||All five hold.
+331930|FAIL|5|Letter says it is up to schools which sports.
+332059|PASS||All five hold.
+332280|PASS||All five hold.
+333864|PASS||All five hold.
+333932|PASS||All five hold.
+549607|PASS||All five hold.
+552054|FAIL|5|Letter says headteachers and authorities decide training.
+552754|PASS||All five hold.
+553192|PASS||All five hold.
+553285|FAIL|5|Letter says tenants won't have automatic right to leave.
+554400|FAIL|5|Letter says IPSA decides MPs' pay.
+560065|PASS||All five hold.
+560735|FAIL|5|Letter says refunds depend on contracts with providers.
+561476|FAIL|5|Letter says Prime Minister is the judge of breaches.
+561831|PASS||All five hold.
+561884|FAIL|5|Letter says the rules will be used.
+562729|FAIL|5|Letter says concession is BBC's responsibility, not government's.
+562838|PASS||All five hold.
+563199|PASS||All five hold.
+564155|PASS||All five hold.
+565074|PASS||All five hold.
+566217|PASS||All five hold.
+567492|PASS||All five hold.
+574455|PASS||All five hold.
+574782|PASS||All five hold.
+577013|FAIL|5|Letter says courts determine consequences.
+577443|PASS||All five hold.
+577718|PASS||All five hold.
+578416|PASS||All five hold.
+580431|PASS||All five hold.
+582702|PASS||All five hold.
+584224|PASS||All five hold.
+586188|PASS||All five hold.
+587185|PASS||All five hold.
+587212|PASS||All five hold.
+587506|PASS||All five hold.
+587701|PASS||All five hold.
+590390|FAIL|5|Letter says government will make final decision, spring 2022.
+590454|FAIL|5|Letter says the independent LAA decides funding.
+592813|FAIL|5|Letter says a court decides which dogs may be kept.
+594272|PASS||All five hold.
+600577|PASS||All five hold.
+603979|FAIL|1|Second quote ends with a stray closing quotation mark.
+606899|PASS||All five hold.
+608745|PASS||All five hold.
+608931|PASS||All five hold.
+610300|FAIL|1|Quote starts with a stray bullet, a lost list item.
+610936|PASS||All five hold.
+614869|FAIL|5|Letter says who decides police pay: PRRB recommends, Government considers.
+617939|PASS||All five hold.
+618456|FAIL|5|Letter says UK will remain party to the ECHR.
+619190|PASS||All five hold.
+619615|PASS||All five hold.
+620962|PASS||All five hold.
+622806|PASS||All five hold.
+623900|PASS||All five hold.
+624406|PASS||All five hold.
+624876|PASS||All five hold.
+628746|FAIL|1|'That is not the case' is meaningless without its preceding sentence.
+631763|PASS||All five hold.
+632748|FAIL|5|Letter says an independent evaluation including LTNs is appointed.
+633298|FAIL|5|Letter says couple assessment will remain.
+634090|PASS||All five hold.
+635105|FAIL|1,5|Stray bullets; letter says local authorities can offer free rail.
+635904|PASS||All five hold.
+636380|PASS||All five hold.
+636542|PASS||All five hold.
+637517|PASS||All five hold.
+637663|PASS||All five hold.
+638701|FAIL|5|Letter says providers were not eligible for this funding.
+642364|FAIL|5|Letter says foreigners are deported; British citizens cannot be.
+649686|PASS||All five hold.
+650474|PASS||All five hold.
+655473|FAIL|5|Letter says parents decide what is appropriate.
+700035|PASS||All five hold.
+700086|PASS||All five hold.
+700117|PASS||All five hold.
+700391|FAIL|1|Quote ends 'published here:.' with the link lost.
+700614|PASS||All five hold.
+701884|PASS||All five hold.
+706884|FAIL|1|Quote ends at 'following link:' with nothing after.
+710017|PASS||All five hold.
+711021|PASS||All five hold.
+711368|PASS||All five hold.
+713714|FAIL|5|Letter says funding is subject to Spending Review decisions.
+717489|PASS||All five hold.
+718660|PASS||All five hold.
+720491|FAIL|1|Quote contains 'found here:' with the link lost.
+724432|FAIL|5|Letter says schools decide support staff training.
+725049|PASS||All five hold.
+728715|PASS||All five hold.
+728912|PASS||All five hold.
+730605|FAIL|5|Letter says government accepted requiring police to collect this data.
+731355|FAIL|1,5|Stray link title at end; letter says schools decide.
+734327|PASS||All five hold.
+737327|PASS||All five hold.
+738192|PASS||All five hold.
+738484|FAIL|1|First quote ends at a colon, its list or link lost.
+738923|PASS||All five hold.
+740486|PASS||All five hold.
+742843|PASS||All five hold.
+754013|FAIL|5|Letter says emergency service organisations decide communication support.
+755446|FAIL|5|Letter says who decides pay: a new negotiating body.
+759385|PASS||All five hold.
+762405|PASS||All five hold.
+764882|PASS||All five hold.
+765130|PASS||All five hold.
+765849|PASS||All five hold.
+768417|FAIL|5|Letter says alcohol sales are for the House authorities.
+771102|PASS||All five hold.
+777945|PASS||All five hold.
+781598|PASS||All five hold.
