@@ -11,6 +11,7 @@ html { background: var(--pale); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--tint); color: var(--ink); font: 400 1.125rem/1.5 var(--ui); overflow-wrap: break-word; }
 a { color: var(--deep); text-underline-offset: .15em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+main { overflow-x: clip; }
 main:focus, h1:focus, .verdict:focus { outline: none; }
 h1, h2 { text-wrap: balance; }
 q { quotes: '“' '”'; }

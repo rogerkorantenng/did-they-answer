@@ -402,7 +402,7 @@ async function failures() {
   await page.goto(`${URL_}/`); await page.waitForSelector('text=did not load'); block = false;
   await page.click('text=try again'); await page.waitForSelector('.letter').catch(() => ok(false, where, 'no recovery when the list fails'));
   await page.route('**/data/pairs/*.json', (r) => (block ? r.abort() : r.continue()));
-  await page.click('.bar button >> nth=0'); block = true; await page.click('text=Next petition');
+  await answer(page); block = true; await page.click('text=Next petition');
   await page.waitForSelector('text=did not load'); block = false; await page.click('text=Try again'); await page.waitForSelector('.bar').catch(() => ok(false, where, 'no recovery when a petition fails'));
   same(await page.textContent('h1'), pairs.get(index.round[1]).request, where, 'petition after recovery');
   await page.route('**/data/seats.json', (r) => (block ? r.fulfill({ status: 500 }) : r.continue())); block = true;
