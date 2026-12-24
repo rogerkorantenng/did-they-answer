@@ -141,7 +141,7 @@ export default function YourLetter() {
 
 function verdict({ score, answers }: Reading): [string, string, boolean] {
   if (score <= 30 || !answers.length) return ['We could not find an answer in this letter.', 'It may still be there: read it yourself.', false];
-  const where = answers.length > 1 ? 'The highlighted sentences are the ones it picked.' : 'The highlighted sentence is the one it picked.';
+  const where = answers.length > 1 ? 'The highlighted sentences are the ones Claude picked.' : 'The highlighted sentence is the one Claude picked.';
   if (score < 70) return ['Claude Haiku read this as responding in part.', `The letter responds in part, or leaves you to guess. ${where}`, true];
   return ['Claude Haiku read this as responding to your question.', where, true];
 }
@@ -173,7 +173,7 @@ function Answer({ reading, question, example, back, fresh }: Result & { back: ()
               <span>{found ? `Highlight the ${nth} Claude picked` : `Highlight the ${nth} that came closest`}</span>
             </label>
           )}
-          <div class="sheet yl-letter">
+          <div class="sheet yl-sheet">
             {reading.paragraphs.map((p) => (
               <p key={p[0].n}>
                 {p.map((s) => [on && reading.answers.includes(s.n) ? <mark key={s.n}><span class="yl-heard">Highlighted: </span>{s.t}</mark> : <span key={s.n}>{s.t}</span>, ' '])}
