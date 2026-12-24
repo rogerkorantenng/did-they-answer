@@ -45,10 +45,10 @@ export function Find({ index }: { index: Index }) {
         </div>
       </div>
       <img class="prop" src="/desk/lying.webp" alt="" />
-      <div class="ledger"><div class="paper"><div class="leaf" ref={paper}>
+      <div class="ledger"><div class="paper"><div class="leaf" tabIndex={-1} ref={paper}>
         {near.length > 1 && <section class="near" role="group" aria-label="Matching constituencies">
           <h2>Matching constituencies</h2>
-          <div>{near.slice(0, 12).map((n) => <button key={n} onClick={() => setSeat(n)}>{n}</button>)}</div>
+          <div>{near.slice(0, 12).map((n) => <button key={n} onClick={() => { setSeat(n); paper.current?.focus(); }}>{n}</button>)}</div>
           {near.length > 12 && <p>and {near.length - 12} more. Keep typing.</p>}
         </section>}
         {found && <section aria-live="polite">
@@ -59,7 +59,7 @@ export function Find({ index }: { index: Index }) {
         <section>
           <h2>{terms.length ? `${all.length} with those words` : 'All of them, most signed first'}</h2>
           {all.length ? <List rows={all.map((p) => [p, `${num(p.signatures)} signed, ${p.year}`])} />
-            : <div class="nothing" role="status"><p>Nothing matches. Try one shorter word.</p><button class="btn-quiet" onClick={() => setWords('')}>Clear the words</button></div>}
+            : <div class="nothing" role="status"><p>Nothing matches. Try one shorter word.</p><button class="btn-quiet" onClick={() => { setWords(''); paper.current?.focus(); }}>Clear the words</button></div>}
         </section>
       </div></div></div>
     </article>

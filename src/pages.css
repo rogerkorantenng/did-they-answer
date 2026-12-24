@@ -76,7 +76,9 @@
 .near button { min-height: 48px; padding: 6px 10px; text-align: left; font: 500 max(17px, calc(18.5 * var(--u)))/1.25 var(--serif); color: var(--ink); background: none; border: 0; border-bottom: 1px solid #5c534640; cursor: pointer; }
 .near button:hover { background: linear-gradient(100deg, #ffe14d66, #ffe14dd9 1.6em, #ffe14d73); } .leaf :focus-visible { outline-color: var(--ink); outline-offset: -3px; }
 .near p { font: 500 max(14px, calc(15 * var(--u)))/1.4 var(--sans); color: var(--soft); margin-top: 12px; }
-.nothing { padding: calc(70 * var(--u)) 0 calc(60 * var(--u)); } .nothing p { font: 500 calc(40 * var(--u))/1.15 var(--display); letter-spacing: -.01em; max-width: 12em; margin-bottom: calc(26 * var(--u)); }
+.nothing { padding: calc(56 * var(--u)) 0 0; } .nothing p { font: 500 calc(40 * var(--u))/1.15 var(--display); letter-spacing: -.01em; max-width: 12em; margin-bottom: calc(26 * var(--u)); }
+.nothing::after { content: ''; display: block; height: calc(330 * var(--u)); margin-top: calc(40 * var(--u)); background: repeating-linear-gradient(#0000 0 calc(48 * var(--u) - 1px), #5c534638 calc(48 * var(--u) - 1px) calc(48 * var(--u))); }
+.leaf:focus { outline: none; }
 
 @media (max-width: 900px) {
   .page { width: 100%; }
@@ -103,6 +105,6 @@
   .prop { display: none; }
   .ledger { position: relative; left: auto; top: auto; bottom: auto; width: auto; flex: 1 1 0; margin: 20px -8px 0; }
   .leaf { padding: 22px 20px 44px; } .leaf h2 { font-size: 23px; padding-bottom: 9px; }
-  .near > div { grid-template-columns: 1fr; } .nothing { padding: 34px 0; } .nothing p { font-size: 29px; }
+  .near > div { grid-template-columns: 1fr; } .nothing { padding: 30px 0 0; } .nothing::after { height: 144px; margin-top: 24px; } .nothing p { font-size: 29px; }
 }
 @media (prefers-reduced-motion: reduce) { .page *, .page *::before { animation: none !important; transition: none !important; } }
