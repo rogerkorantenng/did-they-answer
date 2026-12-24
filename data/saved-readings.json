@@ -1,0 +1,36 @@
+{
+ "model": "Claude Haiku 5.5",
+ "how": "Each reading is the answer in data/haiku-output/single-ID.txt, given by a Claude Haiku helper that was shown the same prompt text server/reader.js sends. Each letter is the whole second reply, opening summary included, with web addresses and the department sign-off removed. Petition text is from petition.parliament.uk, Open Government Licence v3.0.",
+ "examples": [
+  {
+   "id": 731355,
+   "url": "https://petition.parliament.uk/petitions/731355",
+   "reply": "second",
+   "label": "Toilets in the school day",
+   "question": "Require schools to let children use the toilet at all times in the school day. Make it mandatory for schools to allow students to go to the toilet at all times throughout the school day when they need to and do not lock toilets so that they aren’t accessible during certain times of the day.",
+   "letter": "Schools are responsible for setting policies, including around toilet use. They must do this in line with national behaviour guidance, and in a way which treats all pupils with dignity and respect.\n\nThe government does not have any plans to update or amend the guidance. It is for school leaders to develop and implement a policy that works for their own schools and school community, including on toilet use.\n\nAll schools must be mindful of their duty of care responsibilities to pupils and ensure that individual circumstances are fully considered, and any health issues are fully taken into account when reaching decisions of this nature.\n\nAll schools must adhere to the Health and Safety at Work Act 1974. The employer in a school must take reasonable steps to ensure that staff and pupils are not exposed to risks to their health and safety.\n\nThe advice on standards for school premises (2015) is clear that suitable toilet and washing facilities must be provided for the sole use of pupils. It is for schools to find reasonable ways, in accordance with the law, to ensure every child’s right to access clean and safe toilet facilities when they need them:\n\nIn cases where parents or children may have concerns, they should speak to their school in the first instance. Where parents or children are dissatisfied with the school’s response, a formal complaint with the school may be lodged.",
+   "sha256": "c84d3980900686cc0aa1f3bd616aa440cdf86cd243c62da6404850154788eda1",
+   "reading": null
+  },
+  {
+   "id": 710017,
+   "url": "https://petition.parliament.uk/petitions/710017",
+   "reply": "second",
+   "label": "Tax on the state pension",
+   "question": "Make the state pension tax exempt. We want the government to make the state pension tax exempt and not impact the tax threshold.",
+   "letter": "Exempting the State Pension from income tax would be expensive and add complexity to the tax system.\n\nThe government has no current plans to make the State Pension tax exempt. When it comes to taxes, social security benefits are treated differently depending on why they are paid. Generally, benefits that replace income, like the State Pension, are taxable.\n\nExempting the State Pension from income tax would be expensive at a time when the Government has inherited a very challenging set of fiscal circumstances. Individuals earning above the higher rate threshold would benefit more than those with incomes below, and those earning below the Personal Allowance would not benefit at all.\n\nThe Government keeps all taxes under review as part of the policy making process. The Chancellor will announce any changes to the tax system at fiscal events in the usual way.",
+   "sha256": "71694c2ad11d588bd3c2fbf38013b8e9cd74d3e8784c53543ce58a4479c080ea",
+   "reading": null
+  },
+  {
+   "id": 718660,
+   "url": "https://petition.parliament.uk/petitions/718660",
+   "reply": "second",
+   "label": "Checks on animal rescues",
+   "question": "Introduce Licensing and Regulation for Dog and Cat Rescues to Protect Welfare. Many UK animal rescues operate without clear legal oversight, creating opportunities for unethical practices. Some rescues have been linked to supporting irresponsible breeding, neglecting animals, or misusing public donations.",
+   "letter": "Animal rescue organisations must meet existing statutory welfare requirements. Moving forward, the Government is developing an animal welfare strategy and will outline more detail in due course.\n\nThe Government appreciates the important work that responsible animal sanctuaries as well as rescue and rehoming organisations do, often on a voluntary basis, to ensure that animals taken into the care of these organisations are offered the opportunity of a forever home.\n\nThere are existing protections under the Animal Welfare Act 2006, whereby any person responsible for an animal, whether on a permanent or temporary basis, has a duty to ensure the welfare of the animals in their care. Companion animal rescue and rehoming organisations in England and Wales must therefore comply with statutory welfare requirements set out in the Animal Welfare Act 2006. Therefore, the Department encourages individuals to report any concerns regarding whether these standards are being met to the relevant local authority, which has powers to investigate.\n\nMembers of the public can also check if the rescue centre they use is a member of the Association of Dogs and Cats Homes, which has set clear standards for animal assessments, neutering and rehoming procedures that all members adhere to.\n\nMore broadly, the Department is developing an overarching approach to animal welfare and, as part of this, is actively considering the animal welfare protections in place in rescue and rehoming centres, including whether there is a need for additional guidance or regulation. The Department has also initiated a series of meetings with key animal welfare stakeholders as part of this wider work. We will be outlining more detail in due course.",
+   "sha256": "9f5b5c0241cc702fe9096701bc9be98c50f9eafad194a30dca625049f56b65a4",
+   "reading": null
+  }
+ ]
+}

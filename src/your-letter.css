@@ -1,0 +1,46 @@
+.yl { padding: 1.5rem var(--edge) 3rem; max-width: 84rem; }
+.yl h1 { font: 800 clamp(2.3rem, 5.6vw, 4rem)/.97 var(--big); margin: 0 0 .8rem; max-width: 26ch; }
+.yl h1:focus { outline: none; }
+.yl-lead { font-size: clamp(1.15rem, 2vw, 1.3rem); max-width: 60ch; margin: 0 0 1.4rem; }
+.yl-hint { font-size: 1rem; color: #3c4876; margin: 0; max-width: 68ch; }
+
+.yl-try > p:first-child { margin: 0 0 .5rem; }
+.yl-try div { display: flex; flex-wrap: wrap; gap: .6rem; }
+.yl-try .btn-quiet { font-size: 1.05rem; padding: .6rem 1rem; }
+.yl-try .btn-quiet:disabled { opacity: .55; cursor: default; }
+.yl-try [role='status'] { min-height: 1.5em; margin-top: .4rem; }
+
+/* Two sheets on the table: the note you sent, and the longer letter that came back. */
+.yl-pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.4rem clamp(1.2rem, 3vw, 2.5rem); align-items: start; margin-top: .8rem; }
+.yl-field label { display: block; font: 800 1.9rem/1.05 var(--big); }
+.yl-field textarea { font: 400 1.09rem/1.6 var(--letter); border-radius: 0; margin-top: .6rem; padding: 1.1rem 1.2rem; resize: vertical; box-shadow: 0 14px 30px -18px #17244f80; }
+.yl-field textarea[aria-invalid='true'] { border-width: 4px; padding: calc(1.1rem - 2px) calc(1.2rem - 2px); }
+.yl-problem { font-weight: 650; margin: .6rem 0 0; padding: .6rem .9rem; background: var(--ink); color: #fff; max-width: 60ch; }
+
+.yl-send { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; margin-top: 1.3rem; }
+.yl-send .btn[aria-disabled='true'] { background: #3c4876; border-color: #3c4876; cursor: progress; }
+.yl-status { margin: 0; }
+.yl-plain { margin-top: 1.8rem; }
+.yl-plain p { margin: 0 0 .5rem; max-width: 72ch; }
+
+.yl-result { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 1.4rem clamp(1.4rem, 4vw, 3.5rem); align-items: start; }
+.yl-asked { background: var(--paper); border-radius: 14px; box-shadow: inset 0 0 0 2px var(--deep), inset 0 5px 12px #17244f2e; padding: 1.1rem 1.3rem 1.2rem; }
+.yl-asked h2 { font: 800 1.6rem/1.05 var(--big); margin: 0 0 .5rem; }
+.yl-asked p { margin: 0; white-space: pre-line; }
+.yl-letter { padding: clamp(1.2rem, 4vw, 3rem); font: 400 1.13rem/1.65 var(--letter); }
+.yl-letter p { margin: 0 0 .9em; max-width: 68ch; }
+.yl-letter p:last-child { margin-bottom: 0; }
+.yl-disagree { margin: 1.1rem 0 .4rem; max-width: 68ch; }
+.yl-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
+
+.yl-switch { display: flex; align-items: center; gap: .7rem; width: fit-content; min-height: 2.75rem; margin-bottom: .5rem; cursor: pointer; }
+.yl-switch input { appearance: none; flex: none; position: relative; width: 3.1rem; height: 1.7rem; margin: 0; padding: 0; border: 2px solid var(--deep); border-radius: 1rem; background: var(--paper); cursor: pointer; }
+.yl-switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: calc(1.7rem - 10px); height: calc(1.7rem - 10px); border-radius: 50%; background: var(--deep); transition: translate .15s; }
+.yl-switch input:checked { background: var(--hi); }
+.yl-switch input:checked::after { translate: 1.4rem; }
+
+@media (min-width: 761px) { .yl-asked { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; } }
+@media (max-width: 760px) {
+  .yl-pair, .yl-result { grid-template-columns: minmax(0, 1fr); }
+  .yl-question textarea { height: 9rem; }
+}
