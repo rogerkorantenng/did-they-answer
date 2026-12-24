@@ -44,7 +44,7 @@ export function Find({ index }: { index: Index }) {
           </label>
         </div>
       </div>
-      <img class="prop" src="/desk/lying.webp" alt="" />
+      <img class="prop" src="/desk/scene/stamp-rest.webp" alt="" />
       <div class="ledger"><div class="paper"><div class="leaf" tabIndex={-1} ref={paper}>
         {near.length > 1 && <section class="near" role="group" aria-label="Matching constituencies">
           <h2>Matching constituencies</h2>

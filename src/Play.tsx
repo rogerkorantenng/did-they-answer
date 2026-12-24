@@ -249,7 +249,7 @@ function Sheet({ pair, side, told, stamped, live, front, press, aim, foot }: { p
     const box = text.current!, desk = box.closest('.desk')!;
     const measure = () => {
       if (box.scrollHeight <= box.clientHeight + 1) return Infinity;
-      const floor = box.getBoundingClientRect().top + (box.clientHeight - 44) * (box.getBoundingClientRect().height / box.offsetHeight);
+      const floor = box.getBoundingClientRect().top + (box.clientHeight - 62) * (box.getBoundingClientRect().height / box.offsetHeight);
       const all = [...box.querySelectorAll<HTMLElement>('[data-n]')], over = all.find((s) => s.getBoundingClientRect().bottom > floor) ?? all.at(-1);
       return over ? Number(over.dataset.n) : Infinity;
     };
