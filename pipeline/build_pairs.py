@@ -83,8 +83,10 @@ def compare(a, b):
 def fresh(ps, other):
     """Character ranges in each sentence whose words are not in the closest sentence of the other reply."""
     O = [[norm(w) for w in s['t'].split()] for s in flat(other)]
+    squash = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
+    whole = squash(' '.join(s['t'] for s in flat(other)))
     for s in flat(ps):
-        if s['same']: s['new'] = []; continue
+        if s['same'] or squash(s['t']) in whole: s['new'] = []; continue  # a lost space is not a new word
         spans = [(m.start(), m.end()) for m in re.finditer(r'\S+', s['t'])]
         w = [norm(s['t'][a:b]) for a, b in spans]
         sms = [difflib.SequenceMatcher(None, o, w, autojunk=False) for o in O]
@@ -97,6 +99,7 @@ def fresh(ps, other):
             if joined and j1 - joined[-1][1] <= 2: joined[-1][1] = j2
             else: joined.append([j1, j2])
         s['new'] = [[spans[j1][0], spans[j2 - 1][1]] for j1, j2 in joined if j2 - j1 > 1 or len(w[j1]) > 3 or w[j1] in ('no', 'not')]
+        s['new'] = [[a, b] for a, b in s['new'] if len(s['t'][a:b].split()) > 1 or squash(s['t'][a:b]) not in whole]
 
 def main():
     rows, skipped, dropped = [], [], []

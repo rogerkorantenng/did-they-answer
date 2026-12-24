@@ -130,6 +130,6 @@ function Sheet({ pair, side, told, shown }: { pair: Pair; side: Side; told: bool
 function Paras({ letter, marks, point }: { letter: Letter; marks: boolean; point?: number }) {
   return <>{letter.map((p) => <p key={p[0].n}>{p.map((s) => {
     const text = marks ? stretches(s).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t)) : s.t;
-    return s.n === point ? <span key={s.n} class="point">{text}<small> Claude Haiku pointed here.</small> </span> : <span key={s.n}>{text} </span>;
+    return s.n === point ? <span key={s.n}><span class="point">{text}</span><small class="by"> Claude Haiku pointed here. </small></span> : <span key={s.n}>{text} </span>;
   })}</p>)}</>;
 }

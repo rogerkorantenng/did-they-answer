@@ -1,1 +1,1 @@
-{"score": 80, "sentences": [1, 2, 7]}
+{"score": 72, "sentences": [3, 4, 9]}

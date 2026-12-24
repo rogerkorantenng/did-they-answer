@@ -109,9 +109,9 @@
  "shorterOnlyRight": 5,
  "pValue": 0.0001,
  "unreadable": [
-  "single-624406.txt: {\"score\": 8, \"sentences\": [1]}",
-  "single-710017.txt: {\"score\": 85, \"sentences\": [1, 2]}",
-  "single-731355.txt: {\"score\": 80, \"sentences\": [1, 2, 7]}"
+  "single-710017.txt: {\"score\": 95, \"sentences\": [2, 1, 5]}",
+  "single-718660.txt: {\"score\": 40, \"sentences\": [8, 2, 10]}",
+  "single-731355.txt: {\"score\": 72, \"sentences\": [3, 4, 9]}"
  ],
  "missing": []
 }

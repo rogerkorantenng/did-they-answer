@@ -62,8 +62,8 @@ mark { background: var(--hi); color: inherit; padding: .06em 0; -webkit-box-deco
 .letter .fold { font: 400 1rem/1.3 var(--ui); color: var(--hush); border-block: 1px dashed #17244f66; padding: .55rem 0; }
 .letter .from { font-weight: 600; margin-top: 1.6em; }
 .unfold { font: 400 1rem/1.3 var(--ui); margin-bottom: .7rem; }
-.point { box-shadow: inset 0 -2px var(--deep); }
-.point small { font: 600 .9rem/1 var(--ui); color: var(--deep); }
+.point { text-decoration: underline 2px var(--deep); text-underline-offset: .22em; text-decoration-skip-ink: none; }
+.by { margin: 0 .35em; font: 600 .9rem/1 var(--ui); color: var(--deep); }
 
 /* The returned-post mark: magenta belongs to the MPs' ruling and nothing else. */
 .returned { position: absolute; right: clamp(.8rem, 3vw, 2rem); top: 1rem; color: var(--mark); border: 4px solid; border-radius: 6px; padding: .3rem .8rem .35rem; font: 800 1.55rem/1 var(--big); text-align: center; rotate: -7deg; background: #fffffff0; animation: land .32s cubic-bezier(.2, .9, .3, 1) both; z-index: 1; }

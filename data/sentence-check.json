@@ -1,0 +1,216 @@
+{
+ "judge": "Claude Opus 5.6, not a person",
+ "seed": 30,
+ "items": [
+  {
+   "id": 771102,
+   "request": "Start negotiations now to Rejoin the EU",
+   "sentence": "The manifesto red lines remain firmly in place for this Parliament: no customs union, no single market and no return to freedom of movement.",
+   "new": true,
+   "answers": "in part"
+  },
+  {
+   "id": 600577,
+   "request": "Ban developments on Green belt and Greenfield sites across the country",
+   "sentence": "As a result, the Government is not considering this proposal at this time.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 300297,
+   "request": "Rejoin the EU under Article 49 TEU",
+   "sentence": "The UK government has no plans to re-join the EU.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 565074,
+   "request": "Waive the January 2021 tax bill for those who have been excluded from the SEISS",
+   "sentence": "Waiving the tax bills of anyone ineligible for the SEISS would not provide value for money by targeting support at those who need it most.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 586188,
+   "request": "Fund a second General Hospital including an A&E department in Cornwall",
+   "sentence": "As such, it would not be appropriate to pre-judge that process at this stage in respect of a second District General Hospital for Cornwall, or any other area, while that selection process is underway.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 302576,
+   "request": "Hold a Public Inquiry into the handling of the Covid-19 crisis",
+   "sentence": "The Prime Minister also confirmed this will mean an independent inquiry at the appropriate time.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 649686,
+   "request": "Revoke citizenship/benefits from anyone who supports or has supported terrorism",
+   "sentence": "The power has never previously been used in the blanket way proposed in this petition, which would mean depriving a person of their citizenship, irrespective of any assessment of the individual facts of each case; the personal circumstances of the individuals to whom the power would be applied; the seriousness of the threat or harm involved in each instance; or the need to comply with international law.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 636380,
+   "request": "Protect the NHS and All Healthcare: Require #MasksInHealthcare",
+   "sentence": "The UK Government currently has no plans to implement a policy requiring everyone in healthcare settings to wear masks.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 330298,
+   "request": "Take action to end factory farming and reduce meat and dairy consumption",
+   "sentence": "Increasing the size of herds does not necessarily equate to lower animal health or welfare standards.",
+   "new": true,
+   "answers": "in part"
+  },
+  {
+   "id": 319899,
+   "request": "One-off Grant To Be Paid To Anyone Who Has Not Benefited From A Covid-19 Scheme",
+   "sentence": "It is not possible to extend support through a one-off grant to groups which are ineligible under the rules of the CJRS and SEISS because of data gaps, the challenges of proving eligibility for such a one-off grant and therefore the risk of fraud, and design and operational complexity.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 724432,
+   "request": "Make neurodiversity training mandatory for all education staff",
+   "sentence": "SEND training is mandatory for all new teachers.",
+   "new": true,
+   "answers": "in part"
+  },
+  {
+   "id": 300025,
+   "request": "Vets to scan prior to euthanasia for Rescue Back up and confirm keeper details",
+   "sentence": "Although the Government considers that advice from BVA and RCVS provides veterinary professionals with helpful guidance on conducting appropriate scanning, the Government is considering proposals for the compulsory scanning of dogs before euthanasia by vets as part of the ongoing Post Implementation Review of The Microchipping of Dogs (England) Regulations 2015.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 580431,
+   "request": "Add social workers to the professions it is an additional offence to assault",
+   "sentence": "Although the Government has no current plans to define any other worker as an emergency worker under the 2018 Act, officials at the Department for Education and the Department of Health and Social Care intend to work with BASW and others in the sector to ensure that all social workers can do their jobs safely and are protected from violent and aggressive behaviour at work.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 300257,
+   "request": "Ban non-stun slaughter in the UK.",
+   "sentence": "This is a fundamental issue of religious freedom and belief and that is why we will not ban religious slaughter We do, however, expect industry to provide consumers with the information they need to make informed choices.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 301461,
+   "request": "Require British Sign Language Interpreters for emergency announcements on TV.",
+   "sentence": "In line with Public Health England (PHE) guidelines, it is not possible to safely include a physical British Sign Language (BSL) interpreter in the room for daily briefings as this would require additional operations staff such as an additional cameraman to be present.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 755446,
+   "request": "Expand statutory SEN allowance entitlement to Teaching Assistants in SEN schools",
+   "sentence": "The School Teachers Pay and Conditions Document sets out the statutory pay and conditions framework for teachers in maintained schools only, including the arrangements for eligibility for the SEN Allowance.",
+   "new": true,
+   "answers": "in part"
+  },
+  {
+   "id": 718660,
+   "request": "Introduce Licensing and Regulation for Dog and Cat Rescues to Protect Welfare",
+   "sentence": "More broadly, the Department is developing an overarching approach to animal welfare and, as part of this, is actively considering the animal welfare protections in place in rescue and rehoming centres, including whether there is a need for additional guidance or regulation.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 700391,
+   "request": "Raise the standard tax-free Personal Allowance to £45,000",
+   "sentence": "The Government has no plans to increase the Personal Allowance to £45,000.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 700035,
+   "request": "Make breaking a manifesto against the law and trigger a General Election",
+   "sentence": "We have no plans to introduce legislation regarding manifestos, and we continue to focus on the priorities of the British people, deliver change and restore trust in politics.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 606899,
+   "request": "Hold a referendum in Greater Manchester on removing the position of Mayor",
+   "sentence": "The government does not agree that a referendum on the position of Mayor is in the interests of the people of Greater Manchester.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 587212,
+   "request": "Hold a binding referendum on the future of the TV licence.",
+   "sentence": "We have no plans to hold a referendum on this matter.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 720491,
+   "request": "Strengthen the Animal Welfare Act 2006",
+   "sentence": "Regarding the suggestion of a registered breeder index, the Government committed to ending puppy farming in its manifesto.",
+   "new": true,
+   "answers": "in part"
+  },
+  {
+   "id": 563199,
+   "request": "Increase sentences relating to knife crime",
+   "sentence": "An individual convicted in the last 3 years of threatening with or possessing a knife or offensive weapon was more likely to receive a custodial sentence, and to receive a longer custodial sentence, than at any point in the last decade.",
+   "new": true,
+   "answers": "no"
+  },
+  {
+   "id": 700117,
+   "request": "Fund free TV licences for all pensioners",
+   "sentence": "Given the existing BBC concession, we have no plans to introduce a new Government concession for all pensioners at this time.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 619190,
+   "request": "Remove indemnity from the manufacturers of covid-19 vaccines",
+   "sentence": "The Government would therefore not consider that it is necessary to seek to remove any such indemnities given to manufacturers of COVID-19 vaccines for the purpose of allowing individuals to pursue claims for compensation against them.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 553285,
+   "request": "Enable all students to end university tenancy agreements early due to Covid-19.",
+   "sentence": "The Government is also encouraging universities and large-scale private accommodation providers to refund a proportion of the rent they would usually charge for the term and welcomes the news that many universities and large accommodation providers have already offered rent rebates for students that have been asked to stay away from their accommodation.",
+   "new": true,
+   "answers": "in part"
+  },
+  {
+   "id": 587506,
+   "request": "Require vaccine history be recorded on death certificates",
+   "sentence": "There are no current requirements or future plans for medical information beyond the cause of death to be recorded in the death entry.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 711021,
+   "request": "Retain legal right to assessment and support in education for children with SEND",
+   "sentence": "• ensuring a legal right to additional support for children and young people with SEND;",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 300535,
+   "request": "The UK should ban the importation of Shark Fins.",
+   "sentence": "Following the end of the Transition period we will explore options consistent with World Trade Organisation rules to address the importation of shark fins from other areas, to support efforts to end illegal shark finning practices globally.",
+   "new": true,
+   "answers": "yes"
+  },
+  {
+   "id": 754013,
+   "request": "Fund more British Sign Language (BSL) interpreters in the emergency services",
+   "sentence": "There is no dedicated national funding stream for BSL interpreters in emergency services and there are no plans to introduce one.",
+   "new": true,
+   "answers": "yes"
+  }
+ ]
+}
