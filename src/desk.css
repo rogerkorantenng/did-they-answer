@@ -69,7 +69,7 @@ html.on-desk {
 .on-desk .fold .link:hover { color: var(--ink); }
 .on-desk .letter footer { padding: calc(2 * var(--u)) 0 calc(26 * var(--u)); } .doubted footer { visibility: hidden; }
 
-@media (hover: hover) and (min-width: 901px) {
+@media (hover: hover) and (min-width: 1152px) {
   .play > .desk:not(.told, .doubted, .stamped) .letter:hover { transform: translateY(-9px) rotate(0deg) scale(1.012); }
   .play > .desk:not(.told, .doubted, .stamped) .letter:hover::after { opacity: .7; }
   .play > .desk:not(.told, .doubted, .stamped):has(.letter:hover) .letter:not(:hover) { filter: brightness(.74) sepia(.3) saturate(1.2); }
@@ -180,7 +180,7 @@ html.on-desk {
 .wait .blank + .blank { left: calc(670 * var(--u)); rotate: .9deg; } .wait .blank p { font-size: 1.3rem; margin-bottom: 1.4rem; }
 
 /* Phone: the letters are a pile, one on top. */
-@media (max-width: 900px) {
+@media (max-width: 1151px) {
   html.on-desk { --u: 1px; --m: max(20px, (100vw - 480px) / 2); --tall: max(100dvh, 780px); }
   .on-desk .top { height: 60px; padding: 0 20px; flex-wrap: nowrap; }
   .on-desk .name { font-size: 20px; }
@@ -230,15 +230,16 @@ html.on-desk {
   .lesson { position: relative; inset: auto; display: block; padding: 78px var(--m) 40px; } .lesson h2 { font-size: 29px; margin-bottom: 8px; } .lesson .big b { font-size: 92px; } .lesson .lead > .big { font-size: 18px; gap: 16px; } .lesson .lead > p { font-size: 16.5px; } .lesson .pick > .btn, .lesson .pick > .btn-quiet { width: 100%; min-height: 56px; } .lesson-sheet { margin-top: 34px; padding: 26px 22px; font-size: 16px; } .lesson-sheet caption { font-size: 19px; } .lesson-sheet td b { font-size: 24px; }
   .on-desk .doubt { left: calc(var(--m) - 4px); right: calc(var(--m) - 4px); width: auto; top: 206px; padding: 22px 22px 26px; rotate: 1deg; } .on-desk .doubt h2 { font-size: 24px; } .on-desk .doubt blockquote { max-height: none; font-size: 17px; line-height: 1.4; }
 }
-@media (max-width: 900px) { .on-desk .told .kept .text { mask: linear-gradient(#0000 2px, #000 7px, #000 calc(100% - 12px), #0000); } }
+@media (max-width: 1151px) { .on-desk .told .kept .text { mask: linear-gradient(#0000 2px, #000 7px, #000 calc(100% - 12px), #0000); } }
 /* A tablet held upright: plain leather under a wooden rail, cut from the wide desk. */
-@media (min-width: 480px) and (max-width: 900px) {
+@media (min-width: 480px) and (max-width: 1151px) {
   .on-desk body { background: url(/desk/scene/desk.webp) 50% calc(60px - 13dvh) / auto 135dvh no-repeat #16291b; }
   .on-desk .yl::before { background: linear-gradient(#07120d99, #07120d80), url(/desk/scene/desk.webp) 50% calc(60px - 13dvh) / auto 135dvh no-repeat #16291b; }
   .on-desk .top { background: url(/desk/scene/desk.webp) 50% 0 / auto 830px no-repeat #24130c; }
 }
-@media (prefers-reduced-motion: reduce) { .lesson-sheet, .lesson-sheet i, .lesson .lead > p, .play .letter, .doubt, .on-desk .returned, .on-desk .slip, .on-desk .letter mark, .verdict, .verdict.live > h2, .verdict.live .turn, .verdict.live .after, .verdict.live > .quiet { animation: fade .15s both !important; } }
+/* Less motion: every screen is simply there, finished. */
+@media (prefers-reduced-motion: reduce) { .on-desk *, .on-desk ::before, .on-desk ::after { transition: none !important; animation: none !important; } }
 /* no score line on a petition opened from a link: leave its room for "How do we know?" */
-@media (max-width: 900px) { .on-desk .after:not(:has(p)) { padding-top: 34px; } }
+@media (max-width: 1151px) { .on-desk .after:not(:has(p)) { padding-top: 34px; } }
 /* a long sentence in Claude's note still leaves its buttons on a small phone */
 @media (max-width: 380px) { .on-desk .doubt { top: 112px; padding: 18px 20px 22px; } .on-desk .doubt blockquote { font-size: 16px; line-height: 1.36; } }
