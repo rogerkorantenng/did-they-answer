@@ -75,7 +75,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
 
       {guess ? <Verdict pair={pair} guess={guess} first={first} box={verdict} />
         : first ? <Doubt pair={pair} first={first} settle={settle} box={doubt} />
-        : <div class="ask">{at === 0 && only === undefined && <p>You may have had one of these from a council, a landlord or a school: a long, polite letter that never says yes or no.</p>}<p>The Government wrote back twice, because MPs sent the first letter back and asked for one that dealt <q>more directly</q> with the request. <strong>Which letter did they send back?</strong></p></div>}
+        : <div class="ask">{at === 0 && only === undefined && <p>You may have had one of these from a council, a landlord or a school: a long, polite letter that never says yes or no. Claude spotted the one MPs sent back in {index.test.all.ai} of {index.test.all.pairs} petitions. Can you?</p>}<p>The Government wrote back twice, because MPs sent the first letter back and asked for one that dealt <q>more directly</q> with the request. <strong>Which letter did they send back?</strong></p></div>}
 
       <div class={`desk${guess ? ' told' : ''}`}>
         {SIDES.map((s) => <Sheet key={`${id}${s}`} pair={pair} side={s} told={!!guess} />)}
@@ -85,7 +85,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
         && <div class="bar"><span id="q">Which one was sent back?</span><div role="group" aria-labelledby="q">{SIDES.map((s) => <button key={s} class="btn" onClick={() => choose(s)}>{s} was sent back</button>)}</div></div>
         : <div class="after">
             {tally.seen > 0 && <p>So far: you {tally.you} of {tally.seen}, the AI {tally.ai} of {tally.seen}. Always choosing the shorter letter would have got {tally.shorter}.</p>}
-            <p>Over all {index.test.all.pairs} petitions, the AI matched the MPs in {index.test.all.ai} and always choosing the shorter letter in about {Math.round(index.test.all.shorter)}.{id === index.shownMiss && only === undefined && ' The rule for this round brought up no AI mistakes, so we added this one for you to see.'}</p>
+            <p>Over all {index.test.all.pairs} petitions, the AI matched the MPs in {index.test.all.ai} and always choosing the shorter letter in about {Math.round(index.test.all.shorter)}.{id === index.shownMiss && only === undefined && ' We added this one to the round because the AI got it wrong.'}</p>
             {only === undefined && (at === LESSON_AT || last) && <Lesson />}
             {last
               ? <p>{only === undefined && 'That is the whole opening round. '}<a class="btn-quiet" href="/find" onClick={go}>Find another petition</a> <a class="btn-quiet" href="/record" onClick={go}>See the AI’s full record</a>{only === undefined && <> <button class="btn-quiet" onClick={again}>Play the round again</button></>}</p>

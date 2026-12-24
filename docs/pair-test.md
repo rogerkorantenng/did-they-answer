@@ -24,6 +24,18 @@ Written 24 December 2026, before any pair file was read by a model.
 
 **Second test: the sentence.** On 30 pairs drawn by seed 30, is the "best sentence" the model picked in the second reply new (checked by code) and an answer to the request (read by hand)?
 
-**What the site shows.** The choices from this test, because it is the same task the visitor gets. The earlier test, where Haiku scored each reply alone without knowing a partner existed, is reported beside it.
+**What the site shows.** The choices from this test, because it is the same task the visitor gets. How Haiku does with one letter at a time is in `docs/one-letter-test.md`.
 
 **Known weakness.** Haiku may have seen some of these pages in training. Pairs from late 2026 are the least likely to have been seen, but there are few of them.
+
+## Results
+
+- All 153 pairs: Haiku right in 143 (93%, 95% interval 88 to 96). Always choosing the shorter reply: 119.5 (78%, 71 to 84). Where only one of the two was right, it was Haiku 28 times and the rule 5 (p = 0.0001).
+- Length-balanced set of 70: Haiku 64, the rule 36.5.
+- Second reply not longer, 35 pairs: Haiku 30, the rule 1.5.
+- First answered before the July 2024 election 105 of 114, after it 38 of 39. All 13 pairs from 2026 were right.
+- Fewer of the title's words: 114.
+- The pass rule was met.
+- **The sentence.** All 30 were new in the second reply. 23 answered the request, 6 did so in part and 1 did not. The reading was done by Claude Opus 5.6 and not by a person, so this is a check by a second model.
+- **What the task tells the model.** Haiku knew that one of the two replies had been sent back. Judging one reply with no such hint is a different task, and its results are separate.
+- MPs may have had reasons beyond the text. A reply they did not send back is not proof that it answered.

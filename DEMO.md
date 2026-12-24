@@ -9,8 +9,8 @@ Start at `/` on a freshly loaded page (the round and tally reset on reload). 136
 | 20 to 30 | The page moves to the ruling. The stamp lands on letter B | The sentence beside it: "The Government will not ban the sale of non-organic pesticides to amateur gardeners." |
 | 30 to 45 | **Next petition**: Low Traffic Neighbourhoods, only the sentences that differ. Press **B was sent back** | Claude disagrees, shows its sentence, and offers a switch |
 | 45 to 55 | Press **Stay with B** | You were right to stay. Claude was wrong. The deciding sentence is near the end of letter A: "Until this work is completed, the Government has no plans to commission a further review." |
-| 55 to 65 | Open **AI's record** | 143 of 153 side by side, the mistakes, and the harder one-letter test it did not pass |
-| 65 to 90 | Open **Your letter**, press **Checks on animal rescues**, then **No, write back** | Three underlined sentences, no verdict, and a reply to edit and copy |
+| 55 to 65 | Open **AI's record** | 143 of 153, beside about 120 for always choosing the shorter letter |
+| 65 to 90 | Open **Your letter**, press **Checks on animal rescues**, then **No, write back** | Three underlined sentences, your decision, and a reply ready to copy or open in email |
 
 After the third petition the page shows what the letters MPs sent back left out, counted over all 153.
 

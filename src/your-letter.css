@@ -41,6 +41,12 @@
 .yl-end h2:focus { outline: none; }
 .yl-end p { margin: .5rem 0 0; max-width: 64ch; }
 .yl-end textarea { field-sizing: content; min-height: 14rem; font: 400 1.09rem/1.6 var(--letter); border-radius: 0; margin-top: .8rem; padding: 1.1rem 1.2rem; resize: vertical; }
+.yl-post { background: var(--print) var(--tint); border: 2px solid var(--deep); padding: clamp(.8rem, 2.5vw, 1.6rem); }
+.yl-post h2, .yl-post > p { background: var(--paper); margin: 0; max-width: none; padding: 1.2rem clamp(1.1rem, 3vw, 2rem) 0; }
+.yl-post > p { padding-top: .5rem; color: var(--hush); }
+.yl-post textarea { border: 0; margin: 0; padding: 1.2rem clamp(1.1rem, 3vw, 2rem) 1.6rem; }
+.yl-post textarea:focus-visible { outline-offset: -3px; }
+.yl-post .yl-send { margin: 0; padding: 1rem clamp(1.1rem, 3vw, 2rem); background: var(--paper); border-top: 1px solid #2b1a0e40; }
 .yl-off { font-weight: 650; margin: -.4rem 0 1.4rem; }
 .yl-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
 

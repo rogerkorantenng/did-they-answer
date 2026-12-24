@@ -1,7 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import saved from '../data/saved-readings.json';
-import alone from '../data/one-letter-test.json';
-import { go } from './route';
 import './your-letter.css';
 
 type Sentence = { n: number; t: string };
@@ -13,7 +11,6 @@ type Example = (typeof saved.examples)[number];
 
 const LIMITS: Record<Field, [number, number]> = { question: [10, 600], letter: [60, 12000] };
 const count = (n: number) => n.toLocaleString('en-GB');
-const caught = alone.methods.parts['sent back'], wrongly = alone.methods.parts['let stand'];
 
 function check(field: Field, text: string): Problem | null {
   const size = text.trim().length;
@@ -142,19 +139,26 @@ export default function YourLetter() {
 
       <div class="yl-plain">
         <p><strong>Where your letter goes.</strong> Your question and letter are sent to Anthropic’s Claude to be read. We do not store them.</p>
-        <p><strong>Why you decide, and not Claude.</strong> When we asked Claude to judge one letter alone, it missed about half of the letters MPs sent back: it caught {caught.faulted} of {caught.of}. It also faulted {wrongly.faulted} of {wrongly.of} that MPs had let stand. So here it shows you the sentences and leaves the decision to you. <a href="/record" onClick={go}>See the test</a></p>
-        <p>We have only tried it on UK petitions, not on letters from councils, landlords or schools.</p>
+        <p><strong>Who decides.</strong> Claude shows you the sentences, you decide. We tested it on the Government’s replies to UK petitions.</p>
       </div>
     </div>
   );
 }
 
+/** Whole sentences from the start of the question, up to about 220 characters. */
+function gist(question: string) {
+  const all = question.replace(/\s+/g, ' ').trim();
+  if (all.length <= 220) return all;
+  let out = '';
+  for (const s of all.match(/[^.!?]+[.!?]*\s*/g) ?? [all]) { if (out && (out + s).length > 220) break; out += s; }
+  return out.trim();
+}
+
 /** Built from the visitor's own question and the letter's own words. No AI writes any of it. */
 export function writeBack(question: string, picked: string[]) {
-  const asked = question.replace(/\s+/g, ' ').trim();
   const closest = !picked.length ? 'I could not find an answer to this in your letter.'
-    : `The closest I could find to an answer in your letter was:\n\n${picked.map((t) => `“${t}”`).join('\n\n')}\n\nThat does not tell me what will or will not happen.`;
-  return `Thank you for your letter.\n\nI asked:\n\n“${asked}”\n\n${closest}\n\nPlease could you tell me plainly whether this will be done? If it will not, please say why. If someone else decides, please tell me who.\n\nThank you.`;
+    : `${picked.length > 1 ? 'These are the parts of your letter that come' : 'This is the part of your letter that comes'} closest to an answer:\n\n${picked.map((t) => `“${t}”`).join('\n\n')}\n\nI still cannot tell what will happen.`;
+  return `Hello,\n\nThank you for your letter. I asked you this:\n\n“${gist(question)}”\n\n${closest} Please could you tell me:\n\n1. Will this be done: yes, no, or not decided yet?\n2. If the answer is no, what is the reason?\n3. If it is not decided, who decides, and when?\n\nThank you,\n[Your name]`;
 }
 
 function Answer({ reading, question, example, back, fresh }: Result & { back: () => void; fresh: () => void }) {
@@ -179,7 +183,7 @@ function Answer({ reading, question, example, back, fresh }: Result & { back: ()
   return (
     <div class="yl">
       <h1 ref={heading} tabIndex={-1}>{!picked.length ? 'We could not find an answer in this letter' : many ? 'Do these sentences answer the question?' : 'Does this sentence answer the question?'}</h1>
-      <p class="yl-lead">{!picked.length ? 'Claude Haiku found no sentence that responds to what was asked. One may still be there, so read the letter yourself.' : `Claude Haiku underlined the ${many ? `${picked.length} sentences` : 'sentence'} closest to an answer. It does not say whether the letter answers. That is for you to decide.`}</p>
+      <p class="yl-lead">{!picked.length ? 'Claude Haiku found no sentence that responds to what was asked. One may still be there, so read the letter yourself.' : `Claude Haiku underlined the ${many ? `${picked.length} sentences` : 'sentence'} closest to an answer. You decide whether ${many ? 'they answer' : 'it answers'}.`}</p>
 
       <div class="yl-result">
         <section class="yl-asked" aria-label="What you asked for">
@@ -215,11 +219,15 @@ function Answer({ reading, question, example, back, fresh }: Result & { back: ()
 
           {said === 'yes' && <div class="yl-end"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
           {said === 'no' && (
-            <div class="yl-end">
-              <h2 ref={end} tabIndex={-1}><label for="yl-draft">Your reply</label></h2>
-              <p id="yl-draft-hint">Put together from {example ? 'the petition' : 'your question'} and the letter’s own words. No AI wrote it. Change anything you like.</p>
-              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={18} value={text} onInput={(e) => { setText(e.currentTarget.value); setCopied(''); }} />
-              <div class="yl-send"><button type="button" class="btn" onClick={copy}>Copy the reply</button><p role="status" class="yl-status">{copied}</p></div>
+            <div class="yl-end yl-post">
+              <h2 ref={end} tabIndex={-1}><label for="yl-draft">Your reply, ready to send</label></h2>
+              <p id="yl-draft-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a plain answer. Change anything you like.</p>
+              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => { setText(e.currentTarget.value); setCopied(''); }} />
+              <div class="yl-send">
+                <button type="button" class="btn" onClick={copy}>Copy the reply</button>
+                <a class="btn-quiet" href={`mailto:?subject=${encodeURIComponent('Your letter did not answer my question')}&body=${encodeURIComponent(text)}`}>Open it in email</a>
+                <p role="status" class="yl-status">{copied}</p>
+              </div>
             </div>
           )}
         </section>

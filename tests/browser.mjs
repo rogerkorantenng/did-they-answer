@@ -156,7 +156,7 @@ async function round(width, height) {
     const said = flat(await page.textContent('.after'));
     ok(said.includes(`So far: you ${t.you} of ${i + 1}, the AI ${t.ai} of ${i + 1}. Always choosing the shorter letter would have got ${t.short}.`), at, `tally: ${said.slice(0, 130)}`);
     ok(said.includes(`Over all ${test.all.pairs} petitions, the AI matched the MPs in ${test.all.ai} and always choosing the shorter letter in about ${Math.round(test.all.shorter)}.`), at, 'overall score');
-    same(said.includes('we added this one'), id === index.shownMiss, at, 'note on the added miss');
+    same(said.includes('We added this one'), id === index.shownMiss, at, 'note on the added miss');
     if (i < index.round.length - 1) await page.click('text=Next petition'); else {
       ok(said.includes('That is the whole opening round.'), at, 'no end to the round');
       if (width > 1000) { // start again
@@ -266,9 +266,6 @@ async function record() {
   const body = flat(await page.textContent('main'));
   ok(body.includes(`just one of the two was right in ${test.aiOnlyRight + test.shorterOnlyRight} petitions, and it was the AI in ${test.aiOnlyRight} of them`), where, 'disagreements');
   ok(body.includes(`words from the petition’s title, gets ${test.titleRule}.`), where, 'title rule');
-  const lone = json('data/one-letter-test.json');
-  ['parts', 'whole', 'length', 'noRefusalWords'].forEach((m, i) => same(rows[5 + i].join('; '), ['sent back', 'let stand'].map((g) => { const x = lone.methods[m][g]; return `${x.faulted} of ${x.of} (${pct(x.faulted / x.of)}%, range ${pct(x.interval[0])} to ${pct(x.interval[1])}%)`; }).join('; '), where, `one letter: ${m}`));
-  ok(body.includes(`Alone, it caught ${lone.methods.parts['sent back'].faulted} of ${lone.methods.parts['sent back'].of}.`), where, 'one letter, in words');
   for (const [low, high] of [[80, 100], [65, 79], [50, 64]]) { const l = all.filter((p) => readings.get(p.id).reading.sure >= low && readings.get(p.id).reading.sure <= high); ok(body.includes(`${l.filter(right).length} of ${l.length} right when it said ${low} to ${high}`), where, `right when ${low} to ${high} sure`); }
   same((await page.$$eval('.misses a', (l) => l.map((a) => +a.getAttribute('href').split('/').pop()))).join(), all.filter((p) => !right(p)).map((p) => p.id).join(), where, 'the misses');
   noErrors(page, where);
@@ -398,8 +395,9 @@ async function yourLetter() {
     await page.click('text="Yes, they did"'); ok(await page.isVisible('text=Then you have your answer'), where, `${e.label}: nothing after Yes`);
     await page.click('text="No, write back"'); await page.waitForSelector('#yl-draft');
     const draft = flat(await page.inputValue('#yl-draft'));
-    ok(draft.includes(flat(e.question)) && picked.every((t) => draft.includes(flat(t))), where, `${e.label}: the reply does not quote the question and the sentences`);
-    let rest = draft; for (const t of [e.question, ...picked]) rest = rest.replace(flat(t), '');
+    ok(draft.includes(flat(e.question).slice(0, 40)) && picked.every((t) => draft.includes(flat(t))), where, `${e.label}: the reply does not quote the question and the sentences`);
+    let rest = draft; for (const t of picked) rest = rest.replace(flat(t), '');
+    ok((await page.getAttribute('.yl-post a', 'href')).startsWith('mailto:?subject='), where, `${e.label}: email link`);
     ok(!/committee|MPs|Claude/.test(rest), where, `${e.label}: the reply says more than it should`);
     await page.fill('#yl-draft', 'My own words'); await page.click('text="Copy the reply"'); ok(await page.waitForSelector('text=/Copied|select/').catch(() => null), where, `${e.label}: nothing after Copy`);
     await noSideways(page, `${where} ${e.label}`); await readable(page, `${where} ${e.label}`);
