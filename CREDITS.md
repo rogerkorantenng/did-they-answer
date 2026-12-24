@@ -19,7 +19,7 @@ All under the SIL Open Font License 1.1 (https://openfontlicense.org), served fr
 | Fraunces | headings: Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces) |
 | Source Serif 4 | letters: Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif) |
 | Instrument Sans | small text and buttons: Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans) |
-| Stardos Stencil | the stamp mark: Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk), |
+| Stardos Stencil | the stamp mark: Copyright (c) 2011 by vernon adams (vern@newtypography.co.uk) |
 | Caveat | handwritten notes: Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat) |
 
 The full licence texts are in `src/fonts/licences/`.
