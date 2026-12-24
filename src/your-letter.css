@@ -4,6 +4,8 @@
 .yl::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(97deg, #07120db3 0 36%, #07120d73 54%, #07120d33 100%), url(/desk/scene/desk.webp) 50% 0 / calc(2240 * var(--u)) auto no-repeat #0a0d0a; }
 .on-desk .yl h1 { font: 600 calc(60 * var(--u))/1.04 var(--display); letter-spacing: -.022em; margin: 0; color: var(--says); }
 .yl h2:focus { outline: none; }
+.yl .paper { --soft: #463e33; background-size: auto, 100% 100%; }
+.yl-switch, .yl-about, .yl-bar, .yl-side, .yl-more { position: relative; z-index: 1; } /* words lie above the shadows */
 .yl-lead { font: 400 max(16px, calc(19 * var(--u)))/1.45 var(--sans); color: var(--says); margin-top: calc(16 * var(--u)); max-width: 34em; text-wrap: pretty; }
 .yl-hint { font: 500 max(14px, calc(14.5 * var(--u)))/1.45 var(--sans); color: var(--soft); }
 .yl-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
@@ -15,7 +17,7 @@
 .on-desk .yl-start h1 { font-size: calc(74 * var(--u)); line-height: 1; }
 .yl-start .yl-lead { max-width: 26em; }
 .yl-try { grid-area: try; margin-top: calc(38 * var(--u)); }
-.yl-try > p, .yl-off { font: 500 max(15px, calc(16 * var(--u)))/1.45 var(--sans); color: var(--says-soft); }
+.yl-try > p, .yl-off { font: 500 max(15px, calc(16 * var(--u)))/1.45 var(--sans); color: var(--says-soft); text-wrap: balance; }
 .yl-try > div { position: relative; height: calc(425 * var(--u)); }
 .yl-about { grid-area: about; }
 .yl-start form { grid-area: form; display: flex; flex-direction: column; gap: calc(18 * var(--u)); min-width: 0; }
@@ -55,7 +57,7 @@
 /* The two papers you write on */
 .yl-field { padding: calc(20 * var(--u)) calc(34 * var(--u)) calc(24 * var(--u)); }
 .yl-field label { font: 600 calc(25 * var(--u))/1.2 var(--display); }
-.yl-question { rotate: -.35deg; }
+.yl .yl-question { rotate: -.35deg; box-shadow: inset 0 0 0 .5px #6b553326, inset 1px 1px 0 #fffc, 1px 2px 2px #0009, 4px 6px 10px #0006; }
 .yl-letter { flex: 1; display: flex; flex-direction: column; }
 .yl-write { position: relative; overflow: hidden; display: flex; flex: 1; margin-top: calc(10 * var(--u)); }
 .yl textarea { display: block; width: 100%; color: var(--ink); font: 400 max(17px, calc(18 * var(--u)))/1.6 var(--serif); }
@@ -64,7 +66,7 @@
 .yl-field textarea:hover { border-color: var(--ink); }
 .on-desk .yl-field textarea:focus-visible { outline: 3px solid #8a5a00; outline-offset: -2px; }
 .yl-field textarea[aria-invalid='true'] { border: 3px solid #a3221b; padding: 0 calc(.7em - 1.5px); }
-.yl-problem { font: 600 max(16px, calc(16.5 * var(--u)))/1.4 var(--sans); color: #8f1d16; margin-top: calc(10 * var(--u)); }
+.yl-problem { font: 600 max(16px, calc(16.5 * var(--u)))/1.4 var(--sans); color: #7d1711; margin-top: calc(10 * var(--u)); }
 .yl .yl-told { margin: 0; padding: 14px 20px; width: fit-content; max-width: 38em; color: var(--ink); border-left: 5px solid #a3221b; }
 .yl-bar { display: flex; align-items: center; gap: calc(16 * var(--u)); }
 .yl-bar .btn { min-width: calc(250 * var(--u)); }
@@ -104,11 +106,11 @@
 .yl-switch input:checked { background: var(--hi); border-color: var(--hi); } .yl-switch input:checked::after { background: var(--ink); transform: translateX(20px); }
 
 /* The decision waits at the foot of the window. Neither answer is favoured. */
-.yl-side { position: sticky; bottom: calc(18 * var(--u)); align-self: end; }
+.yl .yl-side { position: sticky; bottom: calc(18 * var(--u)); align-self: end; }
 .yl-decide { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--u)) calc(16 * var(--u)); }
 .yl-decide h2 { grid-column: 1 / -1; font: 600 calc(32 * var(--u))/1.1 var(--display); color: var(--says); margin: 0; }
 .yl-decide .btn { padding: 0 .5em; font: 600 max(17px, calc(19 * var(--u)))/1.2 var(--display); }
-[class*='yl-said'] .yl-decide .btn[aria-pressed='false'] { color: var(--says); background: #0b1711b3; box-shadow: inset 0 0 0 1.5px var(--says-soft); }
+[class*='yl-said'] .yl-decide .btn[aria-pressed='false'] { translate: 0 3px; color: var(--says); background: #0b1711b3; box-shadow: inset 0 0 0 1.5px var(--says-soft); }
 [class*='yl-said'] .yl-decide .btn[aria-pressed='false']:hover { background: #22362b; }
 .yl-decide .btn[aria-pressed='true'] { translate: 0 3px; box-shadow: inset 0 2px 5px #6b4a0a99, 0 0 0 #8f661a; }
 .yl-decide .btn[aria-pressed='true']::before { content: ''; width: .34em; height: .68em; margin: -.15em .6em 0 0; border: solid; border-width: 0 .14em .14em 0; rotate: 42deg; }
@@ -138,8 +140,9 @@
 .yl-parts input:checked::after { content: ''; position: absolute; left: 8px; top: -7px; width: 8px; height: 20px; border: solid #35436f; border-width: 0 3.5px 3.5px 0; border-radius: 2px; rotate: 40deg; }
 .on-desk .yl-parts :focus-visible { outline-color: #8a5a00; }
 .yl-exact, .yl-redo { font: 500 max(15px, calc(15.5 * var(--u)))/1.45 var(--sans); color: var(--soft); margin-top: calc(12 * var(--u)); overflow-wrap: anywhere; }
-.yl-inexact { color: #8f1d16; font-weight: 600; }
-.yl-redo .link { min-height: 48px; padding: 0 .5em 0 0; color: var(--ink); font-weight: 600; }
+.yl-inexact { color: #7d1711; font-weight: 600; }
+.yl-redo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5em; }
+.yl-redo .link { min-height: 48px; padding: 0; color: var(--ink); font-weight: 600; }
 
 @media (min-width: 901px) and (max-height: 620px) { .yl-result .yl-head, .yl-side { position: static; max-height: none; } .yl-result .yl-head { grid-row: 1; } .yl-side { grid-row: 2; align-self: start; margin-top: 24px; } .yl-reply { grid-row: 1 / span 3; } }
 
