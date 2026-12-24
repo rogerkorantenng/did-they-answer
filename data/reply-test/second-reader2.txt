@@ -1,0 +1,153 @@
+300019|PASS||All five points hold.
+300025|PASS||All five points hold.
+300032|PASS||All five points hold.
+300050|PASS||All five points hold.
+300105|PASS||All five points hold.
+300122|FAIL|1|Question quote ends mid-sentence at "stop slow, signal".
+300239|PASS||All five points hold.
+300257|PASS||All five points hold.
+300297|PASS||All five points hold.
+300535|PASS||All five points hold.
+300705|PASS||All five points hold.
+301422|PASS||All five points hold.
+301461|FAIL|5|Letter says broadcasters are responsible, which states who decides.
+301696|PASS||All five points hold.
+302256|PASS||All five points hold.
+302576|PASS||All five points hold.
+304397|PASS||All five points hold.
+304855|FAIL|5|Letter says universities and parties concerned decide this.
+306054|FAIL|5|Letter says beer duty is a matter for Chancellor at Budget.
+307215|PASS||All five points hold.
+310515|PASS||All five points hold.
+310695|PASS||All five points hold.
+318206|PASS||All five points hold.
+318654|FAIL|5|Letter says outright there are no plans to allow a vote.
+319899|PASS||All five points hold.
+320329|FAIL|5|Letter says quarantine was introduced and is being enforced.
+320772|PASS||All five points hold.
+321970|PASS||All five points hold.
+323286|PASS||All five points hold.
+323808|PASS||All five points hold.
+323867|PASS||All five points hold.
+323961|PASS||All five points hold.
+324092|FAIL|5|Letter says schools and teachers decide which topics are taught.
+324208|PASS||All five points hold.
+324879|PASS||All five points hold.
+326261|PASS||All five points hold.
+326850|PASS||All five points hold.
+328408|PASS||All five points hold.
+329500|PASS||All five points hold.
+330298|PASS||All five points hold.
+330333|PASS||All five points hold.
+331930|FAIL|5|Letter says it is up to schools to decide sports offered.
+332059|PASS||All five points hold.
+332280|PASS||All five points hold.
+333864|PASS||All five points hold.
+333932|PASS||All five points hold.
+549607|PASS||All five points hold.
+552054|FAIL|5|Letter says heads, authorities and school managers decide this.
+552754|PASS||All five points hold.
+553192|PASS||All five points hold.
+553285|FAIL|5|Letter says tenants still won't have an automatic right to leave.
+554400|FAIL|5|Letter says IPSA sets MPs' salaries, so states who decides.
+560065|PASS||All five points hold.
+560735|FAIL|5|Letter says refunds depend on providers' contracts, stating who decides.
+561476|FAIL|5|Letter says Prime Minister is ultimate judge of Code breaches.
+561831|PASS||All five points hold.
+561884|FAIL|5|Letter says the new rules will be used, so no revocation.
+562729|FAIL|5|Letter says concession is BBC's responsibility, not government's.
+562838|PASS||All five points hold.
+563199|PASS||All five points hold.
+564155|PASS||All five points hold.
+565074|PASS||All five points hold.
+566217|PASS||All five points hold.
+567492|PASS||All five points hold.
+574455|PASS||All five points hold.
+574782|PASS||All five points hold.
+577013|FAIL|5|Letter says courts determine consequences when ministers break law.
+577443|PASS||All five points hold.
+577718|PASS||All five points hold.
+578416|PASS||All five points hold.
+580431|PASS||All five points hold.
+582702|PASS||All five points hold.
+584224|PASS||All five points hold.
+586188|PASS||All five points hold.
+587185|PASS||All five points hold.
+587212|PASS||All five points hold.
+587506|PASS||All five points hold.
+587701|PASS||All five points hold.
+590390|PASS||All five points hold.
+590454|FAIL|5|Letter says LAA decides funding independently; Ministers cannot intervene.
+592813|PASS||All five points hold.
+594272|PASS||All five points hold.
+600577|PASS||All five points hold.
+603979|PASS||All five points hold.
+606899|PASS||All five points hold.
+608745|PASS||All five points hold.
+608931|PASS||All five points hold.
+610300|PASS||All five points hold.
+610936|PASS||All five points hold.
+614869|PASS||All five points hold.
+617939|PASS||All five points hold.
+618456|FAIL|5|Letter says outright the UK will remain party to ECHR.
+619190|PASS||All five points hold.
+619615|PASS||All five points hold.
+620962|PASS||All five points hold.
+622806|PASS||All five points hold.
+623900|PASS||All five points hold.
+624406|PASS||All five points hold.
+624876|PASS||All five points hold.
+628746|PASS||All five points hold.
+631763|FAIL|5|Letter says there are no plans to review the governing Act.
+632748|FAIL|5|Letter says an independent evaluation including LTNs is already commissioned.
+633298|FAIL|5|Letter says couple-based assessment will remain.
+634090|PASS||All five points hold.
+635105|PASS||All five points hold.
+635904|PASS||All five points hold.
+636380|PASS||All five points hold.
+636542|PASS||All five points hold.
+637517|PASS||All five points hold.
+637663|PASS||All five points hold.
+638701|FAIL|5|Letter says independent providers were ineligible and decide pay themselves.
+642364|FAIL|5|Letter says outright British citizens cannot be deported.
+649686|PASS||All five points hold.
+650474|PASS||All five points hold.
+655473|FAIL|5|Letter says parents will decide what is appropriate for children.
+700035|PASS||All five points hold.
+700086|PASS||All five points hold.
+700117|PASS||All five points hold.
+700391|PASS||All five points hold.
+700614|PASS||All five points hold.
+701884|PASS||All five points hold.
+706884|FAIL|1|Quote ends at "the following link" with no link.
+710017|PASS||All five points hold.
+711021|PASS||All five points hold.
+711368|PASS||All five points hold.
+713714|PASS||All five points hold.
+717489|PASS||All five points hold.
+718660|PASS||All five points hold.
+720491|FAIL|1|Quote opens with stray "can be found here:" and missing link.
+724432|FAIL|5|Letter says schools decide support staff training.
+725049|PASS||All five points hold.
+728715|PASS||All five points hold.
+728912|PASS||All five points hold.
+730605|FAIL|5|Letter says collection requirement accepted and publication being arranged.
+731355|FAIL|1,5|Stray link title at end; letter says school leaders decide.
+734327|PASS||All five points hold.
+737327|PASS||All five points hold.
+738192|PASS||All five points hold.
+738484|PASS||All five points hold.
+738923|PASS||All five points hold.
+740486|PASS||All five points hold.
+742843|PASS||All five points hold.
+754013|FAIL|5|Letter says individual emergency services decide communication support.
+755446|FAIL|5|Letter says negotiating body will set pay; Government has no role.
+759385|PASS||All five points hold.
+762405|PASS||All five points hold.
+764882|PASS||All five points hold.
+765130|PASS||All five points hold.
+765849|PASS||All five points hold.
+768417|FAIL|5|Letter says alcohol sales are a matter for House authorities.
+771102|PASS||All five points hold.
+777945|PASS||All five points hold.
+781598|PASS||All five points hold.

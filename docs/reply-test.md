@@ -24,3 +24,14 @@ Every quote was exact in all 153, for every choice of marks. **Both readers pass
 - 36 failed with at least one reader on point 5. The reply said "I cannot find anything in it that deals with this part" straight after quoting a sentence that did deal with it, such as one saying who decides.
 - 35 failed with at least one reader on point 1. A quoted sentence began with "This includes" or "However" and leaned on the one before it, or it ended at a colon where a list or link had been.
 - None failed on points 2, 3 or 4.
+
+## Second count, after changes made because of the first
+
+1. "I cannot find anything in it that deals with this part" became "I still need a plain answer to this part of my question".
+2. A sentence that leans on the one before it is quoted together with it, and a bullet or a trailing colon is left out. What is quoted is still word for word.
+
+Two new readers used the same rule on the same 153 petitions. **Both passed 117 of 153 (76%).** One passed 118, the other 121. Because the wording was changed after seeing the first count on these letters, this shows what the changes fixed; it is not a fresh test.
+
+- 32 failed with at least one reader on point 5. In these the letter does say something plain, such as who decides, so the reply should not have been asking about the first part. In the test that part is always marked; on the site the visitor chooses.
+- 5 failed with at least one reader on point 1. One petition's own text breaks off, and a few letters have a link title stuck in a sentence.
+- None failed on points 2, 3 or 4.
