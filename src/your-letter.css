@@ -4,12 +4,15 @@
 .yl::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(97deg, #07120db3 0 36%, #07120d73 54%, #07120d33 100%), url(/desk/scene/desk.webp) 50% 0 / calc(2240 * var(--u)) auto no-repeat #0a0d0a; }
 .on-desk .yl h1 { font: 600 calc(60 * var(--u))/1.04 var(--display); letter-spacing: -.022em; margin: 0; color: var(--says); }
 .yl h2:focus { outline: none; }
-.yl .paper { --soft: #463e33; background-size: auto, 100% 100%; }
+.yl .paper { --soft: #463e33; }
+.yl .yl-reply, .yl .yl-post { background-size: auto, 100% 100%; background-color: #fff5df; } /* one long sheet, not a tile */
 .yl-switch, .yl-about, .yl-bar, .yl-side, .yl-more { position: relative; z-index: 1; } /* words lie above the shadows */
 .yl-lead { font: 400 max(16px, calc(19 * var(--u)))/1.45 var(--sans); color: var(--says); margin-top: calc(16 * var(--u)); max-width: 34em; text-wrap: pretty; }
 .yl-hint { font: 500 max(14px, calc(14.5 * var(--u)))/1.45 var(--sans); color: var(--soft); }
 .yl-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; user-select: none; }
-.yl .btn { min-height: max(48px, calc(56 * var(--u))); }
+.yl .btn, .yl .btn-quiet { min-height: max(48px, calc(56 * var(--u))); }
+.yl .btn-quiet { font-size: max(16px, calc(16 * var(--u))); }
+.yl dialog .btn-quiet { min-height: 48px; font-size: 16px; }
 
 /* ---- Opening ---- */
 .yl-start { display: grid; grid-template: 'head form' auto 'try form' 1fr 'about form' auto / calc(520 * var(--u)) minmax(0, 1fr); column-gap: calc(70 * var(--u)); }
@@ -139,7 +142,7 @@
 .yl-parts label:hover input { background: #fff0a8; }
 .yl-parts input:checked::after { content: ''; position: absolute; left: 8px; top: -7px; width: 8px; height: 20px; border: solid #35436f; border-width: 0 3.5px 3.5px 0; border-radius: 2px; rotate: 40deg; }
 .on-desk .yl-parts :focus-visible { outline-color: #8a5a00; }
-.yl-exact, .yl-redo { font: 500 max(15px, calc(15.5 * var(--u)))/1.45 var(--sans); color: var(--soft); margin-top: calc(12 * var(--u)); overflow-wrap: anywhere; }
+.yl-exact, .yl-redo { font: 500 max(15px, calc(15.5 * var(--u)))/1.45 var(--sans); color: var(--soft); margin: calc(12 * var(--u)) 0 calc(16 * var(--u)); overflow-wrap: anywhere; } .yl-redo { margin-bottom: 0; }
 .yl-inexact { color: #7d1711; font-weight: 600; }
 .yl-redo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5em; }
 .yl-redo .link { min-height: 48px; padding: 0; color: var(--ink); font-weight: 600; }
