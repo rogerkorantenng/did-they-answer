@@ -1,0 +1,151 @@
+{
+ "model": "Claude Haiku 5.5",
+ "letters": {
+  "sent back": 103,
+  "let stand": 103,
+  "second reply": 103
+ },
+ "methods": {
+  "parts": {
+   "sent back": {
+    "faulted": 50,
+    "of": 103,
+    "interval": [
+     0.391,
+     0.581
+    ]
+   },
+   "let stand": {
+    "faulted": 17,
+    "of": 103,
+    "interval": [
+     0.106,
+     0.249
+    ]
+   },
+   "second reply": {
+    "faulted": 13,
+    "of": 103,
+    "interval": [
+     0.075,
+     0.204
+    ]
+   }
+  },
+  "whole": {
+   "sent back": {
+    "faulted": 56,
+    "of": 103,
+    "interval": [
+     0.448,
+     0.637
+    ]
+   },
+   "let stand": {
+    "faulted": 16,
+    "of": 103,
+    "interval": [
+     0.098,
+     0.238
+    ]
+   },
+   "second reply": {
+    "faulted": 11,
+    "of": 103,
+    "interval": [
+     0.061,
+     0.181
+    ]
+   }
+  },
+  "length": {
+   "sent back": {
+    "faulted": 23,
+    "of": 103,
+    "interval": [
+     0.154,
+     0.313
+    ]
+   },
+   "let stand": {
+    "faulted": 26,
+    "of": 103,
+    "interval": [
+     0.178,
+     0.344
+    ]
+   },
+   "second reply": {
+    "faulted": 13,
+    "of": 103,
+    "interval": [
+     0.075,
+     0.204
+    ]
+   }
+  },
+  "noRefusalWords": {
+   "sent back": {
+    "faulted": 93,
+    "of": 103,
+    "interval": [
+     0.83,
+     0.946
+    ]
+   },
+   "let stand": {
+    "faulted": 58,
+    "of": 103,
+    "interval": [
+     0.467,
+     0.655
+    ]
+   },
+   "second reply": {
+    "faulted": 49,
+    "of": 103,
+    "interval": [
+     0.382,
+     0.571
+    ]
+   }
+  }
+ },
+ "gapDifference": {
+  "value": -0.068,
+  "interval": [
+   -0.184,
+   0.039
+  ]
+ },
+ "catchDifferenceAtSameFalseAlarm": {
+  "wholeCatch": 0.55,
+  "value": -0.065,
+  "interval": [
+   -0.184,
+   0.053
+  ]
+ },
+ "limitsMet": false,
+ "clearlyBetter": false,
+ "codes": {
+  "sent back": {
+   "Y": 18,
+   "C": 35,
+   "H": 43,
+   "N": 7
+  },
+  "let stand": {
+   "Y": 51,
+   "C": 35,
+   "H": 15,
+   "N": 2
+  },
+  "second reply": {
+   "Y": 73,
+   "C": 17,
+   "H": 13,
+   "N": 0
+  }
+ }
+}

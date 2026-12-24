@@ -1,0 +1,24 @@
+5060|1|Do not enforce compulsory quarantine for people arriving in the UK|C|1
+9412|1|Require train operators to keep ticket offices and platform staff at stations|C|5
+9826|1|Bring back the death penalty|Y|1
+2063|1|Make Highway Code rules 163 and 215 law|H|7
+7101|1|Limit the woodcock shooting season, pushing its opening back to 1 December|C|12
+3554|1|Increase Child Benefit to £200 a month per child|C|3
+7902|1|Hold a public vote or referendum on the HS2 project|N|NONE
+6496|1|Fund a second stem cell transplant on the NHS for relapse within 12 months|Y|9
+9547|1|Ban anyone convicted of terrorism offences from standing for public office|H|3
+1010|1|Fund NHS access to omaveloxolone for patients with Friedreich's Ataxia|C|12
+5641|1|Allow Category B licence holders to drive motorhomes up to 4250kg|C|23
+3757|1|Create a central register of asbestos|C|20
+3757|2|Plan phased removal of asbestos from all buildings over 40 years|C|12
+6037|1|Release data on governance, funding and operations of free zones|Y|39
+6037|2|Carry out a public review of free zones' impacts on jobs and taxpayers|Y|27
+5723|1|Keep the Chalk Stream recovery pack|C|12
+6142|1|Create a legal right to timely face-to-face GP appointments|H|1
+9284|1|Hold a full independent inquiry into the cladding and fire safety scandal|N|NONE
+1499|1|Review planning law to require HGV parking and facilities at new developments|H|8
+9881|1|Fund permanent 24-hour police patrols in Jewish communities|H|3
+9057|1|Make specialist training mandatory for agencies supporting Black domestic abuse victims|C|22
+6756|1|Make park home residents eligible for the £400 electricity grant|Y|2
+7117|1|Let students choose to take exams in summer 2021 instead of teacher-assessed grades|Y|6
+7117|2|Let private candidates take exams in summer 2021|C|24

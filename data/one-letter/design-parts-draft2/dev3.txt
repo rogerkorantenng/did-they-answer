@@ -1,0 +1,25 @@
+9874|1|Legal pathway to withdraw Certificate of Exemption for XL Bully dogs|Y|1
+8734|1|Government-funded research into causes of higher maternal mortality for Black women|Y|1
+8734|2|Recommendations to improve maternity health care for Black women|H|6
+4059|1|Referendum on rejoining the European Union|H|2
+4056|1|NHS funding for egg freezing for women with endometriosis|Y|7
+1390|1|Great British Rainforests Strategy as a dedicated strategy|H|14
+1390|2|Protect and restore Britain's temperate rainforests|Y|1
+4276|1|Parliamentary inquiry into systemic discrimination against BN(O) holders|Y|1
+7668|1|Grant to animal rescue centres to offset winter heating costs|H|7
+3273|1|Reintroduce Energy Bills Support Scheme for winter 2023/24|H|4
+5647|1|Start negotiations now to rejoin the EU|H|14
+9002|1|SEN allowance entitlement for teaching assistants in SEN schools|H|5
+4810|1|Do not increase visa fees|Y|16
+4810|2|Do not increase Immigration Health Surcharge|Y|16
+8495|1|Increase sentences for knife carrying by first-time offenders|H|5
+5438|1|Mandatory neurodiversity training for all teachers and support staff|Y|25
+6319|1|End UK membership of the World Health Organization|Y|5
+4336|1|Extend grants to small businesses outside SBRR|Y|7
+2734|1|Do not add fluoride to all tap water|C|1
+1576|1|Allow small pets to travel in the cabin on flights entering the UK|C|22
+8021|1|Recognise Palestine as a state|C|21
+8021|2|Seek an immediate ceasefire in Gaza|H|1
+3633|1|End factory farming and phase out megafarms|H|7
+3633|2|Halve meat and dairy consumption by 2030 using taxes|C|13
+4572|1|National limit on horse breeding numbers|C|28

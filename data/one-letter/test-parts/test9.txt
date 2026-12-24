@@ -1,0 +1,20 @@
+4004|1|Make hedgehog surveys compulsory for all new developments|N|NONE
+4004|2|Make hedgehog mitigation measures compulsory for all new developments|H|4
+8651|1|Withdraw the UK from the European Convention on Human Rights and ECtHR jurisdiction|Y|6
+4231|1|Provide an energy grant to people with disability or serious medical conditions|H|6
+4406|1|Require products to declare on packaging whether tested on animals|H|10
+2477|1|Introduce 16 as the minimum age for social media accounts|H|22
+2700|1|Emergency financial help for agency, zero-hour and self-employed workers during COVID-19|H|1
+8708|1|Appoint a Maternity Commissioner|Y|2
+8085|1|Legal right to access certain services without a digital device|H|7
+1436|1|Ban smartphones and camera phones for under-16s|H|6
+5889|1|Raise human rights concerns in Azad Kashmir with Pakistan|Y|17
+5174|1|Fund FND awareness and training for health bodies|C|2
+4492|1|Make colonisation, slavery and racism topics compulsory for all pupils|C|1
+4492|2|Teach BAME history and cultures more widely in the curriculum|H|13
+6742|1|Extend furlough scheme for the aviation sector|C|10
+2869|1|Open gyms first as lockdown eases|H|13
+2869|2|Fund a Work Out to Help Out scheme|N|NONE
+5216|1|Grant a five-year amnesty to undocumented migrants with no criminal record|Y|3
+2371|1|Hold a UK referendum before any EU defence and security pact|N|NONE
+5178|1|Set the social media minimum age at 13, not 16|Y|22

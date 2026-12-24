@@ -69,3 +69,22 @@ Draft 3 on the design set: catch 14%, false alarm 2% (or 74% and 36% when an imp
 - Each batch file is read by a fresh Haiku with the prompt and nothing else, once per method. The second replies sit in batches of their own, so their rates are a side note and not part of the pass mark. A batch is read again only if lines are missing or unreadable, and that is recorded here.
 
 **Added after the freeze, before any test answer was written:** a second rule with no AI, for comparison only. It faults a letter with none of the plain refusal wordings in `pipeline/patterns.py`. On the design set: catch 88%, false alarm 60%. It is not part of the pass mark.
+
+## Result
+
+Read and scored once on the test set. All 309 letters were read by both methods, no line was unreadable and nothing was read twice.
+
+| Method | Sent back by MPs: faulted | Let stand: faulted | Second replies: faulted |
+|---|---|---|---|
+| Parts of the request | 50 of 103 (49%, 39 to 58) | 17 of 103 (17%, 11 to 25) | 13 of 103 |
+| Whole-letter score below 56 | 56 of 103 (54%, 45 to 64) | 16 of 103 (16%, 10 to 24) | 11 of 103 |
+| Fewer than 310 words, no AI | 23 of 103 (22%) | 26 of 103 (25%) | 13 of 103 |
+| No refusal wording, no AI | 93 of 103 (90%) | 58 of 103 (56%) | 49 of 103 |
+
+- **Limits missed.** Catch was 49% against a limit of 50%. False alarms were inside theirs.
+- **Not better than the whole-letter score.** The gap between the two rates was 7 points smaller (interval 18 smaller to 4 larger). At the same false-alarm rate it caught 6 points fewer (18 fewer to 5 more).
+- **So, as decided beforehand:** Your letter points to sentences and gives no verdict on whether the letter answered.
+
+The whole-letter score, which was there for comparison, came out inside both limits. We had not planned to rely on it, so this is reported and not used as a pass.
+
+Either way, about half of the letters MPs sent back look answered to Claude Haiku when it reads them alone.

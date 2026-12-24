@@ -1,0 +1,23 @@
+1132|1|Pay carers an allowance equal to a full-time National Living Wage job|H|5
+1383|1|Ban non-stun slaughter in the UK|H|1
+1816|1|Let all students end university tenancy agreements early due to Covid-19|Y|24
+3258|1|Ban importation of shark fins into the UK|H|9
+4453|1|Revoke the right of registered sex offenders to change name by deed poll|H|12
+7206|1|Retain legal right to assessment and support in education for children with SEND|H|4
+4742|1|Introduce licensing and regulation for dog and cat rescues|H|5
+7726|1|Fund STI screening at the beginning of pregnancy|Y|25
+7254|1|Cancel the clinical trial into puberty blockers|Y|1
+1131|1|Increase minimum sentences for all sexual offences|H|7
+1131|2|Increase maximum sentences for all sexual offences|H|6
+6263|1|Withdraw the Children's Wellbeing and Schools Bill immediately|H|1
+3861|1|Fund free TV licences for all pensioners|H|14
+7819|1|Require schools to make Friday part of the school weekend|Y|1
+7383|1|Stop the pilot giving up to £40,000 to failed asylum seeker families|H|1
+6946|1|Automatically call by-elections when MPs defect to another party|Y|4
+7684|1|Do not stop transgender people receiving care in mainstream hospital wards|H|13
+1103|1|Make one-punch killings carry the same sentence as murder|Y|24
+6345|1|Make repeated bullying over age 10 a specific criminal offence|H|12
+6345|2|Legally require schools to act on bullying inside and outside school|H|6
+6345|3|Mandate mental health reviews after bullying-related self-harm|N|NONE
+8953|1|Prohibit employers from requiring Covid-19 vaccination|H|2
+2166|1|Make hedgehogs a protected species|Y|1

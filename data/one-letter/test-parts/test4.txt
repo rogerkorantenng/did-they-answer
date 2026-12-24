@@ -1,0 +1,29 @@
+4842|1|Delay reopening of schools until September|C|25
+9080|1|Allow nightclubs across the UK to reopen|H|2
+9888|1|Give further financial support to events and hospitality industry|H|2
+4912|1|Stop the Whitehaven coal mine in Cumbria, revoking mining permission|C|13
+3436|1|Extend statutory bereavement leave to pregnancy loss before 24 weeks|C|7
+9254|1|Place the UAE on the UK Travel Corridor list|C|4
+3917|1|Publish false positive and negative PCR test data for Pillar 2|C|6
+6484|1|Repeal the Dangerous Dogs Act and replace it with a behaviour-based framework|C|6
+8798|1|Extend Bereavement Support Payment beyond 18 months for all families|C|10
+8798|2|Raise Bereavement Support Payment|Y|20
+8798|3|Uprate Bereavement Support Payment annually to reflect cost of living|H|18
+4664|1|Increase funding for people with Parkinson's|C|2
+4664|2|Implement the Parky Charter's five steps|N|NONE
+4413|1|Fund research for childhood cancers with the worst survival rates|C|18
+3027|1|Full review of the PIP application process|H|2
+3027|2|Review the performance of PIP providers Capita and IAS|H|8
+1690|1|Make State Pensions tax free|C|11
+3406|1|Make statutory guidance not to remove break-times for neurodivergent children|Y|8
+1476|1|End the UK's membership of the World Health Organisation|C|1
+3005|1|Increase funding for PMDD, PME and menopause in mental health services|H|1
+3005|2|Include menstrual and menopausal health in mental health assessments|H|15
+5397|1|Amend the 1960 Caravan Sites Act to add consumer protections|Y|2
+5397|2|Require holiday caravan contracts to list all services and pitch-fee costs|C|12
+4074|1|Stop grooming gang members using legal aid to fight convictions|Y|3
+4074|2|Stop public funds for grooming gang members' deportation challenges|N|NONE
+9110|1|Extend Bereavement Support Payment ten years for parents of young children|Y|12
+3412|1|Introduce grow-your-own rights for medical cannabis patients|Y|2
+3970|1|End the ban on fracking in England|C|5
+3970|2|Implement planning reforms to enable shale gas developments|N|NONE

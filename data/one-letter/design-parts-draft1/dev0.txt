@@ -1,0 +1,24 @@
+2861|1|Mandatory allergy policies in schools|Y|5
+2861|2|Mandatory training for school staff on allergies|H|11
+2861|3|Individual Healthcare Plans for students with allergies|H|6
+7864|1|Allow exchange of Moldovan driving licences for British licences|Y|12
+7803|1|Require CCTV cameras on school transport for SEN children|Y|3
+3862|1|Reverse the off-payroll working (IR35) reforms|Y|1
+3803|1|Make footpaths, bridleways and cycle routes public rights of way|H|12
+8139|1|Mandate masks in all healthcare settings, FFP2 minimum|H|14
+3918|1|Fund a separate National Climate Resilience Plan|Y|7
+4517|1|Ban development on Green Belt and greenfield sites nationwide|H|4
+7405|1|Waive January 2021 tax bill for those excluded from SEISS|H|10
+7541|1|Hold a UK-wide referendum on neutrality in Ukraine-Russia|N|NONE
+5833|1|Remove local authority powers to introduce LTNs, CAZs, LEZs, ULEZs|H|3
+4749|1|Explore making NurOwn available for MND patients|H|16
+1081|1|Require tracking of companion animal euthanasia|Y|19
+3880|1|Remove indemnity from COVID-19 vaccine manufacturers|H|2
+8950|1|Create a Registered Breeder Index|H|22
+8950|2|Introduce a Canine Competency Certificate|H|30
+8950|3|Impose harsher criminal penalties under the 2006 Act|H|5
+9134|1|Fund BSL interpreters throughout emergency calls|Y|19
+7245|1|Ban sale of non-organic pesticides to the general public|H|1
+3726|1|Delay the XL Bully rehoming and ownership ban by 18 months|H|4
+2670|1|Hold a public inquiry into the Covid-19 response|H|11
+5764|1|Require Rescue Back Up contacts stay on microchips for life|Y|12

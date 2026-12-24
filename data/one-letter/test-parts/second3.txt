@@ -1,0 +1,25 @@
+9147|1|Grant a Section 30 Order for a Scottish independence referendum|Y|5
+6444|1|Extend older person's bus pass to cover free train travel|Y|8
+8940|1|Lift the fracking pause to allow fracking to proceed in England|Y|1
+8940|2|Implement planning reforms to enable shale gas developments|N|NONE
+5282|1|Remove public legal aid for grooming gang members fighting convictions|Y|1
+5287|1|Extend statutory bereavement leave to pregnancy loss before 24 weeks|Y|1
+5446|1|Require meat labelling for religious slaughter and stunning status|Y|18
+5663|1|Provide an energy grant to people with disability or serious medical condition|Y|1
+9894|1|Independent body to adjudicate Ministerial Code compliance|C|10
+7792|1|Mandatory collection and publication of nationality and ethnicity of child sexual offenders|Y|5
+7792|2|Mandatory collection and publication of immigration status and religion of offenders|H|12
+7771|1|Require labelling of stunned and non-stunned meat throughout the food chain|C|11
+9623|1|Hold a public vote on the HS2 project|Y|14
+4257|1|Create an earned amnesty route for migrants without leave to remain|Y|2
+7983|1|Reverse MoD cadet funding and adult volunteer allowance cuts|H|2
+7983|2|Reinstate Department for Education funding for school staff instructors|C|18
+4065|1|Suspend future sales of tear gas and crowd control equipment to the USA|C|10
+9614|1|Require schools to offer all sports to all children|Y|7
+9399|1|Ban the exploitative import of young puppies for sale in the UK|C|11
+7866|1|Refund university rent charged during coronavirus closure|Y|5
+7866|2|Refund university tuition fees charged during coronavirus closure|Y|27
+8943|1|Make BAME history and colonisation topics compulsory in the curriculum|Y|26
+8438|1|Hold a public inquiry into Government Covid-19 contracts|H|8
+8025|1|Treat lockdown breaches by Government officials as gross misconduct|C|9
+4273|1|Ban new warehouses and 24/7 megasheds within 500 metres of homes|Y|8

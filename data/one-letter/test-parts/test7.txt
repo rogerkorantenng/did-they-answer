@@ -1,0 +1,28 @@
+1296|1|Government cash bailout for the coach industry|H|31
+4106|1|Make pet theft a specific offence with custodial sentences|Y|4
+2194|1|Negotiate re-entry to the Single Market|C|2
+1668|1|Add Bulgaria to the no-quarantine travel corridor list|C|4
+4866|1|Ban employers from requiring Covid vaccination for staff|C|6
+8673|1|Hold a referendum on ending devolution in Scotland|C|3
+5806|1|Keep all nurseries closed after Christmas until 15 January|Y|5
+5806|2|Keep schools, colleges and universities closed until 15 January|Y|3
+5255|1|Extend older person's bus pass to free rail travel nationwide|H|3
+4540|1|Refund university rent due to coronavirus|Y|11
+4540|2|Refund university tuition fees due to coronavirus|H|2
+3249|1|Revoke the Health and Social Care Act 2012|H|2
+3249|2|Renationalise the NHS|H|4
+8809|1|Extend furlough scheme for the UK aviation sector|Y|7
+3611|1|Stop measuring height and weight of children in primary school|Y|1
+2876|1|Hold a public inquiry into the 2016 EU referendum|Y|16
+4620|1|Reverse the means-testing change to Winter Fuel Payment|Y|1
+4155|1|Freeze mortgage payments during lockdown|Y|2
+4155|2|Freeze rent payments during lockdown|N|NONE
+4155|3|Freeze utility bill payments during lockdown|H|9
+4192|1|Prohibit mega solar over 50MW on UK farmland|C|4
+4192|2|Establish solar development preference hierarchies|Y|9
+4192|3|Introduce regional density caps on solar development|N|NONE
+3582|1|Fully fund non-consolidated pay for independent NHS-funded providers|Y|10
+8854|1|Make access to food a legal right|N|NONE
+8718|1|Make teaching Britain's colonial past compulsory|Y|5
+5280|1|Require schools to offer all sports to all children|Y|6
+2442|1|Require mandatory DBS checks for tattoo artists in England|Y|1

@@ -1,0 +1,21 @@
+8792|1|Require local exam centres to accept home-educated students for public exams|N|NONE
+4997|1|Reduce maximum consumer firework noise level from 120 to 90 decibels|H|15
+2801|1|Review UK foreign policy towards Israel in light of apartheid reports|H|2
+7578|1|Fund free BSL courses for parents or guardians of deaf children|H|6
+5816|1|Require public bodies to get unqualified audit opinion before raising taxes|Y|1
+3096|1|Require BSL interpreters alongside emergency announcements on TV|H|4
+2104|1|Require vaccine history recorded on death certificates|H|11
+7013|1|Carry out independent review into Low Traffic Neighbourhoods|Y|10
+4456|1|Raise standard tax-free Personal Allowance to £45,000|H|5
+1196|1|One-off grant to anyone who has not benefited from a Covid-19 scheme|H|12
+6070|1|Review NHS treatment of reduced fetal movements and scans offered|H|2
+6781|1|Revoke citizenship from anyone who supports or has supported terrorism|H|4
+6781|2|Revoke access to benefits from anyone who supports or has supported terrorism|H|3
+5631|1|Commission independent inquiry into SEND provision delays|H|11
+2815|1|Introduce independent football regulator in England by December 2021|Y|10
+8157|1|Let disabled people keep all benefits when moving in with a partner|Y|13
+5983|1|Hold a binding referendum on the future of the TV licence|H|11
+5252|1|Remove UAE from the Red List by summer|H|21
+2631|1|Do not offer COVID-19 vaccine to 5-11 year olds before phase 3 trials complete|Y|22
+9524|1|Authorise direct flights from the UK to North Cyprus|Y|1
+1033|1|Hold referendum on removing the London Assembly and London Mayor|Y|10

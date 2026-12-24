@@ -1,0 +1,25 @@
+8639|1|Make dogs attacking other pets a specific criminal offence|Y|2
+1275|1|Require prominent labelling of halal and kosher certified products|H|7
+9085|1|Mandatory autism awareness training for all mainstream school staff|Y|4
+9085|2|Monthly autism awareness assemblies in mainstream schools|Y|15
+5259|1|Investigate the Passport Office's delays and inconsistencies|N|NONE
+5259|2|Implement a more detailed tracking system for passport applications|N|NONE
+9387|1|Commission an independent review of childcare funding and affordability|Y|1
+2258|1|Hold a parliamentary vote on whether to reject IHR amendments|H|18
+1254|1|Hold a referendum on whether the UK should leave the ECHR|C|1
+5630|1|Make chanting about tragedies and death at football a criminal offence|Y|16
+5630|2|Classify tragedy chanting at football as a hate crime|Y|17
+2275|1|Prohibit 5G technology in the UK, including 5G masts|C|1
+1362|1|Support package for directors and shareholders of small limited companies|C|26
+3293|1|Recall Parliament to debate child vaccination before rollout|C|11
+9264|1|Fund police pay rises at inflation plus 1% for five years|C|1
+7637|1|Fund menopause awareness training for Practice Nurses|Y|1
+9759|1|Deport all foreign and dual nationals sentenced to a year or more|Y|8
+9759|2|Offer a 75% sentence discount to deported prisoners|N|NONE
+9952|1|Require councils to fund women-specific domestic abuse services|H|18
+9737|1|Ban the exploitative import of young puppies for sale|C|2
+7321|1|Legal right for ancient trees not to be damaged or felled|H|21
+4938|1|Prioritise special school staff in Covid-19 vaccinations|Y|15
+9945|1|No extension to the Brexit transition period|Y|1
+4610|1|Ban B8 warehouses and 24/7 megashed operation within 500m of homes|H|4
+4943|1|Require schools to let pupils use toilets at all times|Y|4

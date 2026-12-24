@@ -1,0 +1,3683 @@
+{
+"2861": {
+"id": 633614,
+"kind": "let stand",
+"set": "dev",
+"batch": 0,
+"sentences": 11,
+"words": 211,
+"refusalWords": false
+},
+"7864": {
+"id": 582125,
+"kind": "let stand",
+"set": "dev",
+"batch": 0,
+"sentences": 12,
+"words": 301,
+"refusalWords": false
+},
+"7803": {
+"id": 650437,
+"kind": "let stand",
+"set": "dev",
+"batch": 0,
+"sentences": 11,
+"words": 256,
+"refusalWords": true
+},
+"3862": {
+"id": 625524,
+"kind": "let stand",
+"set": "dev",
+"batch": 0,
+"sentences": 11,
+"words": 310,
+"refusalWords": true
+},
+"3803": {
+"id": 610936,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 13,
+"words": 302,
+"refusalWords": false
+},
+"8139": {
+"id": 636380,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 17,
+"words": 375,
+"refusalWords": false
+},
+"3918": {
+"id": 730062,
+"kind": "let stand",
+"set": "dev",
+"batch": 0,
+"sentences": 23,
+"words": 534,
+"refusalWords": true
+},
+"4517": {
+"id": 600577,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 23,
+"words": 511,
+"refusalWords": false
+},
+"7405": {
+"id": 565074,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 26,
+"words": 771,
+"refusalWords": true
+},
+"7541": {
+"id": 617939,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 28,
+"words": 579,
+"refusalWords": false
+},
+"5833": {
+"id": 637517,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 18,
+"words": 366,
+"refusalWords": false
+},
+"4749": {
+"id": 301033,
+"kind": "let stand",
+"set": "dev",
+"batch": 0,
+"sentences": 30,
+"words": 776,
+"refusalWords": false
+},
+"1081": {
+"id": 766482,
+"kind": "let stand",
+"set": "dev",
+"batch": 0,
+"sentences": 28,
+"words": 608,
+"refusalWords": true
+},
+"3880": {
+"id": 619190,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 19,
+"words": 464,
+"refusalWords": false
+},
+"8950": {
+"id": 720491,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 30,
+"words": 773,
+"refusalWords": false
+},
+"9134": {
+"id": 754013,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 24,
+"words": 610,
+"refusalWords": false
+},
+"7245": {
+"id": 624406,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 7,
+"words": 138,
+"refusalWords": false
+},
+"3726": {
+"id": 650474,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 21,
+"words": 491,
+"refusalWords": false
+},
+"2670": {
+"id": 302576,
+"kind": "sent back",
+"set": "dev",
+"batch": 0,
+"sentences": 12,
+"words": 307,
+"refusalWords": false
+},
+"5764": {
+"id": 565612,
+"kind": "let stand",
+"set": "dev",
+"batch": 0,
+"sentences": 12,
+"words": 233,
+"refusalWords": false
+},
+"1132": {
+"id": 300032,
+"kind": "sent back",
+"set": "dev",
+"batch": 1,
+"sentences": 27,
+"words": 642,
+"refusalWords": false
+},
+"1383": {
+"id": 300257,
+"kind": "sent back",
+"set": "dev",
+"batch": 1,
+"sentences": 15,
+"words": 390,
+"refusalWords": false
+},
+"1816": {
+"id": 553285,
+"kind": "sent back",
+"set": "dev",
+"batch": 1,
+"sentences": 33,
+"words": 718,
+"refusalWords": true
+},
+"3258": {
+"id": 300535,
+"kind": "sent back",
+"set": "dev",
+"batch": 1,
+"sentences": 19,
+"words": 402,
+"refusalWords": false
+},
+"4453": {
+"id": 300705,
+"kind": "sent back",
+"set": "dev",
+"batch": 1,
+"sentences": 25,
+"words": 695,
+"refusalWords": true
+},
+"7206": {
+"id": 711021,
+"kind": "sent back",
+"set": "dev",
+"batch": 1,
+"sentences": 9,
+"words": 296,
+"refusalWords": false
+},
+"4742": {
+"id": 718660,
+"kind": "sent back",
+"set": "dev",
+"batch": 1,
+"sentences": 9,
+"words": 238,
+"refusalWords": false
+},
+"7726": {
+"id": 655201,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 28,
+"words": 591,
+"refusalWords": false
+},
+"7254": {
+"id": 751839,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 30,
+"words": 797,
+"refusalWords": false
+},
+"1131": {
+"id": 577443,
+"kind": "sent back",
+"set": "dev",
+"batch": 1,
+"sentences": 21,
+"words": 503,
+"refusalWords": false
+},
+"6263": {
+"id": 747448,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 28,
+"words": 735,
+"refusalWords": false
+},
+"3861": {
+"id": 700117,
+"kind": "sent back",
+"set": "dev",
+"batch": 1,
+"sentences": 17,
+"words": 428,
+"refusalWords": false
+},
+"7819": {
+"id": 597715,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 28,
+"words": 731,
+"refusalWords": true
+},
+"7383": {
+"id": 763401,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 14,
+"words": 320,
+"refusalWords": false
+},
+"6946": {
+"id": 737660,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 4,
+"words": 119,
+"refusalWords": true
+},
+"7684": {
+"id": 703861,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 17,
+"words": 429,
+"refusalWords": false
+},
+"1103": {
+"id": 604002,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 35,
+"words": 844,
+"refusalWords": false
+},
+"6345": {
+"id": 732221,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 27,
+"words": 740,
+"refusalWords": false
+},
+"8953": {
+"id": 575607,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 29,
+"words": 689,
+"refusalWords": false
+},
+"2166": {
+"id": 300100,
+"kind": "let stand",
+"set": "dev",
+"batch": 1,
+"sentences": 16,
+"words": 367,
+"refusalWords": true
+},
+"8792": {
+"id": 333864,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 16,
+"words": 390,
+"refusalWords": true
+},
+"4997": {
+"id": 738192,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 17,
+"words": 347,
+"refusalWords": false
+},
+"2801": {
+"id": 618802,
+"kind": "let stand",
+"set": "dev",
+"batch": 2,
+"sentences": 37,
+"words": 761,
+"refusalWords": true
+},
+"7578": {
+"id": 623900,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 11,
+"words": 222,
+"refusalWords": false
+},
+"5816": {
+"id": 776833,
+"kind": "let stand",
+"set": "dev",
+"batch": 2,
+"sentences": 13,
+"words": 349,
+"refusalWords": true
+},
+"3096": {
+"id": 301461,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 22,
+"words": 444,
+"refusalWords": false
+},
+"2104": {
+"id": 587506,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 13,
+"words": 362,
+"refusalWords": false
+},
+"7013": {
+"id": 632748,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 15,
+"words": 367,
+"refusalWords": false
+},
+"4456": {
+"id": 700391,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 9,
+"words": 234,
+"refusalWords": false
+},
+"1196": {
+"id": 319899,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 15,
+"words": 352,
+"refusalWords": false
+},
+"6070": {
+"id": 593946,
+"kind": "let stand",
+"set": "dev",
+"batch": 2,
+"sentences": 29,
+"words": 688,
+"refusalWords": false
+},
+"6781": {
+"id": 649686,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 9,
+"words": 344,
+"refusalWords": true
+},
+"5631": {
+"id": 738484,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 13,
+"words": 382,
+"refusalWords": false
+},
+"2815": {
+"id": 584632,
+"kind": "let stand",
+"set": "dev",
+"batch": 2,
+"sentences": 10,
+"words": 263,
+"refusalWords": false
+},
+"8157": {
+"id": 633298,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 21,
+"words": 539,
+"refusalWords": false
+},
+"5983": {
+"id": 587212,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 22,
+"words": 558,
+"refusalWords": false
+},
+"5252": {
+"id": 575787,
+"kind": "let stand",
+"set": "dev",
+"batch": 2,
+"sentences": 21,
+"words": 447,
+"refusalWords": true
+},
+"2631": {
+"id": 601959,
+"kind": "let stand",
+"set": "dev",
+"batch": 2,
+"sentences": 34,
+"words": 814,
+"refusalWords": false
+},
+"9524": {
+"id": 320878,
+"kind": "let stand",
+"set": "dev",
+"batch": 2,
+"sentences": 11,
+"words": 247,
+"refusalWords": true
+},
+"1033": {
+"id": 631763,
+"kind": "sent back",
+"set": "dev",
+"batch": 2,
+"sentences": 11,
+"words": 267,
+"refusalWords": true
+},
+"9874": {
+"id": 760799,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 18,
+"words": 435,
+"refusalWords": false
+},
+"8734": {
+"id": 301079,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 23,
+"words": 711,
+"refusalWords": false
+},
+"4059": {
+"id": 648807,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 18,
+"words": 340,
+"refusalWords": false
+},
+"4056": {
+"id": 579802,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 24,
+"words": 691,
+"refusalWords": false
+},
+"1390": {
+"id": 608460,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 15,
+"words": 341,
+"refusalWords": false
+},
+"4276": {
+"id": 751315,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 19,
+"words": 514,
+"refusalWords": true
+},
+"7668": {
+"id": 622806,
+"kind": "sent back",
+"set": "dev",
+"batch": 3,
+"sentences": 11,
+"words": 262,
+"refusalWords": false
+},
+"3273": {
+"id": 637663,
+"kind": "sent back",
+"set": "dev",
+"batch": 3,
+"sentences": 14,
+"words": 322,
+"refusalWords": false
+},
+"5647": {
+"id": 771102,
+"kind": "sent back",
+"set": "dev",
+"batch": 3,
+"sentences": 14,
+"words": 350,
+"refusalWords": false
+},
+"9002": {
+"id": 755446,
+"kind": "sent back",
+"set": "dev",
+"batch": 3,
+"sentences": 14,
+"words": 355,
+"refusalWords": false
+},
+"4810": {
+"id": 641140,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 16,
+"words": 393,
+"refusalWords": false
+},
+"8495": {
+"id": 563199,
+"kind": "sent back",
+"set": "dev",
+"batch": 3,
+"sentences": 27,
+"words": 750,
+"refusalWords": false
+},
+"5438": {
+"id": 724432,
+"kind": "sent back",
+"set": "dev",
+"batch": 3,
+"sentences": 29,
+"words": 752,
+"refusalWords": false
+},
+"6319": {
+"id": 648609,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 31,
+"words": 831,
+"refusalWords": true
+},
+"4336": {
+"id": 305024,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 16,
+"words": 611,
+"refusalWords": false
+},
+"2734": {
+"id": 597714,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 23,
+"words": 531,
+"refusalWords": false
+},
+"1576": {
+"id": 750817,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 22,
+"words": 479,
+"refusalWords": false
+},
+"8021": {
+"id": 727717,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 21,
+"words": 461,
+"refusalWords": true
+},
+"3633": {
+"id": 330298,
+"kind": "sent back",
+"set": "dev",
+"batch": 3,
+"sentences": 19,
+"words": 413,
+"refusalWords": false
+},
+"4572": {
+"id": 585547,
+"kind": "let stand",
+"set": "dev",
+"batch": 3,
+"sentences": 30,
+"words": 625,
+"refusalWords": true
+},
+"1136": {
+"id": 564155,
+"kind": "sent back",
+"set": "dev",
+"batch": 4,
+"sentences": 21,
+"words": 622,
+"refusalWords": false
+},
+"2964": {
+"id": 609388,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 15,
+"words": 323,
+"refusalWords": true
+},
+"1875": {
+"id": 606899,
+"kind": "sent back",
+"set": "dev",
+"batch": 4,
+"sentences": 26,
+"words": 660,
+"refusalWords": false
+},
+"5213": {
+"id": 700184,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 9,
+"words": 180,
+"refusalWords": true
+},
+"6238": {
+"id": 761287,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 17,
+"words": 490,
+"refusalWords": true
+},
+"8001": {
+"id": 563904,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 17,
+"words": 254,
+"refusalWords": false
+},
+"8594": {
+"id": 653201,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 37,
+"words": 731,
+"refusalWords": false
+},
+"2018": {
+"id": 740486,
+"kind": "sent back",
+"set": "dev",
+"batch": 4,
+"sentences": 19,
+"words": 408,
+"refusalWords": false
+},
+"8007": {
+"id": 553619,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 16,
+"words": 344,
+"refusalWords": false
+},
+"1091": {
+"id": 300297,
+"kind": "sent back",
+"set": "dev",
+"batch": 4,
+"sentences": 17,
+"words": 440,
+"refusalWords": false
+},
+"4166": {
+"id": 700035,
+"kind": "sent back",
+"set": "dev",
+"batch": 4,
+"sentences": 14,
+"words": 335,
+"refusalWords": false
+},
+"4863": {
+"id": 586188,
+"kind": "sent back",
+"set": "dev",
+"batch": 4,
+"sentences": 29,
+"words": 622,
+"refusalWords": false
+},
+"8060": {
+"id": 592878,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 20,
+"words": 664,
+"refusalWords": false
+},
+"4394": {
+"id": 300034,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 14,
+"words": 324,
+"refusalWords": false
+},
+"4898": {
+"id": 658884,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 20,
+"words": 399,
+"refusalWords": true
+},
+"7046": {
+"id": 552296,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 10,
+"words": 264,
+"refusalWords": false
+},
+"5929": {
+"id": 580431,
+"kind": "sent back",
+"set": "dev",
+"batch": 4,
+"sentences": 13,
+"words": 361,
+"refusalWords": false
+},
+"5461": {
+"id": 590309,
+"kind": "let stand",
+"set": "dev",
+"batch": 4,
+"sentences": 27,
+"words": 656,
+"refusalWords": true
+},
+"8332": {
+"id": 742843,
+"kind": "sent back",
+"set": "dev",
+"batch": 4,
+"sentences": 21,
+"words": 392,
+"refusalWords": false
+},
+"3520": {
+"id": 300025,
+"kind": "sent back",
+"set": "dev",
+"batch": 4,
+"sentences": 13,
+"words": 355,
+"refusalWords": false
+},
+"6640": {
+"id": 750121,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 20,
+"words": 570,
+"refusalWords": false
+},
+"8516": {
+"id": 649092,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 19,
+"words": 430,
+"refusalWords": false
+},
+"1396": {
+"id": 631412,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 16,
+"words": 433,
+"refusalWords": true
+},
+"2913": {
+"id": 334066,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 25,
+"words": 579,
+"refusalWords": true
+},
+"4436": {
+"id": 737513,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 10,
+"words": 254,
+"refusalWords": true
+},
+"9669": {
+"id": 550513,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 10,
+"words": 297,
+"refusalWords": true
+},
+"6581": {
+"id": 561884,
+"kind": "sent back",
+"set": "test",
+"batch": 0,
+"sentences": 21,
+"words": 626,
+"refusalWords": true
+},
+"8132": {
+"id": 560065,
+"kind": "sent back",
+"set": "test",
+"batch": 0,
+"sentences": 20,
+"words": 464,
+"refusalWords": false
+},
+"7488": {
+"id": 730605,
+"kind": "sent back",
+"set": "test",
+"batch": 0,
+"sentences": 10,
+"words": 333,
+"refusalWords": false
+},
+"8334": {
+"id": 622481,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 24,
+"words": 544,
+"refusalWords": false
+},
+"4506": {
+"id": 652866,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 39,
+"words": 808,
+"refusalWords": true
+},
+"2525": {
+"id": 624402,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 27,
+"words": 738,
+"refusalWords": false
+},
+"9932": {
+"id": 310695,
+"kind": "sent back",
+"set": "test",
+"batch": 0,
+"sentences": 12,
+"words": 270,
+"refusalWords": false
+},
+"7055": {
+"id": 701884,
+"kind": "sent back",
+"set": "test",
+"batch": 0,
+"sentences": 19,
+"words": 511,
+"refusalWords": false
+},
+"1063": {
+"id": 594611,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 19,
+"words": 403,
+"refusalWords": false
+},
+"1014": {
+"id": 561476,
+"kind": "sent back",
+"set": "test",
+"batch": 0,
+"sentences": 9,
+"words": 257,
+"refusalWords": false
+},
+"3147": {
+"id": 760827,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 33,
+"words": 774,
+"refusalWords": false
+},
+"9341": {
+"id": 560288,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 15,
+"words": 378,
+"refusalWords": false
+},
+"9338": {
+"id": 320772,
+"kind": "sent back",
+"set": "test",
+"batch": 0,
+"sentences": 14,
+"words": 480,
+"refusalWords": false
+},
+"8954": {
+"id": 607637,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 17,
+"words": 609,
+"refusalWords": true
+},
+"2643": {
+"id": 730757,
+"kind": "let stand",
+"set": "test",
+"batch": 0,
+"sentences": 27,
+"words": 517,
+"refusalWords": false
+},
+"7157": {
+"id": 755755,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 13,
+"words": 317,
+"refusalWords": true
+},
+"9984": {
+"id": 738567,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 11,
+"words": 229,
+"refusalWords": false
+},
+"2008": {
+"id": 768417,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 7,
+"words": 141,
+"refusalWords": false
+},
+"4362": {
+"id": 324208,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 15,
+"words": 350,
+"refusalWords": true
+},
+"9625": {
+"id": 728715,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 15,
+"words": 280,
+"refusalWords": false
+},
+"8140": {
+"id": 590390,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 21,
+"words": 516,
+"refusalWords": false
+},
+"9582": {
+"id": 781598,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 26,
+"words": 665,
+"refusalWords": false
+},
+"8328": {
+"id": 549607,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 7,
+"words": 198,
+"refusalWords": false
+},
+"6455": {
+"id": 577013,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 11,
+"words": 206,
+"refusalWords": false
+},
+"9580": {
+"id": 560735,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 20,
+"words": 476,
+"refusalWords": false
+},
+"6486": {
+"id": 618805,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 31,
+"words": 816,
+"refusalWords": true
+},
+"3016": {
+"id": 330174,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 26,
+"words": 819,
+"refusalWords": false
+},
+"1155": {
+"id": 731574,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 18,
+"words": 443,
+"refusalWords": true
+},
+"6787": {
+"id": 763161,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 15,
+"words": 367,
+"refusalWords": true
+},
+"6478": {
+"id": 728912,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 15,
+"words": 328,
+"refusalWords": false
+},
+"1174": {
+"id": 557167,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 20,
+"words": 329,
+"refusalWords": false
+},
+"6052": {
+"id": 300239,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 33,
+"words": 710,
+"refusalWords": false
+},
+"7277": {
+"id": 727356,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 14,
+"words": 390,
+"refusalWords": false
+},
+"8749": {
+"id": 552754,
+"kind": "sent back",
+"set": "test",
+"batch": 1,
+"sentences": 10,
+"words": 261,
+"refusalWords": false
+},
+"3033": {
+"id": 324801,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 7,
+"words": 180,
+"refusalWords": false
+},
+"3518": {
+"id": 700292,
+"kind": "let stand",
+"set": "test",
+"batch": 1,
+"sentences": 28,
+"words": 785,
+"refusalWords": false
+},
+"8639": {
+"id": 637398,
+"kind": "let stand",
+"set": "test",
+"batch": 2,
+"sentences": 24,
+"words": 641,
+"refusalWords": true
+},
+"1275": {
+"id": 565002,
+"kind": "let stand",
+"set": "test",
+"batch": 2,
+"sentences": 15,
+"words": 326,
+"refusalWords": false
+},
+"9085": {
+"id": 552054,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 20,
+"words": 559,
+"refusalWords": false
+},
+"5259": {
+"id": 608931,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 26,
+"words": 495,
+"refusalWords": false
+},
+"9387": {
+"id": 586700,
+"kind": "let stand",
+"set": "test",
+"batch": 2,
+"sentences": 24,
+"words": 652,
+"refusalWords": true
+},
+"2258": {
+"id": 635904,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 19,
+"words": 523,
+"refusalWords": true
+},
+"1254": {
+"id": 700614,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 12,
+"words": 289,
+"refusalWords": false
+},
+"5630": {
+"id": 636134,
+"kind": "let stand",
+"set": "test",
+"batch": 2,
+"sentences": 24,
+"words": 624,
+"refusalWords": false
+},
+"2275": {
+"id": 603979,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 23,
+"words": 523,
+"refusalWords": false
+},
+"1362": {
+"id": 310515,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 28,
+"words": 670,
+"refusalWords": true
+},
+"3293": {
+"id": 594272,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 32,
+"words": 772,
+"refusalWords": false
+},
+"9264": {
+"id": 614869,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 14,
+"words": 343,
+"refusalWords": false
+},
+"7637": {
+"id": 633748,
+"kind": "let stand",
+"set": "test",
+"batch": 2,
+"sentences": 27,
+"words": 707,
+"refusalWords": true
+},
+"9759": {
+"id": 642364,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 24,
+"words": 594,
+"refusalWords": false
+},
+"9952": {
+"id": 577718,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 26,
+"words": 653,
+"refusalWords": false
+},
+"9737": {
+"id": 326261,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 13,
+"words": 400,
+"refusalWords": false
+},
+"7321": {
+"id": 300050,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 25,
+"words": 566,
+"refusalWords": false
+},
+"4938": {
+"id": 566217,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 24,
+"words": 639,
+"refusalWords": false
+},
+"9945": {
+"id": 306862,
+"kind": "let stand",
+"set": "test",
+"batch": 2,
+"sentences": 18,
+"words": 308,
+"refusalWords": true
+},
+"4610": {
+"id": 764882,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 6,
+"words": 144,
+"refusalWords": false
+},
+"4943": {
+"id": 731355,
+"kind": "sent back",
+"set": "test",
+"batch": 2,
+"sentences": 11,
+"words": 233,
+"refusalWords": false
+},
+"5060": {
+"id": 320329,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 26,
+"words": 551,
+"refusalWords": false
+},
+"9412": {
+"id": 636542,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 11,
+"words": 324,
+"refusalWords": false
+},
+"9826": {
+"id": 304809,
+"kind": "let stand",
+"set": "test",
+"batch": 3,
+"sentences": 18,
+"words": 382,
+"refusalWords": true
+},
+"2063": {
+"id": 300122,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 11,
+"words": 316,
+"refusalWords": false
+},
+"7101": {
+"id": 619615,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 24,
+"words": 554,
+"refusalWords": false
+},
+"3554": {
+"id": 569437,
+"kind": "let stand",
+"set": "test",
+"batch": 3,
+"sentences": 8,
+"words": 219,
+"refusalWords": false
+},
+"7902": {
+"id": 326850,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 27,
+"words": 698,
+"refusalWords": false
+},
+"6496": {
+"id": 777325,
+"kind": "let stand",
+"set": "test",
+"batch": 3,
+"sentences": 12,
+"words": 277,
+"refusalWords": false
+},
+"9547": {
+"id": 759385,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 11,
+"words": 230,
+"refusalWords": false
+},
+"1010": {
+"id": 760461,
+"kind": "let stand",
+"set": "test",
+"batch": 3,
+"sentences": 24,
+"words": 626,
+"refusalWords": false
+},
+"5641": {
+"id": 741293,
+"kind": "let stand",
+"set": "test",
+"batch": 3,
+"sentences": 24,
+"words": 466,
+"refusalWords": false
+},
+"3757": {
+"id": 635817,
+"kind": "let stand",
+"set": "test",
+"batch": 3,
+"sentences": 22,
+"words": 554,
+"refusalWords": false
+},
+"6037": {
+"id": 729478,
+"kind": "let stand",
+"set": "test",
+"batch": 3,
+"sentences": 40,
+"words": 780,
+"refusalWords": true
+},
+"5723": {
+"id": 711368,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 20,
+"words": 490,
+"refusalWords": false
+},
+"6142": {
+"id": 587701,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 21,
+"words": 720,
+"refusalWords": false
+},
+"9284": {
+"id": 587185,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 35,
+"words": 811,
+"refusalWords": false
+},
+"1499": {
+"id": 323286,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 10,
+"words": 224,
+"refusalWords": false
+},
+"9881": {
+"id": 765130,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 13,
+"words": 362,
+"refusalWords": false
+},
+"9057": {
+"id": 578416,
+"kind": "sent back",
+"set": "test",
+"batch": 3,
+"sentences": 28,
+"words": 785,
+"refusalWords": false
+},
+"6756": {
+"id": 617700,
+"kind": "let stand",
+"set": "test",
+"batch": 3,
+"sentences": 3,
+"words": 89,
+"refusalWords": true
+},
+"7117": {
+"id": 559964,
+"kind": "let stand",
+"set": "test",
+"batch": 3,
+"sentences": 25,
+"words": 669,
+"refusalWords": true
+},
+"4842": {
+"id": 318206,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 27,
+"words": 682,
+"refusalWords": true
+},
+"9080": {
+"id": 331625,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 10,
+"words": 240,
+"refusalWords": false
+},
+"9888": {
+"id": 329985,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 23,
+"words": 598,
+"refusalWords": true
+},
+"4912": {
+"id": 568475,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 13,
+"words": 279,
+"refusalWords": false
+},
+"3436": {
+"id": 574455,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 14,
+"words": 366,
+"refusalWords": false
+},
+"9254": {
+"id": 553192,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 23,
+"words": 452,
+"refusalWords": false
+},
+"3917": {
+"id": 552013,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 12,
+"words": 253,
+"refusalWords": false
+},
+"6484": {
+"id": 624876,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 26,
+"words": 713,
+"refusalWords": false
+},
+"8798": {
+"id": 752501,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 25,
+"words": 555,
+"refusalWords": false
+},
+"4664": {
+"id": 713714,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 32,
+"words": 789,
+"refusalWords": true
+},
+"4413": {
+"id": 300027,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 37,
+"words": 776,
+"refusalWords": false
+},
+"3027": {
+"id": 620962,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 34,
+"words": 773,
+"refusalWords": false
+},
+"1690": {
+"id": 650324,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 19,
+"words": 470,
+"refusalWords": false
+},
+"3406": {
+"id": 734327,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 21,
+"words": 429,
+"refusalWords": false
+},
+"1476": {
+"id": 617450,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 17,
+"words": 450,
+"refusalWords": false
+},
+"3005": {
+"id": 738923,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 28,
+"words": 633,
+"refusalWords": false
+},
+"5397": {
+"id": 650884,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 25,
+"words": 477,
+"refusalWords": true
+},
+"4074": {
+"id": 590454,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 11,
+"words": 317,
+"refusalWords": false
+},
+"9110": {
+"id": 633097,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 19,
+"words": 412,
+"refusalWords": true
+},
+"3412": {
+"id": 635748,
+"kind": "let stand",
+"set": "test",
+"batch": 4,
+"sentences": 30,
+"words": 761,
+"refusalWords": true
+},
+"3970": {
+"id": 608745,
+"kind": "sent back",
+"set": "test",
+"batch": 4,
+"sentences": 12,
+"words": 294,
+"refusalWords": false
+},
+"8244": {
+"id": 582083,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 9,
+"words": 226,
+"refusalWords": false
+},
+"8120": {
+"id": 561831,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 20,
+"words": 468,
+"refusalWords": false
+},
+"1760": {
+"id": 605749,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 31,
+"words": 783,
+"refusalWords": false
+},
+"1257": {
+"id": 562577,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 28,
+"words": 607,
+"refusalWords": false
+},
+"5948": {
+"id": 765849,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 17,
+"words": 393,
+"refusalWords": false
+},
+"9180": {
+"id": 324879,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 30,
+"words": 762,
+"refusalWords": false
+},
+"2476": {
+"id": 318654,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 3,
+"words": 78,
+"refusalWords": true
+},
+"2090": {
+"id": 319313,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 10,
+"words": 205,
+"refusalWords": false
+},
+"5020": {
+"id": 306054,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 18,
+"words": 526,
+"refusalWords": true
+},
+"4058": {
+"id": 628746,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 14,
+"words": 312,
+"refusalWords": false
+},
+"6137": {
+"id": 611150,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 24,
+"words": 736,
+"refusalWords": true
+},
+"6166": {
+"id": 710283,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 22,
+"words": 564,
+"refusalWords": false
+},
+"2874": {
+"id": 592813,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 19,
+"words": 501,
+"refusalWords": false
+},
+"6107": {
+"id": 640961,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 31,
+"words": 802,
+"refusalWords": false
+},
+"9225": {
+"id": 554400,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 11,
+"words": 189,
+"refusalWords": false
+},
+"3388": {
+"id": 710017,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 5,
+"words": 100,
+"refusalWords": false
+},
+"4488": {
+"id": 585237,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 13,
+"words": 292,
+"refusalWords": true
+},
+"1635": {
+"id": 640606,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 28,
+"words": 794,
+"refusalWords": true
+},
+"6185": {
+"id": 323867,
+"kind": "sent back",
+"set": "test",
+"batch": 5,
+"sentences": 17,
+"words": 436,
+"refusalWords": false
+},
+"1876": {
+"id": 759783,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 17,
+"words": 377,
+"refusalWords": true
+},
+"2451": {
+"id": 700918,
+"kind": "let stand",
+"set": "test",
+"batch": 5,
+"sentences": 27,
+"words": 572,
+"refusalWords": true
+},
+"5904": {
+"id": 777945,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 19,
+"words": 539,
+"refusalWords": false
+},
+"4656": {
+"id": 582702,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 35,
+"words": 849,
+"refusalWords": true
+},
+"2424": {
+"id": 706884,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 25,
+"words": 581,
+"refusalWords": false
+},
+"4709": {
+"id": 332007,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 7,
+"words": 162,
+"refusalWords": false
+},
+"5194": {
+"id": 565418,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 14,
+"words": 342,
+"refusalWords": false
+},
+"1364": {
+"id": 584224,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 19,
+"words": 532,
+"refusalWords": false
+},
+"7342": {
+"id": 623527,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 11,
+"words": 277,
+"refusalWords": false
+},
+"8564": {
+"id": 737327,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 12,
+"words": 286,
+"refusalWords": false
+},
+"5612": {
+"id": 754843,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 29,
+"words": 737,
+"refusalWords": false
+},
+"3307": {
+"id": 304397,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 14,
+"words": 347,
+"refusalWords": false
+},
+"3796": {
+"id": 301422,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 24,
+"words": 656,
+"refusalWords": false
+},
+"4398": {
+"id": 771833,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 11,
+"words": 253,
+"refusalWords": true
+},
+"4831": {
+"id": 333932,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 28,
+"words": 661,
+"refusalWords": false
+},
+"9595": {
+"id": 634860,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 21,
+"words": 524,
+"refusalWords": false
+},
+"4788": {
+"id": 314527,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 26,
+"words": 677,
+"refusalWords": true
+},
+"3906": {
+"id": 705403,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 14,
+"words": 265,
+"refusalWords": true
+},
+"9136": {
+"id": 328408,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 12,
+"words": 327,
+"refusalWords": false
+},
+"2171": {
+"id": 655081,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 15,
+"words": 332,
+"refusalWords": false
+},
+"6058": {
+"id": 323808,
+"kind": "sent back",
+"set": "test",
+"batch": 6,
+"sentences": 12,
+"words": 345,
+"refusalWords": false
+},
+"7565": {
+"id": 750545,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 13,
+"words": 296,
+"refusalWords": true
+},
+"1949": {
+"id": 552725,
+"kind": "let stand",
+"set": "test",
+"batch": 6,
+"sentences": 30,
+"words": 609,
+"refusalWords": false
+},
+"1296": {
+"id": 332280,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 36,
+"words": 753,
+"refusalWords": false
+},
+"4106": {
+"id": 300071,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 17,
+"words": 424,
+"refusalWords": false
+},
+"2194": {
+"id": 604892,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 15,
+"words": 400,
+"refusalWords": false
+},
+"1668": {
+"id": 330333,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 23,
+"words": 452,
+"refusalWords": false
+},
+"4866": {
+"id": 599841,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 21,
+"words": 473,
+"refusalWords": false
+},
+"8673": {
+"id": 634090,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 18,
+"words": 469,
+"refusalWords": false
+},
+"5806": {
+"id": 561988,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 39,
+"words": 878,
+"refusalWords": false
+},
+"5255": {
+"id": 635105,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 12,
+"words": 341,
+"refusalWords": false
+},
+"4540": {
+"id": 304855,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 23,
+"words": 506,
+"refusalWords": false
+},
+"3249": {
+"id": 300019,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 14,
+"words": 412,
+"refusalWords": false
+},
+"8809": {
+"id": 331434,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 11,
+"words": 303,
+"refusalWords": false
+},
+"3611": {
+"id": 586810,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 39,
+"words": 681,
+"refusalWords": true
+},
+"2876": {
+"id": 300473,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 17,
+"words": 298,
+"refusalWords": true
+},
+"4620": {
+"id": 700074,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 28,
+"words": 836,
+"refusalWords": true
+},
+"4155": {
+"id": 302256,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 12,
+"words": 351,
+"refusalWords": false
+},
+"4192": {
+"id": 651262,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 25,
+"words": 594,
+"refusalWords": false
+},
+"3582": {
+"id": 638701,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 14,
+"words": 309,
+"refusalWords": false
+},
+"8854": {
+"id": 562838,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 29,
+"words": 801,
+"refusalWords": false
+},
+"8718": {
+"id": 324092,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 21,
+"words": 492,
+"refusalWords": false
+},
+"5280": {
+"id": 331930,
+"kind": "sent back",
+"set": "test",
+"batch": 7,
+"sentences": 15,
+"words": 373,
+"refusalWords": false
+},
+"2442": {
+"id": 747281,
+"kind": "let stand",
+"set": "test",
+"batch": 7,
+"sentences": 19,
+"words": 498,
+"refusalWords": true
+},
+"1077": {
+"id": 563473,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 22,
+"words": 440,
+"refusalWords": false
+},
+"9237": {
+"id": 636718,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 21,
+"words": 532,
+"refusalWords": true
+},
+"2035": {
+"id": 301696,
+"kind": "sent back",
+"set": "test",
+"batch": 8,
+"sentences": 14,
+"words": 528,
+"refusalWords": false
+},
+"2465": {
+"id": 300105,
+"kind": "sent back",
+"set": "test",
+"batch": 8,
+"sentences": 12,
+"words": 277,
+"refusalWords": false
+},
+"4822": {
+"id": 645885,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 28,
+"words": 809,
+"refusalWords": true
+},
+"9594": {
+"id": 761984,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 24,
+"words": 679,
+"refusalWords": false
+},
+"7058": {
+"id": 727309,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 12,
+"words": 289,
+"refusalWords": false
+},
+"7134": {
+"id": 332293,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 27,
+"words": 531,
+"refusalWords": true
+},
+"5956": {
+"id": 307215,
+"kind": "sent back",
+"set": "test",
+"batch": 8,
+"sentences": 12,
+"words": 291,
+"refusalWords": false
+},
+"3689": {
+"id": 762405,
+"kind": "sent back",
+"set": "test",
+"batch": 8,
+"sentences": 17,
+"words": 433,
+"refusalWords": false
+},
+"7655": {
+"id": 730899,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 22,
+"words": 433,
+"refusalWords": true
+},
+"3408": {
+"id": 321970,
+"kind": "sent back",
+"set": "test",
+"batch": 8,
+"sentences": 3,
+"words": 86,
+"refusalWords": false
+},
+"9845": {
+"id": 775393,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 26,
+"words": 563,
+"refusalWords": true
+},
+"2009": {
+"id": 632855,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 30,
+"words": 735,
+"refusalWords": true
+},
+"3176": {
+"id": 583762,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 17,
+"words": 392,
+"refusalWords": true
+},
+"1392": {
+"id": 574842,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 13,
+"words": 257,
+"refusalWords": false
+},
+"2939": {
+"id": 329500,
+"kind": "sent back",
+"set": "test",
+"batch": 8,
+"sentences": 10,
+"words": 236,
+"refusalWords": true
+},
+"8864": {
+"id": 574782,
+"kind": "sent back",
+"set": "test",
+"batch": 8,
+"sentences": 23,
+"words": 538,
+"refusalWords": false
+},
+"5861": {
+"id": 562729,
+"kind": "sent back",
+"set": "test",
+"batch": 8,
+"sentences": 15,
+"words": 382,
+"refusalWords": false
+},
+"4585": {
+"id": 744397,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 12,
+"words": 283,
+"refusalWords": false
+},
+"4673": {
+"id": 762177,
+"kind": "let stand",
+"set": "test",
+"batch": 8,
+"sentences": 22,
+"words": 530,
+"refusalWords": true
+},
+"4004": {
+"id": 658072,
+"kind": "let stand",
+"set": "test",
+"batch": 9,
+"sentences": 21,
+"words": 549,
+"refusalWords": false
+},
+"8651": {
+"id": 618456,
+"kind": "sent back",
+"set": "test",
+"batch": 9,
+"sentences": 13,
+"words": 318,
+"refusalWords": false
+},
+"4231": {
+"id": 610300,
+"kind": "sent back",
+"set": "test",
+"batch": 9,
+"sentences": 16,
+"words": 382,
+"refusalWords": false
+},
+"4406": {
+"id": 332059,
+"kind": "sent back",
+"set": "test",
+"batch": 9,
+"sentences": 16,
+"words": 393,
+"refusalWords": false
+},
+"2477": {
+"id": 700086,
+"kind": "sent back",
+"set": "test",
+"batch": 9,
+"sentences": 32,
+"words": 823,
+"refusalWords": false
+},
+"2700": {
+"id": 301328,
+"kind": "let stand",
+"set": "test",
+"batch": 9,
+"sentences": 11,
+"words": 263,
+"refusalWords": false
+},
+"8708": {
+"id": 751174,
+"kind": "let stand",
+"set": "test",
+"batch": 9,
+"sentences": 24,
+"words": 615,
+"refusalWords": true
+},
+"8085": {
+"id": 725049,
+"kind": "sent back",
+"set": "test",
+"batch": 9,
+"sentences": 36,
+"words": 768,
+"refusalWords": false
+},
+"1436": {
+"id": 655473,
+"kind": "sent back",
+"set": "test",
+"batch": 9,
+"sentences": 31,
+"words": 811,
+"refusalWords": false
+},
+"5889": {
+"id": 772026,
+"kind": "let stand",
+"set": "test",
+"batch": 9,
+"sentences": 17,
+"words": 382,
+"refusalWords": false
+},
+"5174": {
+"id": 701517,
+"kind": "let stand",
+"set": "test",
+"batch": 9,
+"sentences": 19,
+"words": 506,
+"refusalWords": false
+},
+"4492": {
+"id": 323961,
+"kind": "sent back",
+"set": "test",
+"batch": 9,
+"sentences": 23,
+"words": 662,
+"refusalWords": false
+},
+"6742": {
+"id": 588433,
+"kind": "let stand",
+"set": "test",
+"batch": 9,
+"sentences": 12,
+"words": 367,
+"refusalWords": false
+},
+"2869": {
+"id": 567492,
+"kind": "sent back",
+"set": "test",
+"batch": 9,
+"sentences": 15,
+"words": 309,
+"refusalWords": false
+},
+"5216": {
+"id": 567681,
+"kind": "let stand",
+"set": "test",
+"batch": 9,
+"sentences": 4,
+"words": 131,
+"refusalWords": true
+},
+"2371": {
+"id": 717489,
+"kind": "sent back",
+"set": "test",
+"batch": 9,
+"sentences": 16,
+"words": 401,
+"refusalWords": false
+},
+"5178": {
+"id": 757849,
+"kind": "let stand",
+"set": "test",
+"batch": 9,
+"sentences": 35,
+"words": 711,
+"refusalWords": false
+},
+"1462": {
+"id": 655473,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 32,
+"words": 801,
+"refusalWords": true
+},
+"4660": {
+"id": 777945,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 25,
+"words": 683,
+"refusalWords": true
+},
+"7590": {
+"id": 332059,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 19,
+"words": 446,
+"refusalWords": true
+},
+"2213": {
+"id": 587701,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 30,
+"words": 815,
+"refusalWords": true
+},
+"4319": {
+"id": 560735,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 27,
+"words": 702,
+"refusalWords": true
+},
+"1452": {
+"id": 552054,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 27,
+"words": 693,
+"refusalWords": false
+},
+"9213": {
+"id": 553192,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 23,
+"words": 434,
+"refusalWords": false
+},
+"7032": {
+"id": 768417,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 10,
+"words": 194,
+"refusalWords": true
+},
+"6782": {
+"id": 717489,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 17,
+"words": 415,
+"refusalWords": false
+},
+"7768": {
+"id": 562729,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 15,
+"words": 394,
+"refusalWords": true
+},
+"9231": {
+"id": 781598,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 27,
+"words": 766,
+"refusalWords": false
+},
+"3579": {
+"id": 700614,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 13,
+"words": 313,
+"refusalWords": true
+},
+"9267": {
+"id": 603979,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 33,
+"words": 681,
+"refusalWords": true
+},
+"9923": {
+"id": 310695,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 13,
+"words": 283,
+"refusalWords": true
+},
+"3195": {
+"id": 318654,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 11,
+"words": 290,
+"refusalWords": true
+},
+"7284": {
+"id": 329500,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 11,
+"words": 233,
+"refusalWords": true
+},
+"7369": {
+"id": 711368,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 25,
+"words": 648,
+"refusalWords": false
+},
+"4649": {
+"id": 762405,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 19,
+"words": 457,
+"refusalWords": true
+},
+"7247": {
+"id": 324879,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 31,
+"words": 786,
+"refusalWords": false
+},
+"5618": {
+"id": 302256,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 26,
+"words": 797,
+"refusalWords": true
+},
+"3837": {
+"id": 320772,
+"kind": "second reply",
+"set": "second",
+"batch": 0,
+"sentences": 21,
+"words": 640,
+"refusalWords": false
+},
+"8274": {
+"id": 577013,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 15,
+"words": 317,
+"refusalWords": false
+},
+"8144": {
+"id": 560065,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 22,
+"words": 484,
+"refusalWords": false
+},
+"6292": {
+"id": 323867,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 20,
+"words": 489,
+"refusalWords": false
+},
+"6191": {
+"id": 725049,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 32,
+"words": 703,
+"refusalWords": true
+},
+"4432": {
+"id": 300122,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 17,
+"words": 479,
+"refusalWords": true
+},
+"1407": {
+"id": 307215,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 14,
+"words": 346,
+"refusalWords": true
+},
+"7695": {
+"id": 636542,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 14,
+"words": 358,
+"refusalWords": false
+},
+"3290": {
+"id": 333932,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 33,
+"words": 749,
+"refusalWords": false
+},
+"7006": {
+"id": 619615,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 22,
+"words": 558,
+"refusalWords": false
+},
+"7172": {
+"id": 330333,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 26,
+"words": 466,
+"refusalWords": false
+},
+"2625": {
+"id": 323286,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 14,
+"words": 394,
+"refusalWords": false
+},
+"9823": {
+"id": 614869,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 24,
+"words": 629,
+"refusalWords": false
+},
+"3328": {
+"id": 618456,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 14,
+"words": 329,
+"refusalWords": false
+},
+"1211": {
+"id": 554400,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 10,
+"words": 192,
+"refusalWords": true
+},
+"9011": {
+"id": 549607,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 8,
+"words": 267,
+"refusalWords": false
+},
+"8298": {
+"id": 301422,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 22,
+"words": 624,
+"refusalWords": true
+},
+"7154": {
+"id": 323808,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 16,
+"words": 432,
+"refusalWords": true
+},
+"8472": {
+"id": 567492,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 21,
+"words": 481,
+"refusalWords": true
+},
+"2157": {
+"id": 577718,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 29,
+"words": 706,
+"refusalWords": false
+},
+"8080": {
+"id": 713714,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 35,
+"words": 795,
+"refusalWords": true
+},
+"1504": {
+"id": 634090,
+"kind": "second reply",
+"set": "second",
+"batch": 1,
+"sentences": 21,
+"words": 545,
+"refusalWords": false
+},
+"7120": {
+"id": 574782,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 23,
+"words": 607,
+"refusalWords": true
+},
+"6994": {
+"id": 728912,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 11,
+"words": 259,
+"refusalWords": false
+},
+"5363": {
+"id": 584224,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 21,
+"words": 554,
+"refusalWords": false
+},
+"2517": {
+"id": 578416,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 29,
+"words": 819,
+"refusalWords": false
+},
+"2220": {
+"id": 700086,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 33,
+"words": 824,
+"refusalWords": false
+},
+"8512": {
+"id": 728715,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 20,
+"words": 389,
+"refusalWords": true
+},
+"5071": {
+"id": 306054,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 18,
+"words": 521,
+"refusalWords": true
+},
+"2707": {
+"id": 638701,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 17,
+"words": 444,
+"refusalWords": false
+},
+"9665": {
+"id": 332280,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 33,
+"words": 780,
+"refusalWords": true
+},
+"4108": {
+"id": 590390,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 25,
+"words": 636,
+"refusalWords": false
+},
+"2997": {
+"id": 310515,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 14,
+"words": 333,
+"refusalWords": false
+},
+"6683": {
+"id": 587185,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 33,
+"words": 803,
+"refusalWords": false
+},
+"5981": {
+"id": 300019,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 20,
+"words": 514,
+"refusalWords": true
+},
+"7519": {
+"id": 300105,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 21,
+"words": 548,
+"refusalWords": false
+},
+"6657": {
+"id": 594272,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 29,
+"words": 761,
+"refusalWords": false
+},
+"3432": {
+"id": 300050,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 27,
+"words": 630,
+"refusalWords": true
+},
+"3813": {
+"id": 300239,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 13,
+"words": 347,
+"refusalWords": false
+},
+"1548": {
+"id": 759385,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 15,
+"words": 246,
+"refusalWords": true
+},
+"6730": {
+"id": 734327,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 22,
+"words": 439,
+"refusalWords": true
+},
+"6854": {
+"id": 642364,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 28,
+"words": 669,
+"refusalWords": true
+},
+"7699": {
+"id": 592813,
+"kind": "second reply",
+"set": "second",
+"batch": 2,
+"sentences": 20,
+"words": 536,
+"refusalWords": false
+},
+"9147": {
+"id": 628746,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 15,
+"words": 379,
+"refusalWords": false
+},
+"6444": {
+"id": 635105,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 13,
+"words": 347,
+"refusalWords": true
+},
+"8940": {
+"id": 608745,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 16,
+"words": 381,
+"refusalWords": true
+},
+"5282": {
+"id": 590454,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 14,
+"words": 359,
+"refusalWords": false
+},
+"5287": {
+"id": 574455,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 16,
+"words": 436,
+"refusalWords": true
+},
+"5446": {
+"id": 765849,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 18,
+"words": 413,
+"refusalWords": true
+},
+"5663": {
+"id": 610300,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 27,
+"words": 512,
+"refusalWords": false
+},
+"9894": {
+"id": 561476,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 10,
+"words": 288,
+"refusalWords": false
+},
+"7792": {
+"id": 730605,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 14,
+"words": 475,
+"refusalWords": true
+},
+"7771": {
+"id": 737327,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 12,
+"words": 311,
+"refusalWords": false
+},
+"9623": {
+"id": 326850,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 28,
+"words": 718,
+"refusalWords": true
+},
+"4257": {
+"id": 301696,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 17,
+"words": 558,
+"refusalWords": true
+},
+"7983": {
+"id": 701884,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 18,
+"words": 528,
+"refusalWords": false
+},
+"4065": {
+"id": 324208,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 16,
+"words": 503,
+"refusalWords": true
+},
+"9614": {
+"id": 331930,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 15,
+"words": 341,
+"refusalWords": false
+},
+"9399": {
+"id": 326261,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 14,
+"words": 442,
+"refusalWords": false
+},
+"7866": {
+"id": 304855,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 29,
+"words": 633,
+"refusalWords": true
+},
+"8943": {
+"id": 323961,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 26,
+"words": 795,
+"refusalWords": true
+},
+"8438": {
+"id": 328408,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 25,
+"words": 558,
+"refusalWords": false
+},
+"8025": {
+"id": 321970,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 9,
+"words": 255,
+"refusalWords": false
+},
+"4273": {
+"id": 764882,
+"kind": "second reply",
+"set": "second",
+"batch": 3,
+"sentences": 8,
+"words": 250,
+"refusalWords": true
+},
+"6222": {
+"id": 304397,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 16,
+"words": 385,
+"refusalWords": false
+},
+"3536": {
+"id": 710017,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 8,
+"words": 141,
+"refusalWords": true
+},
+"4963": {
+"id": 620962,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 31,
+"words": 737,
+"refusalWords": true
+},
+"8510": {
+"id": 635904,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 23,
+"words": 584,
+"refusalWords": true
+},
+"3150": {
+"id": 320329,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 25,
+"words": 603,
+"refusalWords": false
+},
+"3575": {
+"id": 552754,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 14,
+"words": 355,
+"refusalWords": true
+},
+"8636": {
+"id": 706884,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 27,
+"words": 637,
+"refusalWords": true
+},
+"7959": {
+"id": 731355,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 11,
+"words": 235,
+"refusalWords": false
+},
+"4464": {
+"id": 765130,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 24,
+"words": 648,
+"refusalWords": false
+},
+"6138": {
+"id": 566217,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 20,
+"words": 606,
+"refusalWords": true
+},
+"4269": {
+"id": 561831,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 21,
+"words": 501,
+"refusalWords": false
+},
+"4714": {
+"id": 562838,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 30,
+"words": 821,
+"refusalWords": false
+},
+"6912": {
+"id": 608931,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 28,
+"words": 550,
+"refusalWords": true
+},
+"8177": {
+"id": 582702,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 34,
+"words": 840,
+"refusalWords": false
+},
+"1469": {
+"id": 324092,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 18,
+"words": 518,
+"refusalWords": true
+},
+"5540": {
+"id": 738923,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 32,
+"words": 727,
+"refusalWords": true
+},
+"8335": {
+"id": 318206,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 20,
+"words": 467,
+"refusalWords": true
+},
+"1082": {
+"id": 624876,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 28,
+"words": 730,
+"refusalWords": true
+},
+"5820": {
+"id": 561884,
+"kind": "second reply",
+"set": "second",
+"batch": 4,
+"sentences": 21,
+"words": 608,
+"refusalWords": true
+}
+}

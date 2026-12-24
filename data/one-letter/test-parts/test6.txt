@@ -1,0 +1,31 @@
+5904|1|Introduce a national strategy to tackle cat overpopulation and rescue crisis|H|4
+4656|1|Review how the Environment Agency monitors and manages landfill malodour levels|H|19
+4656|2|Make compulsory monitoring of landfill odour emissions mandatory|H|17
+4656|3|Require Environment Agency to act urgently on high odour complaint volumes|H|32
+2424|1|Fund training for all healthcare providers on spotting and treating PoTS|H|6
+2424|2|Fund facilities where PoTS patients can get correct healthcare|C|19
+4709|1|Provide extra survival grant funding for closed soft play centres|N|NONE
+5194|1|Fund research into functional neurological disorder|Y|13
+5194|2|Fund multi-disciplinary FND treatment centres and services|Y|9
+5194|3|Fund awareness of functional neurological disorder|N|NONE
+1364|1|Introduce laws making it unlawful to touch, feed, chase or worry seals|H|19
+1364|2|Introduce laws protecting seals from dog attacks and disturbance|H|9
+7342|1|Reinstate a dedicated Minister of State for Veterans' Affairs|H|3
+8564|1|Require labelling of stunned and non-stunned meat throughout the food chain|C|12
+5612|1|Do not remove the 10% wear and tear allowance for childminders from April 2026|Y|8
+5612|2|Introduce an equivalent alternative reflecting childminders' household costs|H|11
+3307|1|Make wearing a face mask in public mandatory during Covid-19|C|5
+3796|1|Exempt Commonwealth service personnel from settlement fees to remain in UK|C|23
+3796|2|Exempt Commonwealth service personnel from the Life in the UK test|Y|13
+3796|3|Exempt Commonwealth service personnel from English language tests|H|14
+4398|1|Hold a general election now|C|7
+4398|2|Always call a general election when a Prime Minister is replaced|Y|2
+4831|1|Fund research into improving the safety of contraceptive options|H|2
+9595|1|Make knife crime prevention compulsory in school curriculum|C|15
+4788|1|Grant British citizenship to all people in the UK during the pandemic|Y|25
+3906|1|Fully repeal the Gender Recognition Act|Y|1
+9136|1|Hold a public inquiry into Government contracts granted during Covid-19|H|10
+2171|1|Ban the sale of undersized enclosures and wheels for small animals|Y|2
+6058|1|Make education on diversity and racism mandatory in all school curriculums|C|11
+7565|1|Make it a crime to abandon someone in immediate danger without seeking help|Y|1
+1949|1|Outline a plan to Save Future Travel|C|25
