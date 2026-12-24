@@ -60,24 +60,27 @@ def balanced(R):
         m = min(left, key=lambda x: (abs(gap(x) - gap(r)), x['id'])); left.remove(m); out += [r['id'], m['id']]
     return out
 
-def opening_round(R, missed=()):
-    """Short pairs of like length with mostly different wording. As many where the second reply is
-    longer as where it is not, so length gives nothing away.
-    The model got all eight right, so its shortest miss that meets the same limits goes in first,
-    right after the hand-picked example: the best sign we have that a pair is hard to call
-    (rule added after scoring, so that visitors meet a mistake)."""
-    ok = [r for r in R if .8 <= r['secondWords'] / r['firstWords'] <= 1.25 and r['alike'] < .75 and r['firstWords'] + r['secondWords'] <= 1100]
-    no = [r for r in ok if not_longer(r)]
-    yes = sorted((r for r in ok if not not_longer(r)), key=lambda r: (gap(r), r['id']))[:len(no)]
-    ok = sorted(no + yes, key=lambda r: r['firstWords'] + r['secondWords'])
-    old, new = [r['id'] for r in ok if r['firstReply'] < ELECTION], [r['id'] for r in ok if r['firstReply'] >= ELECTION]
-    out = []
+def opening_round(R, side, missed=()):
+    """Short pairs of like length with mostly different wording: every one where the second reply is
+    not longer, and as many where it is, so length gives nothing away. The longer ones are taken
+    closest in length first, from each side, so that half the round's answers are A and half are B.
+    The model got all of these right, so its shortest miss that meets the same limits goes in
+    right after the hand-picked example, so that visitors meet a mistake.
+    side: petition id -> the letter MPs sent back."""
+    words = lambda r: r['firstWords'] + r['secondWords']
+    ok = [r for r in R if r['id'] != LEAD and .8 <= r['secondWords'] / r['firstWords'] <= 1.25 and r['alike'] < .75 and words(r) <= 1100]
+    miss = sorted((r for r in missed if r in ok), key=words)[:1]
+    no = [r for r in ok if not_longer(r) and r not in miss]
+    longer = sorted((r for r in ok if not not_longer(r) and r not in miss), key=lambda r: (gap(r), r['id']))
+    fixed = [LEAD] + [r['id'] for r in miss + no]
+    a = (len(fixed) + len(no)) // 2 - sum(side[i] == 'A' for i in fixed)
+    of = lambda s, n: [r for r in longer if side[r['id']] == s][:max(0, n)]
+    rest = sorted(no + of('A', a) + of('B', len(no) - a), key=words)
+    old, new = [r['id'] for r in rest if r['firstReply'] < ELECTION], [r['id'] for r in rest if r['firstReply'] >= ELECTION]
+    out = [LEAD] + [r['id'] for r in miss]
     while old or new:
         if old: out.append(old.pop(0))
         if new: out.append(new.pop(0))
-    ids = {r['id'] for r in R if .8 <= r['secondWords'] / r['firstWords'] <= 1.25 and r['alike'] < .75 and r['firstWords'] + r['secondWords'] <= 1100}
-    miss = sorted((r for r in missed if r['id'] in ids and r['id'] not in out), key=lambda r: r['firstWords'] + r['secondWords'])
-    if miss: out.insert(0, miss[0]['id'])
     return out
 
 def key_sentence(r, reading):
@@ -108,7 +111,7 @@ def main():
         readings.append(dict(id=k['id'], sentBack=k['sentBack'], reading=r, right=bool(r and r['pick'] == k['sentBack'])))
     readings.sort(key=lambda x: x['id'])
     missed = [R[x['id']] for x in readings if not x['right']]
-    rd, bal = [LEAD] + [i for i in opening_round(list(R.values()), missed) if i != LEAD], set(balanced(list(R.values())))
+    rd, bal = opening_round(list(R.values()), {x['id']: x['sentBack'] for x in readings}, missed), set(balanced(list(R.values())))
     def tally(rows):
         n = len(rows); k = sum(x['right'] for x in rows); s = sum(shorter(R[x['id']]) for x in rows)
         return dict(pairs=n, ai=k, aiInterval=wilson(k, n) if n else None, shorter=s, shorterInterval=wilson(s, n) if n else None)

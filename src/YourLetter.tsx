@@ -7,7 +7,7 @@ type Sentence = { n: number; t: string };
 type Reading = { paragraphs: Sentence[][]; answers: number[]; score: number; source: 'live' | 'saved' };
 type Field = 'question' | 'letter';
 type Problem = { field?: Field; message: string };
-type Result = { reading: Reading; question: string; example?: Example };
+type Result = { reading: Reading; question: string; example?: Example; said: 'yes' | 'no' | null; text: string };
 type Example = (typeof saved.examples)[number];
 
 const LIMITS: Record<Field, [number, number]> = { question: [10, 600], letter: [60, 12000] };
@@ -35,14 +35,25 @@ async function ask(question: string, letter: string, signal: AbortSignal): Promi
   throw new Error(typeof body?.message === 'string' ? body.message : 'Something went wrong on our side. Your text is still here. Please try again.');
 }
 
+// Kept only while the page is open, so that Back and Forward lose nothing.
+const kept: { question: string; letter: string; result: Result | null } = { question: '', letter: '', result: null };
+const onResult = () => (history.state?.letterRead ? kept.result : null);
+
 export default function YourLetter() {
-  const [question, setQuestion] = useState('');
-  const [letter, setLetter] = useState('');
+  const [question, setQuestion] = useState(kept.question);
+  const [letter, setLetter] = useState(kept.letter);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [reading, setReading] = useState(false);
-  const [result, setResult] = useState<Result | null>(null);
+  const [result, setResult] = useState<Result | null>(onResult);
   const [live, setLive] = useState<boolean | null>(null);
   useEffect(() => { fetch('/api/read').then((r) => r.json()).then((x) => setLive(x.live !== false), () => setLive(true)); }, []);
+  useEffect(() => { kept.question = question; kept.letter = letter; }, [question, letter]);
+  useEffect(() => {
+    if (history.state?.letterRead && !kept.result) history.replaceState(null, ''); // after a reload
+    const f = () => setResult(onResult());
+    addEventListener('popstate', f);
+    return () => removeEventListener('popstate', f);
+  }, []);
   const waiting = useRef<AbortController | null>(null);
   const top = useRef<HTMLHeadingElement>(null);
   const came = useRef(false);
@@ -84,7 +95,10 @@ export default function YourLetter() {
       const found = await ask(question, letter, control.signal);
       if (control.signal.aborted) return;
       const example = saved.examples.find((x) => x.question === question && x.letter === letter);
-      setResult({ reading: found, question: question.trim(), example });
+      const picked = found.paragraphs.flat().filter((s) => found.answers.includes(s.n)).map((s) => s.t);
+      kept.result = { reading: found, question: question.trim(), example, said: null, text: writeBack(question, picked) };
+      if (!history.state?.letterRead) history.pushState({ letterRead: true }, '');
+      setResult(kept.result);
     } catch (err) {
       if (!control.signal.aborted) setProblem({ message: (err as Error).message });
     } finally {
@@ -98,7 +112,7 @@ export default function YourLetter() {
     boxes.letter.current?.focus();
   }
 
-  if (result) return <Answer {...result} back={() => setResult(null)} fresh={() => { setQuestion(''); setLetter(''); setResult(null); }} />;
+  if (result) return <Answer result={result} canChange={live !== false} back={() => history.back()} fresh={() => { setQuestion(''); setLetter(''); kept.result = null; history.back(); }} />;
 
   const box = (field: Field, label: string, hint: string, value: string, rows: number) => (
     <div class={`yl-field yl-${field}`}>
@@ -140,17 +154,19 @@ export default function YourLetter() {
 
       <div class="yl-plain">
         <p><strong>Where your letter goes.</strong> Your question and letter are sent to Anthropic’s Claude to be read. We do not store them.</p>
-        <p><strong>Who decides.</strong> Claude shows you the sentences, you decide. We tested it on the Government’s replies to UK petitions.</p>
+        <p><strong>Who decides.</strong> Claude shows you the sentences, you decide.</p>
       </div>
     </div>
   );
 }
 
-function Answer({ reading, question, example, back, fresh }: Result & { back: () => void; fresh: () => void }) {
+function Answer({ result, canChange, back, fresh }: { result: Result; canChange: boolean; back: () => void; fresh: () => void }) {
+  const { reading, question, example } = result;
   const picked = reading.paragraphs.flat().filter((s) => reading.answers.includes(s.n)).map((s) => s.t);
   const [on, setOn] = useState(true);
-  const [said, setSaid] = useState<'yes' | 'no' | null>(null);
-  const [text, setText] = useState(() => writeBack(question, picked));
+  const [said, setSaid] = useState(result.said);
+  const [text, setText] = useState(result.text);
+  const say = (x: 'yes' | 'no') => { result.said = x; setSaid(x); }; // written at once, so Back cannot lose it
   const [copied, setCopied] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
   const end = useRef<HTMLHeadingElement>(null);
@@ -198,8 +214,8 @@ function Answer({ reading, question, example, back, fresh }: Result & { back: ()
 
           <div class="yl-decide" role="group" aria-labelledby="yl-decide">
             <h2 id="yl-decide">Did they answer?</h2>
-            <button type="button" class="btn" aria-pressed={said === 'yes'} onClick={() => setSaid('yes')}>Yes, they did</button>
-            <button type="button" class="btn" aria-pressed={said === 'no'} onClick={() => setSaid('no')}>No, write back</button>
+            <button type="button" class="btn" aria-pressed={said === 'yes'} onClick={() => say('yes')}>Yes, they did</button>
+            <button type="button" class="btn" aria-pressed={said === 'no'} onClick={() => say('no')}>No, write back</button>
           </div>
 
           {said === 'yes' && <div class="yl-end"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
@@ -207,7 +223,7 @@ function Answer({ reading, question, example, back, fresh }: Result & { back: ()
             <div class="yl-end yl-post">
               <h2 ref={end} tabIndex={-1}><label for="yl-draft">Your reply, ready to send</label></h2>
               <p id="yl-draft-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a plain answer. Change anything you like.</p>
-              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => { setText(e.currentTarget.value); setCopied(''); }} />
+              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => { result.text = e.currentTarget.value; setText(result.text); setCopied(''); }} />
               <div class="yl-send">
                 <button type="button" class="btn" onClick={copy}>Copy the reply</button>
                 <a class="btn-quiet" href={`mailto:?subject=${encodeURIComponent('Your letter did not answer my question')}&body=${encodeURIComponent(text)}`}>Open it in email</a>
@@ -220,7 +236,7 @@ function Answer({ reading, question, example, back, fresh }: Result & { back: ()
 
       <div class="yl-send">
         <button type="button" class="btn-quiet" onClick={fresh}>Read another letter</button>
-        <button type="button" class="btn-quiet" onClick={back}>Change this one</button>
+        {canChange && <button type="button" class="btn-quiet" onClick={back}>Change this one</button>}
       </div>
     </div>
   );

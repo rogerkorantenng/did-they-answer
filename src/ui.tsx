@@ -42,3 +42,17 @@ export const SentBack = () => (
     </g>
   </svg>
 );
+
+/** Two blank sheets while the letters load. */
+export const Waiting = () => <div class="wait" role="status"><div class="paper blank" /><div class="paper blank" /><p>Opening the letters…</p></div>;
+
+/** One sheet with one message: errors and missing pages. */
+export const Alone = ({ children }: { children: ComponentChildren }) => <div class="alone" role="status"><div class="paper">{children}</div></div>;
+
+export const About = () => (
+  <Note label="About the letters" title="About the letters">
+          <p>The Government wrote back twice, because MPs sent the first letter back and asked for one that dealt <q>more directly</q> with the request.</p>
+          <p>Petitions and replies: <a href="https://petition.parliament.uk">petition.parliament.uk</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. In the game, the letters are shown without web addresses, sign-offs and summary lines.</p>
+          <p>This site is not run by Parliament or the Government. It asks whether a reply deals with the request, never whether the request is a good idea.</p>
+  </Note>
+);
