@@ -112,7 +112,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
         <Stamp />
       </div>
 
-      {told && <Verdict pair={pair} guess={guess} first={first} box={verdict} live={live}>
+      {told && <Verdict facts={<p>{only === undefined && tally.seen > 0 && `Always choosing the shorter letter would have got ${tally.shorter} of your ${tally.seen} right. `}Over all {index.test.all.pairs} petitions, the AI matched the MPs in {index.test.all.ai} and always choosing the shorter letter in about {Math.round(index.test.all.shorter)}.{id === index.shownMiss && only === undefined && ' We added this one to the round because the AI got it wrong.'}</p>} pair={pair} guess={guess} first={first} box={verdict} live={live}>
         <div class="after">
           {lesson ? <button class="btn" onClick={() => { setLeaving(true); setTimeout(() => { setLeaving(false); setLearning(true); scrollTo(0, 0); }, calm() ? 0 : 330); }}>See what they left out</button> : last
             ? (only === undefined ? <button class="btn" onClick={again}>Play the round again</button> : <a class="btn" href="/find" onClick={go}>Find another petition</a>)
@@ -161,7 +161,7 @@ function Lesson({ children }: { children: ComponentChildren }) {
         <p>So when a letter reaches you, look for the sentence that says what will or will not happen. If it is not there, ask again.</p>
         <div class="pick"><a class="btn" href="/your-letter" onClick={go}>Bring your own letter</a>{children}</div>
       </div>
-      <div class="paper count-sheet">
+      <div class="paper lesson-sheet">
         <table>
           <caption>We counted some common wording in all {p.pairs} petitions.</caption>
           <thead><tr><th scope="col">Letters that contain</th><th scope="col">Sent back</th><th scope="col">Second reply</th></tr></thead>
@@ -173,7 +173,7 @@ function Lesson({ children }: { children: ComponentChildren }) {
   );
 }
 
-function Verdict({ pair, guess, first, box, live, children }: { pair: Pair; guess: Side; first: Side | null; box: { current: HTMLDivElement | null }; live: boolean; children: ComponentChildren }) {
+function Verdict({ pair, guess, first, box, live, facts, children }: { facts: ComponentChildren; pair: Pair; guess: Side; first: Side | null; box: { current: HTMLDivElement | null }; live: boolean; children: ComponentChildren }) {
   const r = pair.reading;
   const back = pair.sentBack, second = other(back);
   const right = guess === back, aiRight = r?.pick === back;
@@ -190,6 +190,8 @@ function Verdict({ pair, guess, first, box, live, children }: { pair: Pair; gues
         {key && <p>Letter {back} does not have the marked words. {pair.key!.by === 'ai' ? 'Claude Haiku chose this sentence as the best answer.' : 'Our code found this sentence by its deciding words, because the AI picked the wrong letter.'} Does it answer the request? You can disagree.</p>}
         {r && <p>Claude Haiku read the same two letters in the same order, knowing one had been sent back but not which. It picked letter {r.pick}, {r.sure} out of 100 sure. {aiRight ? 'That matches the MPs.' : 'That does not match the MPs.'}{' '}
           {!best ? `It found no sentence in letter ${other(r.pick)} that gives an answer the other lacks.` : !aiRight && <>It chose this from letter {back} as the best answer: <q>{best.t}</q></>}</p>}
+        {facts}
+        {[back, second].map((s) => [s, s === back ? pair.firstSummary : pair.secondSummary] as const).filter(([, t]) => t).map(([s, t]) => <details key={s} class="summary"><summary>Open the summary line we took off letter {s}</summary><p>{t}</p><p class="small">The petition page prints this above the letter. Neither you nor the AI saw it, and it can hold the answer.</p></details>)}
       </Note>
     </section>
   );
