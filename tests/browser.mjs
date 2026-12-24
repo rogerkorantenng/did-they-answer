@@ -397,17 +397,17 @@ async function yourLetter() {
     await page.click('text="Yes, they did"'); ok(await page.isVisible('text=Then you have your answer'), where, `${e.label}: nothing after Yes`);
     await page.click('text="No, write back"'); await page.waitForSelector('#yl-draft');
     const draft = flat(await page.inputValue('#yl-draft'));
-    ok(draft.includes(flat(e.question).slice(0, 40)) && picked.every((t) => draft.includes(flat(t))), where, `${e.label}: the reply does not quote the question and the sentences`);
+    ok(draft.includes(flat(e.question).slice(0, 40)) && picked.every((t) => draft.includes(flat(t).replace(/^[•*-]\s*|[:;,.\s]+$/g, ''))), where, `${e.label}: the reply does not quote the question and the sentences`);
     let rest = draft; for (const t of picked) rest = rest.replace(flat(t), '');
     ok((await page.getAttribute('.yl-post a', 'href')).startsWith('mailto:?subject='), where, `${e.label}: email link`);
     ok(!/committee|MPs|Claude/.test(rest), where, `${e.label}: the reply says more than it should`);
     const boxes = await page.$$('.yl-parts input'), parts = await page.$$eval('.yl-parts label span', (l) => l.map((x) => x.textContent));
     same(parts.join(' '), flat(e.question), where, `${e.label}: the parts are the question word for word`);
-    ok(!(await page.$('.yl-parts input:checked')) && !/deals with/.test(draft), where, `${e.label}: a part is marked before the visitor marks it`);
+    ok(!(await page.$('.yl-parts input:checked')) && !/part of my question/.test(draft), where, `${e.label}: a part is marked before the visitor marks it`);
     await boxes[0].click(); const named = await page.inputValue('#yl-draft');
-    ok(parts.length < 2 || named.includes(`deals with this part of my question:\n\n“${parts[0]}”`), where, `${e.label}: the marked part is not named`);
+    ok(parts.length < 2 || named.includes(`plain answer to this part of my question:\n\n“${parts[0]}”`), where, `${e.label}: the marked part is not named`);
     ok(/quotes match/.test(await page.textContent('.yl-exact')), where, `${e.label}: the quotes are not checked`);
-    if (picked[0]) { await page.fill('#yl-draft', named.replace(picked[0], `Never ${picked[0]}`)); ok(/no longer word for word: “Never /.test(await page.textContent('.yl-exact')), where, `${e.label}: a changed quote is not noticed`); }
+    if (picked[0]) { await page.fill('#yl-draft', named.replace(picked[0].slice(0, 40), `Never ${picked[0].slice(0, 40)}`)); ok(/no longer word for word: “.*Never /.test(await page.textContent('.yl-exact')), where, `${e.label}: a changed quote is not noticed`); }
     await boxes[0].click(); ok((await page.inputValue('#yl-draft')).includes('Never ') || !picked[0], where, `${e.label}: marking a part threw away the visitor’s changes`);
     await page.click('text="Write it again from my marks"'); same(flat(await page.inputValue('#yl-draft')), draft, where, `${e.label}: written again from the marks`);
     await page.fill('#yl-draft', 'My own words'); await page.click('text="Copy the reply"'); ok(await page.waitForSelector('text=/Copied|select/').catch(() => null), where, `${e.label}: nothing after Copy`);

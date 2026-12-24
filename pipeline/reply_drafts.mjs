@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parts, quotes, writeBack } from '../src/reply.ts';
+import { parts, passages, quotes, writeBack } from '../src/reply.ts';
 import { splitLetter } from '../server/reader.js';
 
 const DATA = fileURLToPath(new URL('../data/', import.meta.url)), json = (f) => JSON.parse(readFileSync(join(DATA, f), 'utf8'));
@@ -14,9 +14,10 @@ export function drafts() {
     for (const line of readFileSync(join(DATA, 'one-letter', dir, f), 'utf8').split('\n')) {
       const m = line.match(/^\s*(\d{4})\s*\|\s*\d{1,3}\s*\|\s*(.*?)\s*$/), k = m && key[m[1]];
       if (!k || k.kind !== 'sent back') continue;
-      const p = pairs.get(k.id), all = [...splitLetter(p.firstSummary ?? '').flat().map((s) => s.t), ...p.first.flat().map((s) => s.t)];
+      const p = pairs.get(k.id), rows = [...splitLetter(p.firstSummary ?? ''), ...p.first];
+      let n = 0; const letter = rows.map((r) => r.map((s) => ({ n: ++n, t: s.t }))), all = letter.flat().map((s) => s.t);
       if (all.length !== k.sentences) throw new Error(`${p.id}: ${all.length} sentences, Haiku saw ${k.sentences}`);
-      const picked = [...new Set((m[2].match(/\d+/g) ?? []).map(Number))].sort((a, b) => a - b).map((n) => all[n - 1]);
+      const picked = passages(letter, (m[2].match(/\d+/g) ?? []).map(Number));
       const question = [p.request + (/[.?!]$/.test(p.request) ? '' : '.'), p.background].filter(Boolean).join(' '), asked = parts(question);
       out.push({ id: p.id, question, parts: asked, picked, letter: all.join(' '), reply: writeBack(question, picked, [asked[0]]) });
     }

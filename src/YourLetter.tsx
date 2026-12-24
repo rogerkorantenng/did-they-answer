@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import saved from '../data/saved-readings.json';
-import { parts, quotes, writeBack } from './reply';
+import { parts, passages, quotes, writeBack } from './reply';
 import './your-letter.css';
 
 type Sentence = { n: number; t: string };
@@ -95,8 +95,7 @@ export default function YourLetter() {
       const found = await ask(question, letter, control.signal);
       if (control.signal.aborted) return;
       const example = saved.examples.find((x) => x.question === question && x.letter === letter);
-      const picked = found.paragraphs.flat().filter((s) => found.answers.includes(s.n)).map((s) => s.t);
-      kept.result = { reading: found, question: question.trim(), example, said: null, marks: [], text: writeBack(question, picked), edited: false };
+      kept.result = { reading: found, question: question.trim(), example, said: null, marks: [], text: writeBack(question, passages(found.paragraphs, found.answers)), edited: false };
       if (!history.state?.letterRead) history.pushState({ letterRead: true }, '');
       setResult(kept.result);
     } catch (err) {
@@ -181,7 +180,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   useEffect(() => { if (said) { end.current?.focus({ preventScroll: true }); end.current?.scrollIntoView({ block: 'start' }); } }, [said]);
 
   const write = (t: string, own: boolean) => { result.text = t; result.edited = own; setText(t); setEdited(own); setCopied(''); };
-  const fromMarks = (m: number[]) => write(writeBack(question, picked, m.map((i) => asked[i])), false);
+  const fromMarks = (m: number[]) => write(writeBack(question, passages(reading.paragraphs, reading.answers), m.map((i) => asked[i])), false);
   // The visitor marks what went unanswered. Their own edits are never overwritten without asking.
   function mark(i: number) {
     const m = marks.includes(i) ? marks.filter((x) => x !== i) : [...marks, i].sort((a, b) => a - b);

@@ -10,7 +10,7 @@ Start at `/` on a freshly loaded page (the round and tally reset on reload). 136
 | 30 to 45 | **Next petition**: Low Traffic Neighbourhoods, only the sentences that differ. Press **B was sent back** | Claude disagrees, shows its sentence, and offers a switch |
 | 45 to 55 | Press **Stay with B** | You were right to stay. Claude was wrong. The deciding sentence is near the end of letter A: "Until this work is completed, the Government has no plans to commission a further review." |
 | 55 to 65 | Open **AI's record** | 143 of 153, beside about 120 for always choosing the shorter letter |
-| 65 to 90 | Open **Your letter**, press **Checks on animal rescues**, then **No, write back** | Three underlined sentences, your decision, and a reply ready to copy or open in email |
+| 65 to 90 | Open **Your letter**, press **Checks on animal rescues**, then **No, write back**, and tick the first part | Three underlined sentences, your decision, and a reply that names the part you ticked and asks for a yes, a no or a date. The line under it says every quote is word for word |
 
 After the third petition the page shows what the letters MPs sent back left out, counted over all 153.
 

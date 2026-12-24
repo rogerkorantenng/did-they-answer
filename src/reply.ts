@@ -17,6 +17,31 @@ export function parts(question: string): string[] {
   return out.filter((p) => /[\p{L}\d]/u.test(p));
 }
 
+type Sentence = { n: number; t: string };
+/** Openings that lean on the sentence before: quoted alone they would point at nothing. */
+const LEANS = /^["“‘(]?(this|these|that|those|it|its|they|their|such|however|therefore|consequently|finally|as such|also|in addition|additionally|furthermore|moreover|more broadly|in other|following this|given this|for this|once we|as mentioned|as a result|instead|similarly|but|and|so)\b/i;
+/** Leave out a bullet at the start, and a colon at the end that led to a list or link. What is left is still word for word. */
+export const trim = (t: string) => {
+  const s = flat(t).replace(/^[•·▪◦*–-]\s*/, '').replace(/[\s:;,]*[:;,][\s.]*$/, '');
+  return s.endsWith('”') && !s.includes('“') ? s.slice(0, -1) : s;
+};
+
+/** The picked sentences as passages to quote. One that leans on the sentence before it brings that one too. */
+export function passages(paragraphs: Sentence[][], picked: number[]): string[] {
+  const out: string[] = [];
+  for (const p of paragraphs) {
+    const take = p.map((s) => picked.includes(s.n));
+    for (let i = p.length - 1; i > 0; i--) if (take[i] && LEANS.test(p[i].t)) take[i - 1] = true;
+    for (let i = 0; i < p.length; i++) {
+      if (!take[i]) continue;
+      let run = p[i].t;
+      while (take[i + 1]) run += ` ${p[++i].t}`;
+      out.push(trim(run));
+    }
+  }
+  return out;
+}
+
 const quote = (t: string) => `“${flat(t)}”`;
 const list = (all: string[]) => all.map(quote).join('\n\n');
 
@@ -25,9 +50,8 @@ export function writeBack(question: string, picked: string[], unanswered: string
   const named = unanswered.length > 0 && !every;
   const many = named && unanswered.length > 1;
   const closest = picked.length ? `The closest your letter comes to an answer is this:\n\n${list(picked)}` : 'I could not find an answer to this in your letter.';
-  const missing = named ? `\n\nI cannot find anything in it that deals with ${many ? 'these parts' : 'this part'} of my question:\n\n${list(unanswered)}`
-    : picked.length ? '\n\nI do not think that answers my question.' : '';
-  return `Hello,\n\nThank you for your letter. I asked you this:\n\n${quote(question)}\n\n${closest}${missing}\n\nPlease answer ${many ? 'each of them' : 'it'} with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]`;
+  const missing = `\n\nI still need a plain answer to ${named ? `${many ? 'these parts' : 'this part'} of my question:\n\n${list(unanswered)}\n\n` : 'my question. '}`;
+  return `Hello,\n\nThank you for your letter. I asked you this:\n\n${quote(question)}\n\n${closest}${missing}Please answer ${many ? 'each of them' : 'it'} with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]`;
 }
 
 /** Each quoted passage of a reply, and whether it is still word for word in the question or the letter.

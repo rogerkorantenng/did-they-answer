@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parts, quotes, writeBack } from '../src/reply.ts';
+import { parts, passages, quotes, writeBack } from '../src/reply.ts';
 import { drafts } from '../pipeline/reply_drafts.mjs';
 
 const { examples } = JSON.parse(readFileSync(new URL('../data/saved-readings.json', import.meta.url), 'utf8'));
@@ -16,14 +16,19 @@ test('the reply quotes the question and every picked sentence, word for word', (
 test('a part is named only when the visitor marks it', () => {
   const q = 'Will you mend the lift? When will it be done? Who pays?', [one, two] = parts(q);
   assert.deepEqual(parts(q), ['Will you mend the lift?', 'When will it be done?', 'Who pays?']);
-  assert.doesNotMatch(writeBack(q, ['Maybe.']), /deals with/);
-  assert.match(writeBack(q, ['Maybe.'], [two]), /deals with this part of my question:\n\n“When will it be done\?”\n\nPlease answer it with/);
-  assert.match(writeBack(q, [], [one, two]), /could not find an answer.*\n\n.*deals with these parts[^]*Please answer each of them/);
-  assert.doesNotMatch(writeBack(q, ['Maybe.'], parts(q)), /deals with/); // all of it: no need to repeat the question
+  assert.doesNotMatch(writeBack(q, ['Maybe.']), /part of my question/);
+  assert.match(writeBack(q, ['Maybe.'], [two]), /plain answer to this part of my question:\n\n“When will it be done\?”\n\nPlease answer it with/);
+  assert.match(writeBack(q, [], [one, two]), /could not find an answer.*\n\n.*plain answer to these parts[^]*Please answer each of them/);
+  assert.doesNotMatch(writeBack(q, ['Maybe.'], parts(q)), /part of my question/); // all of it: no need to repeat the question
 });
 test('parts are the question word for word, and short forms do not split them', () => {
   assert.deepEqual(parts('Has Dr. Smith seen it? It cost £1.5m. 1. Mend it. 2. Tell me when.'), ['Has Dr. Smith seen it?', 'It cost £1.5m.', '1. Mend it.', '2. Tell me when.']);
   assert.deepEqual(parts('mend the lift'), ['mend the lift']); assert.deepEqual(parts('First line\nSecond line'), ['First line', 'Second line']);
+});
+test('a sentence that leans on the one before brings it along; loose colons and bullets go', () => {
+  const p = [[{ n: 1, t: 'We fund lifts.' }, { n: 2, t: 'This includes yours.' }, { n: 3, t: 'Bye.' }], [{ n: 4, t: '• See the list here:.' }]];
+  assert.deepEqual(passages(p, [2, 4]), ['We fund lifts. This includes yours.', 'See the list here']);
+  assert.deepEqual(passages(p, [1, 3]), ['We fund lifts.', 'Bye.']); assert.deepEqual(passages(p, []), []);
 });
 test('a changed quote is noticed', () => {
   const text = writeBack('Will you mend it?', ['We are looking at it.']), check = (t) => quotes(t, 'Will you mend it?', 'Hello. We are  looking\nat it. Bye.').map((q) => q.exact);
