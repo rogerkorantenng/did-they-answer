@@ -4,6 +4,7 @@ import json, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ELECTION = '2024-07-05'
+LEAD = 624406  # chosen by hand as a short, clear first example; everything after it follows the rule
 LINE = re.compile(r'^\s*(\d{4})\s*\|\s*([AB])\s*\|\s*(\d{1,3})\s*\|\s*([^|]*)\|\s*([^|]*)\|\s*([^|]*?)\s*$')
 
 def refs(text, side, top):
@@ -58,9 +59,11 @@ def balanced(R):
         m = min(left, key=lambda x: (abs(gap(x) - gap(r)), x['id'])); left.remove(m); out += [r['id'], m['id']]
     return out
 
-def opening_round(R):
+def opening_round(R, missed=()):
     """Short pairs of like length with mostly different wording. As many where the second reply is
-    longer as where it is not, so length gives nothing away."""
+    longer as where it is not, so length gives nothing away.
+    The model got all eight right, so its shortest miss that meets the same limits goes in fourth
+    (rule added after scoring, so that visitors meet a mistake)."""
     ok = [r for r in R if .8 <= r['secondWords'] / r['firstWords'] <= 1.25 and r['alike'] < .75 and r['firstWords'] + r['secondWords'] <= 1100]
     no = [r for r in ok if not_longer(r)]
     yes = sorted((r for r in ok if not not_longer(r)), key=lambda r: (gap(r), r['id']))[:len(no)]
@@ -70,6 +73,9 @@ def opening_round(R):
     while old or new:
         if old: out.append(old.pop(0))
         if new: out.append(new.pop(0))
+    ids = {r['id'] for r in R if .8 <= r['secondWords'] / r['firstWords'] <= 1.25 and r['alike'] < .75 and r['firstWords'] + r['secondWords'] <= 1100}
+    miss = sorted((r for r in missed if r['id'] in ids and r['id'] not in out), key=lambda r: r['firstWords'] + r['secondWords'])
+    if miss: out.insert(3, miss[0]['id'])
     return out
 
 def main():
@@ -90,7 +96,8 @@ def main():
         r = got.get(c)
         readings.append(dict(id=k['id'], sentBack=k['sentBack'], reading=r, right=bool(r and r['pick'] == k['sentBack'])))
     readings.sort(key=lambda x: x['id'])
-    rd, bal = opening_round(list(R.values())), set(balanced(list(R.values())))
+    missed = [R[x['id']] for x in readings if not x['right']]
+    rd, bal = [LEAD] + [i for i in opening_round(list(R.values()), missed) if i != LEAD], set(balanced(list(R.values())))
     def tally(rows):
         n = len(rows); k = sum(x['right'] for x in rows); s = sum(shorter(R[x['id']]) for x in rows)
         return dict(pairs=n, ai=k, aiInterval=wilson(k, n) if n else None, shorter=s, shorterInterval=wilson(s, n) if n else None)
@@ -112,7 +119,7 @@ def main():
         r = R[x['id']]
         json.dump({**r, 'sentBack': x['sentBack'], 'reading': x['reading']}, open(os.path.join(pub, 'pairs', f"{r['id']}.json"), 'w'), ensure_ascii=False)
         index.append(dict(id=r['id'], request=r['request'], year=r['firstReply'][:4], signatures=r['signatures'], department=r['department'], right=x['right'], sure=x['reading'] and x['reading']['sure'], shorter=shorter(r)))
-    json.dump(dict(round=rd, balanced=sorted(bal), pairs=index, test=test), open(os.path.join(pub, 'index.json'), 'w'), ensure_ascii=False)
+    json.dump(dict(round=rd, shownMiss=next((i for i in rd if not next(x['right'] for x in readings if x['id'] == i)), None), balanced=sorted(bal), pairs=index, test=test), open(os.path.join(pub, 'index.json'), 'w'), ensure_ascii=False)
     print(json.dumps(test, indent=1)); print('opening round', len(rd), [(i, R[i]['request'], next(x['right'] for x in readings if x['id'] == i)) for i in rd])
 
 if __name__ == '__main__': main()

@@ -93,21 +93,25 @@
   ]
  },
  "openingRound": {
-  "pairs": 8,
-  "ai": 8,
+  "pairs": 10,
+  "ai": 9,
   "aiInterval": [
-   0.676,
-   1.0
+   0.596,
+   0.982
   ],
-  "shorter": 4.0,
+  "shorter": 6.0,
   "shorterInterval": [
-   0.215,
-   0.785
+   0.313,
+   0.832
   ]
  },
  "aiOnlyRight": 28,
  "shorterOnlyRight": 5,
  "pValue": 0.0001,
- "unreadable": [],
+ "unreadable": [
+  "single-624406.txt: {\"score\": 8, \"sentences\": [1]}",
+  "single-710017.txt: {\"score\": 85, \"sentences\": [1, 2]}",
+  "single-731355.txt: {\"score\": 80, \"sentences\": [1, 2, 7]}"
+ ],
  "missing": []
 }

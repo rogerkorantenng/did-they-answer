@@ -72,14 +72,13 @@ def words(ps): return sum(len(s['t'].split()) for p in ps for s in p)
 def flat(ps): return [s for p in ps for s in p]
 
 def compare(a, b):
-    """Mark each sentence of both replies: same = its words also appear, in order, in the other reply."""
+    """Mark each sentence of both replies: same = the other reply says it word for word."""
     A, B = flat(a), flat(b)
     for X, Y in ((A, B), (B, A)):
         other = [norm(s['t']) for s in Y]; whole = ' '.join(other)
         for s in X:
             t = norm(s['t'])
-            near = max((difflib.SequenceMatcher(None, t.split(), o.split(), autojunk=False).ratio() for o in other), default=0)
-            s['same'] = bool(t) and (t in whole and len(t.split()) > 3 or near >= .9)
+            s['same'] = t in other or len(t.split()) > 3 and t in whole
 
 def fresh(ps, other):
     """Character ranges in each sentence whose words are not in the closest sentence of the other reply."""
@@ -92,7 +91,12 @@ def fresh(ps, other):
         best = max(sms, key=lambda m: sum(b.size for b in m.get_matching_blocks()), default=None)
         size = sum(b.size for b in best.get_matching_blocks() if b.size >= 4) if best else 0
         if size < .4 * len(w): s['new'] = [[0, len(s['t'])]]; continue
-        s['new'] = [[spans[j1][0], spans[j2 - 1][1]] for tag, _, _, j1, j2 in best.get_opcodes() if tag in ('insert', 'replace') and j2 > j1]
+        runs = [[j1, j2] for tag, _, _, j1, j2 in best.get_opcodes() if tag in ('insert', 'replace') and j2 > j1]
+        joined = []
+        for j1, j2 in runs:  # join runs split by one or two shared words, so marks read as phrases
+            if joined and j1 - joined[-1][1] <= 2: joined[-1][1] = j2
+            else: joined.append([j1, j2])
+        s['new'] = [[spans[j1][0], spans[j2 - 1][1]] for j1, j2 in joined if j2 - j1 > 1 or len(w[j1]) > 3 or w[j1] in ('no', 'not')]
 
 def main():
     rows, skipped, dropped = [], [], []
@@ -116,7 +120,7 @@ def main():
         compare(a, b); fresh(a, b); fresh(b, a)
         T = lambda ps: ' '.join(s['t'] for s in flat(ps)).split()
         rows.append(dict(id=int(x['id']), url=f"https://petition.parliament.uk/{x['base']}/{x['id']}", request=x['action'].strip(), background=strip(x['bg'] or ''),
-            signatures=x['n'], firstReply=(x['at'] or '')[:10], secondReply=date, department=(dept2 or dept or '').rstrip('.') or None, first=a, second=b,
+            signatures=x['n'], firstReply=(x['at'] or '')[:10], secondReply=date, department=(dept2 or dept or '').rstrip('.') or None, first=a, second=b, firstSummary=summary, secondSummary=strip(x['summary'] or '') or None,
             firstWords=words(a), secondWords=words(b), alike=round(difflib.SequenceMatcher(None, T(a), T(b), autojunk=False).ratio(), 3)))
     rows.sort(key=lambda r: r['id'])
     json.dump(rows, open(os.path.join(ROOT, 'data', 'pairs.json'), 'w'), ensure_ascii=False, indent=0)

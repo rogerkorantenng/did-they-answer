@@ -17,7 +17,7 @@
 - Claude Haiku 5.5: which letter it would send back, how sure it is, which sentences respond. Only sentence numbers come back; code looks up the words.
 
 ## Opening round (a rule, not a choice)
-MPs asked for a more direct reply; second reply 0.8 to 1.25 times the length of the first; under 75% shared wording; under 1,100 words together. All such pairs where the second reply is not longer, and the same number where it is, closest in length first, so length gives nothing away. AI misses stay in. Shortest first, taking turns between petitions answered before and after the July 2024 election.
+MPs asked for a more direct reply; second reply 0.8 to 1.25 times the length of the first; under 75% shared wording; under 1,100 words together. All such pairs where the second reply is not longer, and the same number where it is, closest in length first, so length gives nothing away. The AI got all eight right, so its shortest miss within the same limits is added, and the page says so. Petition 624406 opens the round, chosen by hand as a short, clear example. Shortest first, taking turns between petitions answered before and after the July 2024 election.
 
 ## Files and owners
 | Part | Files | Owner |
