@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import saved from '../data/saved-readings.json';
+import alone from '../data/one-letter-test.json';
+import { go } from './route';
 import './your-letter.css';
 
 type Sentence = { n: number; t: string };
@@ -11,6 +13,7 @@ type Example = (typeof saved.examples)[number];
 
 const LIMITS: Record<Field, [number, number]> = { question: [10, 600], letter: [60, 12000] };
 const count = (n: number) => n.toLocaleString('en-GB');
+const caught = alone.methods.parts['sent back'], wrongly = alone.methods.parts['let stand'];
 
 function check(field: Field, text: string): Problem | null {
   const size = text.trim().length;
@@ -40,6 +43,8 @@ export default function YourLetter() {
   const [problem, setProblem] = useState<Problem | null>(null);
   const [reading, setReading] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
+  const [live, setLive] = useState<boolean | null>(null);
+  useEffect(() => { fetch('/api/read').then((r) => r.json()).then((x) => setLive(x.live !== false), () => setLive(true)); }, []);
   const waiting = useRef<AbortController | null>(null);
   const top = useRef<HTMLHeadingElement>(null);
   const came = useRef(false);
@@ -111,16 +116,17 @@ export default function YourLetter() {
   return (
     <div class="yl">
       <h1 ref={top} tabIndex={-1}>Did your letter answer you?</h1>
-      <p class="yl-lead">Paste a question you put to a council, landlord, school or company, and the letter you got back. Claude Haiku will point to the sentences that respond to it.</p>
+      <p class="yl-lead">Paste a question you put to a council, landlord, school or company, and the letter you got back. Claude Haiku will underline the sentences closest to an answer. You decide if they are one, and leave with a reply to send.</p>
+      {live === false && <p class="yl-off" role="status">New letters are not being read right now. The three examples below still work.</p>}
 
       <div class="yl-try">
-        <p id="yl-try">Nothing to hand? Read a real petition and the Government’s reply:</p>
+        <p id="yl-try">{live === false ? 'Read a real petition and the Government’s reply:' : 'Nothing to hand? Read a real petition and the Government’s reply:'}</p>
         <div role="group" aria-labelledby="yl-try">
           {saved.examples.map((e) => <button key={e.id} type="button" class="btn-quiet" disabled={reading} onClick={() => fill(e)}>{e.label}</button>)}
         </div>
       </div>
 
-      <form onSubmit={submit} noValidate>
+      {live !== false && <form onSubmit={submit} noValidate>
         <div class="yl-pair">
           {box('question', 'What did you ask for?', 'In your own words, or copied from what you sent.', question, 7)}
           {box('letter', 'What did they write back?', 'The whole letter, with any summary at the top. Take out names and addresses first.', letter, 14)}
@@ -131,36 +137,49 @@ export default function YourLetter() {
           <p role="status" class="yl-status">{reading && 'Claude Haiku is reading the letter. This can take up to a minute.'}</p>
         </div>
         {problem && !problem.field && <p ref={told} class="yl-problem" role="alert">{problem.message}</p>}
-      </form>
+      </form>}
+      {live === false && problem && <p ref={told} class="yl-problem" role="alert">{problem.message}</p>}
 
       <div class="yl-plain">
         <p><strong>Where your letter goes.</strong> Your question and letter are sent to Anthropic’s Claude to be read. We do not store them.</p>
-        <p><strong>How far to trust it.</strong> This is untested outside UK petitions. Claude can miss an answer, or point to a sentence that is not one, so read the letter yourself before you act on it.</p>
+        <p><strong>Why you decide, and not Claude.</strong> When we asked Claude to judge one letter alone, it missed about half of the letters MPs sent back: it caught {caught.faulted} of {caught.of}. It also faulted {wrongly.faulted} of {wrongly.of} that MPs had let stand. So here it shows you the sentences and leaves the decision to you. <a href="/record" onClick={go}>See the test</a></p>
+        <p>We have only tried it on UK petitions, not on letters from councils, landlords or schools.</p>
       </div>
     </div>
   );
 }
 
-function verdict({ score, answers }: Reading, example: boolean): [string, string, boolean] {
-  if (score <= 30 || !answers.length) return ['We could not find an answer in this letter.', 'It may still be there: read it yourself.', false];
-  const where = answers.length > 1 ? 'The highlighted sentences are the ones Claude picked.' : 'The highlighted sentence is the one Claude picked.';
-  if (score < 70) return ['Claude Haiku read this as responding in part.', `The letter responds in part, or leaves you to guess. ${where}`, true];
-  return [`Claude Haiku read this as responding to ${example ? 'the petition' : 'your question'}.`, where, true];
+/** Built from the visitor's own question and the letter's own words. No AI writes any of it. */
+export function writeBack(question: string, picked: string[]) {
+  const asked = question.replace(/\s+/g, ' ').trim();
+  const closest = !picked.length ? 'I could not find an answer to this in your letter.'
+    : `The closest I could find to an answer in your letter was:\n\n${picked.map((t) => `“${t}”`).join('\n\n')}\n\nThat does not tell me what will or will not happen.`;
+  return `Thank you for your letter.\n\nI asked:\n\n“${asked}”\n\n${closest}\n\nPlease could you tell me plainly whether this will be done? If it will not, please say why. If someone else decides, please tell me who.\n\nThank you.`;
 }
 
 function Answer({ reading, question, example, back, fresh }: Result & { back: () => void; fresh: () => void }) {
-  const [title, detail, found] = verdict(reading, !!example);
-  const [on, setOn] = useState(found);
+  const picked = reading.paragraphs.flat().filter((s) => reading.answers.includes(s.n)).map((s) => s.t);
+  const [on, setOn] = useState(true);
+  const [said, setSaid] = useState<'yes' | 'no' | null>(null);
+  const [text, setText] = useState(() => writeBack(question, picked));
+  const [copied, setCopied] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
-  const picked = reading.answers.length;
-  const nth = picked > 1 ? 'sentences' : 'sentence';
+  const end = useRef<HTMLHeadingElement>(null);
+  const draft = useRef<HTMLTextAreaElement>(null);
+  const many = picked.length > 1;
 
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, []);
+  useEffect(() => { if (said) { end.current?.focus({ preventScroll: true }); end.current?.scrollIntoView({ block: 'start' }); } }, [said]);
+
+  async function copy() {
+    try { await navigator.clipboard.writeText(text); setCopied('Copied. Paste it into an email or a letter.'); }
+    catch { draft.current?.select(); setCopied('Your browser would not copy it. The text is selected, so copy it yourself.'); }
+  }
 
   return (
     <div class="yl">
-      <h1 ref={heading} tabIndex={-1}>{title}</h1>
-      <p class="yl-lead">{detail}</p>
+      <h1 ref={heading} tabIndex={-1}>{!picked.length ? 'We could not find an answer in this letter' : many ? 'Do these sentences answer the question?' : 'Does this sentence answer the question?'}</h1>
+      <p class="yl-lead">{!picked.length ? 'Claude Haiku found no sentence that responds to what was asked. One may still be there, so read the letter yourself.' : `Claude Haiku underlined the ${many ? `${picked.length} sentences` : 'sentence'} closest to an answer. It does not say whether the letter answers. That is for you to decide.`}</p>
 
       <div class="yl-result">
         <section class="yl-asked" aria-label="What you asked for">
@@ -169,30 +188,45 @@ function Answer({ reading, question, example, back, fresh }: Result & { back: ()
         </section>
 
         <section class="yl-reply" aria-label="The letter you got back">
-          {picked > 0 && (
+          {picked.length > 0 && (
             <label class="yl-switch">
               <input type="checkbox" role="switch" checked={on} onChange={(e) => setOn(e.currentTarget.checked)} />
-              <span>{found ? `Highlight the ${nth} Claude picked` : `Highlight the ${nth} that came closest`}</span>
+              <span>Underline what Claude picked</span>
             </label>
           )}
           <div class="sheet yl-sheet">
             {reading.paragraphs.map((p) => (
               <p key={p[0].n}>
-                {p.map((s) => [on && reading.answers.includes(s.n) ? <mark key={s.n}><span class="yl-heard">Highlighted: </span>{s.t}</mark> : <span key={s.n}>{s.t}</span>, ' '])}
+                {p.map((s) => [on && reading.answers.includes(s.n) ? <span key={s.n} class="yl-picked"><span class="yl-heard">Underlined: </span>{s.t}</span> : <span key={s.n}>{s.t}</span>, ' '])}
               </p>
             ))}
           </div>
-          <p class="yl-disagree"><strong>Read it differently?</strong> You may be right. Claude saw only these words, and you know what you meant.{picked > 0 && on && ' Turn the highlighter off and read the letter without it.'}</p>
           <p class="yl-hint">
             {example && <>This is the {example.reply} of two government replies to <a href={example.url}>this petition</a>. </>}
-            {reading.source === 'saved' && 'Claude Haiku read it earlier and we saved what it said. '}
-            {!example && 'This is untested outside UK petitions. We have not stored your letter.'}
+            {reading.source === 'saved' && 'Claude Haiku read it earlier and we saved what it picked. '}
+            {!example && 'We have not stored your letter.'}
           </p>
+
+          <div class="yl-decide" role="group" aria-labelledby="yl-decide">
+            <h2 id="yl-decide">Did they answer?</h2>
+            <button type="button" class="btn" aria-pressed={said === 'yes'} onClick={() => setSaid('yes')}>Yes, they did</button>
+            <button type="button" class="btn" aria-pressed={said === 'no'} onClick={() => setSaid('no')}>No, write back</button>
+          </div>
+
+          {said === 'yes' && <div class="yl-end"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
+          {said === 'no' && (
+            <div class="yl-end">
+              <h2 ref={end} tabIndex={-1}><label for="yl-draft">Your reply</label></h2>
+              <p id="yl-draft-hint">Put together from {example ? 'the petition' : 'your question'} and the letter’s own words. No AI wrote it. Change anything you like.</p>
+              <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={18} value={text} onInput={(e) => { setText(e.currentTarget.value); setCopied(''); }} />
+              <div class="yl-send"><button type="button" class="btn" onClick={copy}>Copy the reply</button><p role="status" class="yl-status">{copied}</p></div>
+            </div>
+          )}
         </section>
       </div>
 
       <div class="yl-send">
-        <button type="button" class="btn" onClick={fresh}>Read another letter</button>
+        <button type="button" class="btn-quiet" onClick={fresh}>Read another letter</button>
         <button type="button" class="btn-quiet" onClick={back}>Change this one</button>
       </div>
     </div>

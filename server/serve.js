@@ -4,7 +4,7 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { POST } from '../api/read.js';
+import { GET, POST } from '../api/read.js';
 import { LIMITS } from './reader.js';
 
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
@@ -31,7 +31,11 @@ function plain(res, status, text, extra) {
 }
 
 async function read(req, res, handler) {
-  if (req.method !== 'POST') return plain(res, 405, 'Send this address a POST request.', { allow: 'POST' });
+  if (req.method === 'GET') {
+    const answer = GET();
+    return void res.writeHead(answer.status, Object.fromEntries(answer.headers)).end(await answer.text());
+  }
+  if (req.method !== 'POST') return plain(res, 405, 'Send this address a POST request.', { allow: 'GET, POST' });
   const chunks = [];
   let size = 0;
   for await (const c of req) {

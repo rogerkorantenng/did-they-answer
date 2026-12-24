@@ -202,7 +202,8 @@ test('the server: files, page addresses, missing files and the route', async (t)
   for (const p of ['/assets/none.js', '/data/none', '/none.png', '/api/other']) assert.equal((await at(p)).status, 404, p);
   assert.equal((await at('/%2e%2e%2fpackage.json')).status, 400);
   assert.equal((await at('/', { method: 'POST' })).status, 405);
-  assert.equal((await at('/api/read')).status, 405);
+  assert.equal((await at('/api/read', { method: 'PUT' })).status, 405);
+  assert.equal(typeof (await (await at('/api/read')).json()).live, 'boolean');
   const big = await at('/api/read', { method: 'POST', headers: { 'content-type': 'application/json' }, body: 'x'.repeat(200_000) });
   assert.equal(big.status, 413);
   const e = examples[0];

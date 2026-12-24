@@ -267,8 +267,9 @@ async function record() {
   const body = flat(await page.textContent('main'));
   ok(body.includes(`just one of the two was right in ${test.aiOnlyRight + test.shorterOnlyRight} petitions, and it was the AI in ${test.aiOnlyRight} of them`), where, 'disagreements');
   ok(body.includes(`words from the petition’s title, gets ${test.titleRule}.`), where, 'title rule');
-  const count = (f) => single.scores.filter(f).length;
-  ok(body.includes(`scored higher in ${count((x) => x.second > x.first)} of the ${single.scores.length}, the same in ${count((x) => x.second === x.first)} and lower in ${count((x) => x.second < x.first)}`), where, 'single-letter test');
+  const lone = json('data/one-letter-test.json');
+  ['parts', 'whole', 'length', 'noRefusalWords'].forEach((m, i) => same(rows[5 + i].join('; '), ['sent back', 'let stand'].map((g) => { const x = lone.methods[m][g]; return `${x.faulted} of ${x.of} (${pct(x.faulted / x.of)}%, range ${pct(x.interval[0])} to ${pct(x.interval[1])}%)`; }).join('; '), where, `one letter: ${m}`));
+  ok(body.includes(`Alone, it caught ${lone.methods.parts['sent back'].faulted} of ${lone.methods.parts['sent back'].of}.`), where, 'one letter, in words');
   for (const [low, high] of [[80, 100], [65, 79], [50, 64]]) { const l = all.filter((p) => readings.get(p.id).reading.sure >= low && readings.get(p.id).reading.sure <= high); ok(body.includes(`${l.filter(right).length} of ${l.length} right when it said ${low} to ${high}`), where, `right when ${low} to ${high} sure`); }
   same((await page.$$eval('.misses a', (l) => l.map((a) => +a.getAttribute('href').split('/').pop()))).join(), all.filter((p) => !right(p)).map((p) => p.id).join(), where, 'the misses');
   noErrors(page, where);
@@ -359,8 +360,15 @@ async function keyboard() {
   await page.context().close();
 }
 
+const pretendLive = (page) => page.route('**/api/read', (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { live: true } }) : r.fallback()));
+
 async function yourLetter() {
   const page = await open(390, 800), where = '/your-letter';
+  await page.goto(`${URL_}/your-letter`); await settled(page);
+  if (!(await (await page.request.get(`${URL_}/api/read`)).json()).live) {
+    ok(await page.waitForSelector('.yl-off').catch(() => null), where, 'nothing says that new letters are not read'); ok(!(await page.$('#yl-letter')), where, 'a box to type in although new letters are not read');
+  }
+  await pretendLive(page);
   await page.goto(`${URL_}/your-letter`); await settled(page);
   const said = () => page.textContent('[role=alert]').catch(() => ''), send = () => page.click('text="Find the answer"');
   await send(); ok(/what you asked/i.test(await said()), where, 'no message when both are empty');
@@ -384,9 +392,16 @@ async function yourLetter() {
     same(flat(await page.textContent('.yl-asked p')), flat(e.question), where, `${e.label}: question`);
     const got = flat(await page.$eval('.yl-reply .sheet', (x) => { const c = x.cloneNode(true); c.querySelectorAll('.yl-heard').forEach((y) => y.remove()); return [...c.querySelectorAll('p')].map((p) => p.textContent).join(' '); }));
     same(got, flat(e.letter), where, `${e.label}: letter word for word`);
-    const found = e.reading.score > 30 && e.reading.sentences.length > 0, marks = () => page.$$eval('.yl-reply mark', (l) => l.length);
-    same(await marks(), found ? e.reading.sentences.length : 0, where, `${e.label}: sentences highlighted`);
-    if (e.reading.sentences.length) { await page.click('.yl-switch'); same(await marks(), found ? 0 : e.reading.sentences.length, where, `${e.label}: highlighter switch`); }
+    const marks = () => page.$$eval('.yl-picked', (l) => l.map((x) => x.lastChild.data));
+    const picked = await marks(); same(picked.length, e.reading.sentences.length, where, `${e.label}: sentences underlined`);
+    await page.click('.yl-switch'); same((await marks()).length, 0, where, `${e.label}: underline switch`); await page.click('.yl-switch');
+    await page.click('text="Yes, they did"'); ok(await page.isVisible('text=Then you have your answer'), where, `${e.label}: nothing after Yes`);
+    await page.click('text="No, write back"'); await page.waitForSelector('#yl-draft');
+    const draft = flat(await page.inputValue('#yl-draft'));
+    ok(draft.includes(flat(e.question)) && picked.every((t) => draft.includes(flat(t))), where, `${e.label}: the reply does not quote the question and the sentences`);
+    let rest = draft; for (const t of [e.question, ...picked]) rest = rest.replace(flat(t), '');
+    ok(!/committee|MPs|Claude/.test(rest), where, `${e.label}: the reply says more than it should`);
+    await page.fill('#yl-draft', 'My own words'); await page.click('text="Copy the reply"'); ok(await page.waitForSelector('text=/Copied|select/').catch(() => null), where, `${e.label}: nothing after Copy`);
     await noSideways(page, `${where} ${e.label}`); await readable(page, `${where} ${e.label}`);
     await shot(page, `390-letter-${e.id}`);
   }
@@ -410,10 +425,11 @@ async function failures() {
   ok((await page.$$('.found li')).length === pairs.size, where, 'petitions missing when constituencies fail');
   await page.unroute('**/data/pairs/*.json'); await page.route('**/data/pairs/*.json', async (r) => { await new Promise((d) => setTimeout(d, 1500)); await r.continue(); });
   block = false; await page.goto(`${URL_}/pair/${index.round[0]}`); ok(await page.waitForSelector('text=Opening the letters').catch(() => null), where, 'nothing said while loading'); await page.waitForSelector('.letter');
-  await page.route('**/api/read', (r) => r.abort());
+  const post = (then) => (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { live: true } }) : then(r));
+  await page.route('**/api/read', post((r) => r.abort()));
   await page.goto(`${URL_}/your-letter`); await page.fill('#yl-question', 'Please repair the broken lift'); await page.fill('#yl-letter', 'We are sorry about the lift. '.repeat(5)); await page.click('text="Find the answer"');
   ok(await page.waitForSelector('text=did not get through').catch(() => null), where, 'no message when the letter does not get through');
-  await page.unroute('**/api/read'); await page.route('**/api/read', () => {}); await page.click('text="Find the answer"'); await page.click('text=Stop');
+  await page.unroute('**/api/read'); await page.route('**/api/read', post(() => {})); await page.click('text="Find the answer"'); await page.click('text=Stop');
   ok(await page.isVisible('text="Find the answer"'), where, 'Stop does not stop');
   await page.context().close();
 }

@@ -1,4 +1,4 @@
-import single from '../data/single-scores.json';
+import alone from '../data/one-letter-test.json';
 import { num, type Index, type Listed, type Tally } from './data';
 import { go } from './route';
 
@@ -7,6 +7,16 @@ const range = (i: [number, number]) => `${pct(i[0])} to ${pct(i[1])}%`;
 
 function Row({ name, t }: { name: string; t: Tally }) {
   return <tr><th scope="row">{name}</th><td data-l="Pairs">{t.pairs}</td><td data-l="AI right"><b>{t.ai}</b> <span>({pct(t.ai / t.pairs)}%, range {range(t.aiInterval)})</span></td><td data-l="Shorter letter right"><b>{num(t.shorter)}</b> <span>({pct(t.shorter / t.pairs)}%, range {range(t.shorterInterval)})</span></td></tr>;
+}
+
+type Group = 'sent back' | 'let stand';
+const METHODS: [keyof typeof alone.methods, string][] = [
+  ['parts', 'AI, checking each part of the request'], ['whole', 'AI, one score for the whole letter'],
+  ['length', 'No AI: the letter is under 310 words'], ['noRefusalWords', 'No AI: no plain refusal, such as “will not”'],
+];
+function Faulted({ m, g, name }: { m: keyof typeof alone.methods; g: Group; name: string }) {
+  const x = alone.methods[m][g];
+  return <td data-l={name}><b>{x.faulted}</b> <span>of {x.of} ({pct(x.faulted / x.of)}%, range {range(x.interval as [number, number])})</span></td>;
 }
 
 export function groups(pairs: Listed[]) {
@@ -54,9 +64,19 @@ export function Record({ index }: { index: Index }) {
       <h2>The {wrong.length} it got wrong</h2>
       <ul class="misses">{wrong.map((p) => <li key={p.id}><a href={`/pair/${p.id}`} onClick={go}>{p.request}</a>, {p.sure} out of 100 sure</li>)}</ul>
 
+      <h2 id="alone">One letter at a time</h2>
+      <p>Most people have one letter, not two. So we ran a different test: Claude read each letter alone, and was not told that any had been sent back. We used {alone.letters['sent back']} letters MPs sent back and {alone.letters['let stand']} first replies they let stand, none of them used to design the test.</p>
+      <div class="wide"><table>
+        <thead><tr><th scope="col">How the letter was judged</th><th scope="col">Sent back by MPs, and faulted</th><th scope="col">Let stand by MPs, but faulted</th></tr></thead>
+        <tbody>{METHODS.map(([m, t]) => <tr key={m}><th scope="row">{t}</th><Faulted m={m} g="sent back" name="Sent back, and faulted" /><Faulted m={m} g="let stand" name="Let stand, but faulted" /></tr>)}</tbody>
+      </table></div>
+      <p>Side by side, Claude picked the right letter in {t.all.ai} of {t.all.pairs}. Alone, it caught {alone.methods.parts['sent back'].faulted} of {alone.methods.parts['sent back'].of}. These are different questions, so one number is not a fall from the other: in the first Claude knows that one of the two was sent back, in the second it knows nothing.</p>
+      <p>Before reading these letters we set two limits for checking each part: catch at least half of the letters sent back, and fault no more than a quarter of the rest. It missed the first by two letters. So <a href="/your-letter" onClick={go}>Your letter</a> shows sentences and gives no verdict. The single score met both limits, but we had included it only to compare, and we did not want to change the rule after seeing the result.</p>
+      <p class="small">MPs sending a letter back means they wanted a more direct answer, not that every part of it failed. Letting one stand does not prove it answered. Claude had scored the sent-back letters once before, in an earlier test.</p>
+
       <h2>What this does not show</h2>
       <ul>
-        <li>The AI knew that one of the two letters had been sent back. That is easier than judging a letter alone. In an earlier test it scored each letter by itself, not knowing there was another: the second letter scored higher in {single.secondHigher} of the {single.pairs}, the same in {single.same} and lower in {single.secondLower}.</li>
+        <li>The AI knew that one of the two letters had been sent back. Choosing between two is not the same as judging a letter alone, which we tested separately above.</li>
         <li>Claude Haiku may have met some of these pages in training. All {t.y2026.pairs} pairs from 2026, the least likely to be in it, were right, but that is a small number.</li>
         <li>In 30 petitions it got right, we checked the sentence it pointed to. All 30 were new in the second letter. 23 answered the request, 6 did so in part and 1 did not. Another Claude model did that reading, not a person.</li>
         <li>MPs may have had reasons beyond the text. A reply they did not send back is not proof that it answered.</li>

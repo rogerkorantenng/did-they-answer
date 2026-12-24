@@ -88,7 +88,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
             <p>Over all {index.test.all.pairs} petitions, the AI matched the MPs in {index.test.all.ai} and always choosing the shorter letter in about {Math.round(index.test.all.shorter)}.{id === index.shownMiss && only === undefined && ' The rule for this round brought up no AI mistakes, so we added this one for you to see.'}</p>
             {only === undefined && (at === LESSON_AT || last) && <Lesson />}
             {last
-              ? <p>{only === undefined && 'That is the whole opening round. '}<a class="btn" href="/find" onClick={go}>Find another petition</a> <a class="btn-quiet" href="/record" onClick={go}>See the AI’s full record</a>{only === undefined && <> <button class="btn-quiet" onClick={again}>Play the round again</button></>}</p>
+              ? <p>{only === undefined && 'That is the whole opening round. '}<a class="btn-quiet" href="/find" onClick={go}>Find another petition</a> <a class="btn-quiet" href="/record" onClick={go}>See the AI’s full record</a>{only === undefined && <> <button class="btn-quiet" onClick={again}>Play the round again</button></>}</p>
               : <button class="btn" onClick={next}>Next petition</button>}
           </div>}
     </article>
@@ -121,7 +121,8 @@ function Lesson() {
         <thead><tr><th scope="col">Letters that contain</th><th scope="col">Sent back</th><th scope="col">Second reply</th></tr></thead>
         <tbody>{rows.map(([t, n]) => <tr key={t}><th scope="row">{t}</th><td data-l="Sent back">{n.first}</td><td data-l="Second reply">{n.second}</td></tr>)}</tbody>
       </table>
-      <p>So when a letter reaches you, look for the sentence that says what will or will not happen. <a href="/your-letter" onClick={go}>Try it on a letter of your own</a></p>
+      <p>So when a letter reaches you, look for the sentence that says what will or will not happen. If it is not there, ask again.</p>
+      <p><a class="btn" href="/your-letter" onClick={go}>Bring your own letter</a></p>
     </section>
   );
 }

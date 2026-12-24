@@ -97,7 +97,7 @@ const ERRORS = {
   letter_short: [400, 'Paste more of the letter: at least 60 characters.'],
   letter_long: [400, 'Paste only the main part of the letter, up to 12,000 characters.'],
   too_many: [429, 'You have had several letters read in a short time. Wait ten minutes, then try again.'],
-  no_key: [503, 'New letters are not being read right now, but the three examples above still work. Choose one to see how it goes.'],
+  no_key: [503, 'New letters are not being read right now. The three examples above still work.'],
   key_rejected: [503, 'Reading new letters is not working right now. The mistake is ours, not yours. Please try another day.'],
   busy: [503, 'Claude is busy at the moment. Wait a minute, then try again.'],
   timeout: [504, 'Claude took too long to read the letter. Try again, or paste a shorter part of it.'],
@@ -220,6 +220,8 @@ async function readBody(request) {
   if (bytes.byteLength > LIMITS.bodyBytes) throw new ReadError('too_big');
   try { return JSON.parse(new TextDecoder().decode(bytes)); } catch { throw new ReadError('bad_request'); }
 }
+
+export const isLive = () => !!process.env.ANTHROPIC_API_KEY?.trim();
 
 function clientFromEnv() {
   const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
