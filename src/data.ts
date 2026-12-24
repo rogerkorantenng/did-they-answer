@@ -43,20 +43,9 @@ export function stretches(s: Sentence): { t: string; fresh: boolean }[] {
   return out;
 }
 
-export type Block = { shared: boolean; paras: Letter; words: number };
-/** Group a letter into runs of whole paragraphs that the other letter also has word for word, and the rest. */
-export function blocks(letter: Letter): Block[] {
-  const out: Block[] = [];
-  for (const p of letter) {
-    const shared = p.every((s) => s.same);
-    const words = p.reduce((n, s) => n + s.t.split(/\s+/).length, 0);
-    const last = out[out.length - 1];
-    if (last && last.shared === shared) { last.paras.push(p); last.words += words; } else out.push({ shared, paras: [p], words });
-  }
-  return out;
-}
+export const words = (l: Letter, own = false) => l.flat().reduce((n, s) => n + (own && s.same ? 0 : s.t.split(/\s+/).length), 0);
 
-/** Fold shared passages only when each letter has enough of its own left to read. */
-export const canFold = (p: Pair) => [p.first, p.second].every((l) => blocks(l).reduce((n, b) => n + (b.shared ? 0 : b.words), 0) >= 25);
+/** Show only the differing sentences when each letter has enough of its own to read and the other has something in common to hide. */
+export const canFold = (p: Pair) => [p.first, p.second].every((l) => words(l, true) >= 25) && words(p.first) - words(p.first, true) >= 25;
 
 export const find = (l: Letter, n: number) => l.flat().find((s) => s.n === n);
