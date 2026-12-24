@@ -195,7 +195,7 @@ async function sizes() {
           const letters = [...document.querySelectorAll('.letter')].map((l) => l.getBoundingClientRect());
           return { left: b.left, right: b.right, box: r.right, bottom: b.bottom, top: b.top, letter: Math.min(...letters.map((l) => l.top)), under: document.querySelector('header.top').getBoundingClientRect().bottom, size: parseFloat(getComputedStyle(h).fontSize), type: [...document.querySelectorAll('.text')].map((x) => parseFloat(getComputedStyle(x).fontSize)) };
         });
-        ok(t.left >= 0 && t.right <= w && t.right <= t.box + 1, where, `the title runs to ${Math.round(t.right)} of ${w}`);
+        ok(t.left >= 0 && t.right <= w - 16, where, `the title runs to ${Math.round(t.right)} of ${w}`);
         ok(t.top >= t.under - 1 && t.bottom <= t.letter + 8, where, `the title sits at ${Math.round(t.top)} to ${Math.round(t.bottom)}, under the bar at ${Math.round(t.under)} or over the letters at ${Math.round(t.letter)}`);
         ok(t.size >= 18, where, `the title shrinks to ${t.size}px`);
         ok(t.type[0] === t.type[1], where, `letters in ${t.type.join(' and ')}px`); ok(t.type[0] >= 14, where, `letters in ${t.type[0]}px`);

@@ -230,7 +230,7 @@ html.on-desk {
   .lesson { position: relative; inset: auto; display: block; padding: 78px var(--m) 40px; } .lesson h2 { font-size: 29px; margin-bottom: 8px; } .lesson .big b { font-size: 92px; } .lesson .lead > .big { font-size: 18px; gap: 16px; } .lesson .lead > p { font-size: 16.5px; } .lesson .pick > .btn, .lesson .pick > .btn-quiet { width: 100%; min-height: 56px; } .lesson-sheet { margin-top: 34px; padding: 26px 22px; font-size: 16px; } .lesson-sheet caption { font-size: 19px; } .lesson-sheet td b { font-size: 24px; }
   .on-desk .doubt { left: 16px; right: 16px; width: auto; top: 206px; padding: 22px 22px 26px; rotate: 1deg; } .on-desk .doubt h2 { font-size: 24px; } .on-desk .doubt blockquote { max-height: none; font-size: 17px; line-height: 1.4; }
 }
-@media (prefers-reduced-motion: reduce) { .lesson-sheet, .lesson-sheet i, .lesson .lead > p, .play .letter, .doubt, .on-desk .returned, .on-desk .slip, .on-desk .letter mark, .verdict, .verdict.live h2, .verdict.live .turn, .verdict.live .after, .verdict.live > .quiet { animation: fade .15s both !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 /* no score line on a petition opened from a link: leave its room for "How do we know?" */
 @media (max-width: 900px) { .on-desk .after:not(:has(p)) { padding-top: 34px; } }
 /* a long sentence in Claude's note still leaves its buttons on a small phone */
