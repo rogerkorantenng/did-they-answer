@@ -27,7 +27,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   const fetchPair = () => {
     setFailed(false); setPair(null);
     let live = true;
-    getPair(id).then((p) => { if (live) { setPair(p); setGuess(guesses.get(id) ?? null); setFirst(null); } }, () => live && setFailed(true));
+    getPair(id).then((p) => { if (live) { setPair(p); setGuess(only === undefined ? guesses.get(id) ?? null : null); setFirst(null); } }, () => live && setFailed(true));
     return () => { live = false; };
   };
   useEffect(fetchPair, [id]);
@@ -46,8 +46,8 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   };
   const settle = (s: Side) => {
     const listed = index.pairs.find((p) => p.id === id)!;
-    guesses.set(id, s);
-    tally = { seen: tally.seen + 1, you: tally.you + +(s === pair.sentBack), ai: tally.ai + +listed.right, shorter: tally.shorter + listed.shorter };
+    if (only === undefined) guesses.set(id, s); // a petition opened from a link stays out of the round and its score
+    if (only === undefined) tally = { seen: tally.seen + 1, you: tally.you + +(s === pair.sentBack), ai: tally.ai + +listed.right, shorter: tally.shorter + listed.shorter };
     setGuess(s); show(verdict);
   };
   const next = () => {
@@ -84,7 +84,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
       {!guess ? !first
         && <div class="bar"><span id="q">Which one was sent back?</span><div role="group" aria-labelledby="q">{SIDES.map((s) => <button key={s} class="btn" onClick={() => choose(s)}>{s} was sent back</button>)}</div></div>
         : <div class="after">
-            {tally.seen > 0 && <p>So far: you {tally.you} of {tally.seen}, the AI {tally.ai} of {tally.seen}. Always choosing the shorter letter would have got {tally.shorter}.</p>}
+            {only === undefined && tally.seen > 0 && <p>So far: you {tally.you} of {tally.seen}, the AI {tally.ai} of {tally.seen}. Always choosing the shorter letter would have got {tally.shorter}.</p>}
             <p>Over all {index.test.all.pairs} petitions, the AI matched the MPs in {index.test.all.ai} and always choosing the shorter letter in about {Math.round(index.test.all.shorter)}.{id === index.shownMiss && only === undefined && ' We added this one to the round because the AI got it wrong.'}</p>
             {only === undefined && (at === LESSON_AT || last) && <Lesson />}
             {last
@@ -111,12 +111,12 @@ function Doubt({ pair, first, settle, box }: { pair: Pair; first: Side; settle: 
 function Lesson() {
   const p = patterns, rows: [string, { first: number; second: number }][] = [
     ['“recognises”, “understands” or similar', p.understands], ['“committed to” or “commitment”', p.committed],
-    ['a sum in millions or billions', p.money], ['a plain refusal, such as “will not” or “no plans”', p.refusal],
+    ['a sum in millions or billions', p.money], ['wording such as “will not” or “no plans”', p.refusal],
   ];
   return (
     <section class="lesson">
       <h2>What the letters MPs sent back left out</h2>
-      <p>We counted some common wording in all {p.pairs} petitions. Sympathy, promises and spending are about as common in both letters. The plain no is not.</p>
+      <p>We counted some common wording in all {p.pairs} petitions. Sympathy, promises and spending are about as common in both letters. “Will not” and “no plans” are not.</p>
       <table>
         <thead><tr><th scope="col">Letters that contain</th><th scope="col">Sent back</th><th scope="col">Second reply</th></tr></thead>
         <tbody>{rows.map(([t, n]) => <tr key={t}><th scope="row">{t}</th><td data-l="Sent back">{n.first}</td><td data-l="Second reply">{n.second}</td></tr>)}</tbody>
@@ -139,7 +139,7 @@ function Verdict({ pair, guess, first, box }: { pair: Pair; guess: Side; first: 
       <h2>{right ? `Yes. MPs sent back letter ${back}.` : `MPs sent back letter ${back}, not letter ${guess}.`}</h2>
       {first && <p class="turn">{first === guess ? (right ? 'You were right to stay. Claude was wrong.' : 'You stayed, and Claude was right.') : (right ? 'You were right to switch.' : 'You were right the first time. Claude was wrong.')}</p>}
       {!key && (pair.secondSummary
-        ? <figure class="slip"><p>The summary line above letter {second}, the second reply, says:</p><blockquote>{pair.secondSummary}</blockquote><figcaption>The petition page prints this above the letter. We took it off, so neither you nor the AI saw it. We show it because we have no single new sentence from the letter to show you.</figcaption></figure>
+        ? <figure class="slip"><p>The summary line above letter {second}, the second reply, says:</p><blockquote>{pair.secondSummary}</blockquote><figcaption>The petition page prints this above the letter. Neither you nor the AI saw it before choosing. No single new sentence stood out in this letter, so we show the summary instead.</figcaption></figure>
         : <p class="slip">We have no single new sentence from letter {second} to show you.</p>)}
       {key && <figure class="slip">
         <p>Letter {second}, the second reply, says:</p>

@@ -24,7 +24,7 @@ export function Record({ index }: { index: Index }) {
   return (
     <article class="page">
       <h1>The AI picked the letter MPs sent back in {t.all.ai} of {t.all.pairs} petitions</h1>
-      <p>Claude Haiku 5.5 read both letters for each petition in a random order, once, and had to choose. We wrote the test down before any letter was read, and the pass rule before any answer was scored. The right answer is always the MPs’ own decision.</p>
+      <p>Claude Haiku 5.5 read both letters for each petition in a random order, once, and had to choose. We wrote the test down before it compared a single pair, and the pass rule before any answer was scored. The right answer is always the MPs’ own decision.</p>
       <p>Second replies are often longer, so we also scored a rule that needs no AI: always choosing the shorter letter. That gets about {Math.round(t.all.shorter)}.</p>
 
       <div class="sheet tally" role="img" aria-label={groups(index.pairs).map((g) => `${g.name}: ${g.n}`).join('. ')}>
@@ -55,12 +55,12 @@ export function Record({ index }: { index: Index }) {
       <ul class="misses">{wrong.map((p) => <li key={p.id}><a href={`/pair/${p.id}`} onClick={go}>{p.request}</a>, {p.sure} out of 100 sure</li>)}</ul>
 
       <h2>What it reads, and what it gives back</h2>
-      <p>Claude gets the petition and both letters, with every sentence numbered, and is told that one of the two was sent back. It returns a letter, a number for how sure it is, and the sentences it relied on. Our code looks up the words, so every quote on this site is exactly what the Government wrote.</p>
-      <p>We checked the sentence it pointed to in 30 petitions. All 30 were new in the second letter. Read by a second Claude model, 23 answered the request in full and 6 in part.</p>
+      <p>Claude gets the petition and both letters, with every sentence numbered, and is told that one of the two was sent back. It returns a letter, a number for how sure it is, and the sentences it relied on. Our code looks up the words, so every quote on this site is in the Government’s own words. Only web addresses are taken out.</p>
+      <p>We checked the sentence it pointed to in 30 petitions. All 30 were new in the second letter. A second Claude model read them: 23 answered the request in full, 6 in part and 1 did not.</p>
 
       <h2>Where the letters come from</h2>
       <p>Petitions with 10,000 signatures get a written reply from the Government. The Petitions Committee, a group of MPs from different parties, can ask for a better one. We found 161 petitions since 2020 where the page shows a second reply after the first. We left out 8: in 6 both letters have the same main text, and in 2 the page gives a different reason or none.</p>
-      <p>Both letters lose the same things: the one-line summary, the notice about the second reply, the department’s sign-off and web addresses. The summary line sometimes answers the request by itself, so you can open it once you have chosen. The opening round starts with a short, clear example we picked by hand. The rest follow a rule: under 1,100 words together, similar in length, mostly different wording, and as many where the second letter is longer as where it is not. The AI got all of those right, so we added its shortest mistake of the same kind, in second place, for visitors to see.</p>
+      <p>Both letters lose the same things: the one-line summary, the notice about the second reply, the department’s sign-off and web addresses. The summary line sometimes answers the request by itself, so you can open it once you have chosen. The opening round starts with a short, clear example we picked by hand. The rest follow a rule: under 1,100 words together, similar in length, mostly different wording, as many where the second letter is longer as where it is not, and letter A sent back as often as letter B over the round. The AI got all of those right, so we added its shortest mistake of the same kind, in second place, for visitors to see.</p>
     </article>
   );
 }

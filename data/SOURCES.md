@@ -17,7 +17,7 @@ Contains public sector information licensed under the Open Government Licence v3
 | `single-scores.json` | an earlier test: Haiku's score for each letter read alone | `pipeline/single_scores.py` |
 | `one-letter/`, `one-letter-test.json` | the one-letter test: which letter was which, everything Haiku wrote on the design and test letters, and the scores | `pipeline/one_letter_build.py`, Haiku helpers in Claude Code, `pipeline/one_letter_result.py` |
 | `patterns.json` | how many first and second replies contain some common wording | `pipeline/patterns.py` |
-| `sentence-check.json` | 30 chosen sentences, each judged by a second Claude model | by hand from the seeded sample |
+| `sentence-check.json` | 30 chosen sentences, each judged by a second Claude model | Claude Opus 5.6, on the sample drawn by seed 30 |
 | `../public/data/seats.json` | the five most signed of these petitions in each constituency | `pipeline/constituencies.py` |
 
 **Fonts:** Sofia Sans, Sofia Sans Extra Condensed and Gelasio, SIL Open Font License 1.1.

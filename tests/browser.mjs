@@ -266,6 +266,8 @@ async function record() {
   const body = flat(await page.textContent('main'));
   ok(body.includes(`just one of the two was right in ${test.aiOnlyRight + test.shorterOnlyRight} petitions, and it was the AI in ${test.aiOnlyRight} of them`), where, 'disagreements');
   ok(body.includes(`words from the petition’s title, gets ${test.titleRule}.`), where, 'title rule');
+  const judged = (v) => json('data/sentence-check.json').items.filter((x) => x.answers === v).length;
+  ok(body.includes(`${judged('yes')} answered the request in full, ${judged('in part')} in part and ${judged('no')} did not`), where, 'the sentence check');
   for (const [low, high] of [[80, 100], [65, 79], [50, 64]]) { const l = all.filter((p) => readings.get(p.id).reading.sure >= low && readings.get(p.id).reading.sure <= high); ok(body.includes(`${l.filter(right).length} of ${l.length} right when it said ${low} to ${high}`), where, `right when ${low} to ${high} sure`); }
   same((await page.$$eval('.misses a', (l) => l.map((a) => +a.getAttribute('href').split('/').pop()))).join(), all.filter((p) => !right(p)).map((p) => p.id).join(), where, 'the misses');
   noErrors(page, where);
@@ -408,6 +410,35 @@ async function yourLetter() {
   await page.context().close();
 }
 
+/** Back, Forward and links lose nothing, and a petition opened from a link stays out of the round. */
+async function goingBack() {
+  const page = await open(1360, 850), where = 'going back';
+  await page.goto(`${URL_}/pair/${index.round[1]}`); await settled(page); await answer(page);
+  ok(!/So far/.test(await page.textContent('.after')), where, 'a single petition shows the round’s score');
+  await page.click('nav a:text-is("Play")'); await page.waitForSelector('.bar'); await answer(page);
+  ok(/of 1, the AI/.test(await page.textContent('.after')), where, 'a petition opened from a link counts in the round');
+  await page.click('text=Next petition'); await page.waitForFunction((r) => document.querySelector('h1')?.textContent === r, pairs.get(index.round[1]).request);
+  ok(await page.$('.bar'), where, 'a petition opened from a link is already answered in the round');
+  await page.click('nav a:text-is("Your letter")'); await page.waitForSelector('.yl');
+  if (await page.waitForSelector('.yl-off', { timeout: 1500 }).catch(() => null)) {
+    await page.click(`button:text-is("${saved[0].label}")`); await page.waitForSelector('.yl-result');
+    ok(!(await page.$('text="Change this one"')), where, 'offers to change an example when nothing can be typed');
+  }
+  await pretendLive(page); await page.goto(`${URL_}/find`); await settled(page);
+  await page.click('nav a:text-is("Your letter")'); await page.waitForSelector('#yl-letter');
+  await page.fill('#yl-question', saved[1].question); await page.fill('#yl-letter', saved[1].letter); await page.click('text="Find the answer"');
+  await page.waitForSelector('.yl-result'); await page.click('text="No, write back"'); await page.fill('#yl-draft', 'My edited reply');
+  await page.goBack(); await page.waitForSelector('#yl-letter'); same(await page.inputValue('#yl-letter'), saved[1].letter, where, 'letter after Back');
+  await page.goForward(); await page.waitForSelector('#yl-draft').catch(() => 0); same(await page.inputValue('#yl-draft').catch(() => null), 'My edited reply', where, 'edited reply after Forward');
+  await page.click('nav a:text-is("Find")'); await page.waitForSelector('.found'); await page.goBack(); await page.waitForSelector('#yl-draft').catch(() => 0);
+  same(await page.inputValue('#yl-draft').catch(() => null), 'My edited reply', where, 'edited reply after visiting another page');
+  await page.reload(); await page.waitForSelector('#yl-letter'); same(await page.inputValue('#yl-letter'), '', where, 'the letter is kept after a reload');
+  await page.fill('#yl-question', saved[1].question); await page.fill('#yl-letter', saved[1].letter); await page.click('text="Find the answer"'); await page.waitForSelector('.yl-result');
+  await page.click('text="Change this one"'); await page.waitForSelector('#yl-letter'); same(new URL(page.url()).pathname, '/your-letter', where, 'Change this one after a reload');
+  noErrors(page, where);
+  await page.context().close();
+}
+
 async function failures() {
   const page = await open(390, 800), where = 'failure';
   let block = true;
@@ -433,7 +464,7 @@ async function failures() {
 }
 
 const started = Date.now();
-for (const [name, run] of Object.entries({ round1360: () => round(1360, 850), round390: () => round(390, 800), everyPair, moving, findPage, record, looks, keyboard, yourLetter, failures })) {
+for (const [name, run] of Object.entries({ round1360: () => round(1360, 850), round390: () => round(390, 800), everyPair, moving, findPage, record, looks, keyboard, yourLetter, goingBack, failures })) {
   if (process.env.ONLY && !process.env.ONLY.split(',').includes(name)) continue;
   console.log(name);
   try { await run(); } catch (e) { ok(false, name, `stopped: ${String(e).split('\n').slice(0, 3).join(' ')}`); }

@@ -4,7 +4,7 @@ When 10,000 people sign a UK petition, the Government writes back. Sometimes a c
 
 This site shows you both letters for a real petition. You pick the one MPs sent back. Then you see their ruling, what an AI picked, and the words the second letter adds.
 
-Then bring a letter of your own, from a council, landlord, school or company, with the question you asked. The AI underlines the sentences closest to an answer, and you decide whether they answered. If not, you leave with a short reply to edit and send. Nothing you paste is stored.
+Then bring a letter of your own, from a council, landlord, school or company, with the question you asked. The AI underlines the sentences closest to an answer, and you decide whether they answered. If not, you leave with a short reply to edit and send. Your text goes to Anthropic's Claude to be read, and we do not store it.
 
 ## Run it
 
@@ -31,7 +31,7 @@ It returns only letters, scores and sentence numbers. Code looks the words up, s
 
 ## How well it does
 
-The test was written before any reading, and the pass rule before any scoring: `docs/pair-test.md`. The right answer is the MPs' own decision.
+The test was written before Haiku compared a single pair, and the pass rule before any scoring: `docs/pair-test.md`. The right answer is the MPs' own decision.
 
 | | Pairs | AI right | Always pick the shorter letter |
 |---|---|---|---|

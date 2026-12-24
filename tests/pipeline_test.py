@@ -52,5 +52,10 @@ class Numbers(unittest.TestCase):
         R = load('pairs.json'); D = {r['id']: r for r in R}
         ids = s.balanced(R); self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(sum(s.not_longer(D[i]) for i in ids) * 2, len(ids))
-        rd = s.opening_round(R); self.assertEqual(sum(s.not_longer(D[i]) for i in rd) * 2, len(rd))
+        X = load('readings.json'); side = {x['id']: x['sentBack'] for x in X}
+        rd = s.opening_round(R, side, [D[x['id']] for x in X if not x['right']])
+        self.assertEqual(rd, json.load(open(os.path.join(ROOT, 'public', 'data', 'index.json')))['round'])
+        self.assertEqual((len(rd), len(set(rd)), rd[0]), (10, 10, s.LEAD))
+        self.assertEqual(sum(side[i] == 'A' for i in rd), 5)  # always pressing one button gets half
+        self.assertEqual(sum(s.not_longer(D[i]) for i in rd[2:]) * 2, len(rd) - 2)  # and so does going by length
 if __name__ == '__main__': unittest.main()
