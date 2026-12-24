@@ -169,6 +169,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   const asked = parts(question);
   const [marks, setMarks] = useState(result.marks);
   const [edited, setEdited] = useState(result.edited);
+  const ready = marks.length > 0 || edited; // nothing is written until the visitor has said what went unanswered
   const checked = quotes(text, question, reading.paragraphs.flat().map((s) => s.t).join(' ')), changed = checked.filter((q) => !q.exact);
   const [copied, setCopied] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
@@ -233,11 +234,13 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
           {said === 'yes' && <div class="yl-end"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
           {said === 'no' && (
             <div class="yl-end yl-post">
-              <h2 ref={end} tabIndex={-1}>Which part did they not answer?</h2>
+              <h2 ref={end} tabIndex={-1}>Which part is still unanswered?</h2>
               <fieldset class="yl-parts">
-                <legend>Mark each part of the question that nothing in the letter deals with.</legend>
+                <legend>Tick each part of the question you still need an answer to.</legend>
                 {asked.map((p, i) => <label key={i}><input type="checkbox" checked={marks.includes(i)} onChange={() => mark(i)} /> <span>{p}</span></label>)}
               </fieldset>
+              <p role="status" class="yl-ask">{ready ? 'Your reply is below.' : 'Tick at least one part, and your reply is written here.'}</p>
+              {ready && <>
               <h2><label for="yl-draft">Your reply, ready to send</label></h2>
               <p id="yl-draft-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a yes, a no or a date. Change anything you like.</p>
               {edited && <p class="yl-redo"><button type="button" class="link" onClick={() => fromMarks(marks)}>Write it again from my marks</button> This replaces your changes.</p>}
@@ -248,6 +251,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
                 <a class="btn-quiet" href={`mailto:?subject=${encodeURIComponent('Your letter did not answer my question')}&body=${encodeURIComponent(text)}`}>Open it in email</a>
                 <p role="status" class="yl-status">{copied}</p>
               </div>
+              </>}
             </div>
           )}
         </section>

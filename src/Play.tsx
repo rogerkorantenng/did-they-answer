@@ -244,8 +244,8 @@ function Sheet({ pair, side, told, live, front, press, aim, foot }: { pair: Pair
     const measure = () => {
       if (box.scrollHeight <= box.clientHeight + 1) return Infinity;
       const floor = box.getBoundingClientRect().top + (box.clientHeight - 44) * (box.getBoundingClientRect().height / box.offsetHeight);
-      const over = [...box.querySelectorAll<HTMLElement>('[data-n]')].find((s) => s.getBoundingClientRect().bottom > floor);
-      return over ? Number(over.dataset.n) : Infinity;
+      const all = [...box.querySelectorAll<HTMLElement>('[data-n]')], over = all.findIndex((s) => s.getBoundingClientRect().bottom > floor);
+      return over < 0 ? Infinity : Number(all[Math.max(over, 1)]?.dataset.n ?? Infinity); // the first sentence always shows, however long
     };
     const f = () => setCut(measure());
     desk.addEventListener('fitted', f); return () => desk.removeEventListener('fitted', f);

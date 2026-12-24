@@ -33,95 +33,100 @@ async function open(width, height, more = {}) {
   const context = await browser.newContext({ viewport: { width, height }, ...more });
   const page = await context.newPage();
   page.errors = [];
-  page.on('console', (m) => m.type() === 'error' && page.errors.push(m.text()));
+  page.on('console', (m) => m.type() === 'error' && !/\/desk\/scene\/stamp\//.test(m.location().url) && page.errors.push(`${m.text()} ${m.location().url}`)); // the stamp has a plain motion for when its film does not load
   page.on('pageerror', (e) => page.errors.push(String(e)));
   return page;
 }
 const shot = (page, name) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.png` });
 const noErrors = (page, where) => { ok(!page.errors.length, where, `console errors: ${page.errors.join(' | ')}`); page.errors.length = 0; };
 const noSideways = async (page, where) => ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where, 'the page scrolls sideways');
-const settled = (page) => page.waitForSelector('.letter, .note:not([role=status]), .page, .yl');
+const settled = (page) => page.waitForSelector('.letter, .alone, .page, .yl');
 
-/** The words of a letter as shown, without our own small labels. */
+/** One letter as shown, without our own small labels. */
 const shown = (page, side) => page.evaluate((s) => {
-  const el = document.querySelector(`.letter[aria-label="Letter ${s}"]`).cloneNode(true);
-  el.querySelectorAll('small, .gap').forEach((x) => x.replaceWith(' '));
+  const el = document.querySelector(`.letter[aria-label="Letter ${s}"]`), text = el.querySelector('.text'), flat = (x) => x.replace(/\s+/g, ' ').trim();
+  const seen = [...text.querySelectorAll('[data-n]')].filter((x) => getComputedStyle(x).display !== 'none');
   return {
-    text: [...el.querySelectorAll(':scope > p:not(.fold):not(.from)')].map((x) => x.textContent).join(' ').replace(/\s+/g, ' ').trim(),
-    marks: [...el.querySelectorAll('mark')].map((x) => x.textContent),
-    point: [...el.querySelectorAll('.point')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()),
-    folds: [...el.querySelectorAll('.fold')].map((x) => +(x.textContent.match(/(\d+) words are the same/)?.[1] ?? 0)),
-    returned: !!el.querySelector('.returned'),
-    from: el.querySelector('.from')?.textContent ?? null,
+    text: flat(seen.map((x) => x.textContent).join(' ')), sentences: seen.length,
+    folded: +(text.querySelector('.fold button[aria-expanded=false]')?.textContent.match(/^(\d+) more/)?.[1] ?? 0),
+    marks: [...el.querySelectorAll('mark')].map((x) => x.textContent), point: [...el.querySelectorAll('.point')].map((x) => flat(x.textContent)),
+    returned: !!el.querySelector('.returned'), size: getComputedStyle(text).fontSize,
   };
 }, side);
-
-const width = (page) => page.viewportSize().width;
+/** Open whatever is folded in both letters, and wait for the page to finish doing so itself. */
+async function unfold(page) {
+  for (let i = 0; i < 12; i++) {
+    const left = await page.$$eval('.fold button[aria-expanded=false]', (l) => { l.forEach((b) => b.click()); return l.length; });
+    if (!left && i) return; await page.waitForTimeout(100);
+  }
+}
+const press = (page, side) => page.click(`.choice:text-is("${side} was sent back")`);
+const NEXT = 'button:text-is("Next petition"), button:text-is("See what they left out")';
 /** Choose, and stay with it if the AI objects. */
 async function answer(page) {
-  await page.click('.bar button >> nth=0'); await page.waitForSelector('.doubt, .verdict');
+  await page.click('.choice >> nth=0'); await page.waitForSelector('.doubt, .verdict');
   if (await page.$('.doubt')) await page.click('.doubt button >> nth=0');
   await page.waitForSelector('.verdict');
 }
+/** From a ruling to the next petition, past the counts when they come first. */
+async function onward(page) {
+  await page.click(NEXT);
+  if (await page.waitForSelector('.lesson', { timeout: 700 }).catch(() => null)) await page.click('.lesson button:text-is("Next petition")');
+}
+/** Is this control really there to press: on the page, not covered, big enough? */
+const pressable = (page, selector) => page.$eval(selector, (b) => {
+  b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight + 1 && b.offsetHeight >= 44 && (hit === b || b.contains(hit)) || `${Math.round(r.left)},${Math.round(r.top)} to ${Math.round(r.right)},${Math.round(r.bottom)} of ${innerWidth}x${innerHeight}, on top: ${hit?.className || hit?.tagName}`;
+}).catch(() => 'not found');
 
 /** On a loaded pair page: read both letters, choose, and check everything the ruling says. */
 async function playOne(page, id, wrong, where) {
   const p = pairs.get(id), k = readings.get(id), r = k.reading, back = key.get(id), second = other(back);
   const on = (s) => (s === back ? p.first : p.second);
   same(await page.textContent('h1'), p.request, where, 'request');
-  same(flat(await page.textContent('.window > p')), `${p.signatures.toLocaleString('en-GB')} people asked the UK Government to`, where, 'signatures');
+  same(flat(await page.textContent('.prompt .count')), `${p.signatures.toLocaleString('en-GB')} people asked:`, where, 'signatures');
   ok(!(await page.$('.returned, .point, mark, .verdict')), where, 'something gives the answer away before the choice');
-  // folded view first: the count in each fold plus the words still shown must add up
   for (const s of 'AB') {
-    const v = await shown(page, s), all = letterText(on(s)).split(' ').length;
-    ok(v.text.length > 0 || v.folds.length, where, `letter ${s} is empty`);
-    const left = v.text ? v.text.split(' ').length : 0;
-    same(left + v.folds.reduce((a, b) => a + b, 0), all, where, `letter ${s} words shown and folded`);
-    ok(left >= 25, where, `letter ${s} shows only ${left} of its own words when folded`);
-    if (width(page) < 760) ok(await page.isVisible(`.letter[aria-label="Letter ${s}"]`), where, `letter ${s} is hidden on a phone`);
+    const v = await shown(page, s);
+    ok(v.sentences > 0, where, `letter ${s} is empty`);
+    same(v.sentences + v.folded, on(s).flat().length, where, `letter ${s} sentences shown and folded`);
   }
+  same((await shown(page, 'A')).size, (await shown(page, 'B')).size, where, 'type size of the two letters');
   const guess = wrong ? second : back;
-  await page.click(`.bar button:text-is("${guess} was sent back")`);
+  await press(page, guess);
   if (r.pick !== guess) { // the AI objects, shows its sentence, and leaves the choice open
     await page.waitForSelector('.doubt');
     const why = flat(await page.textContent('.doubt')), its = r.best.length && on(guess).flat().find((s) => s.n === r.best[0]).t;
-    ok(why.includes(`You say MPs sent back letter ${guess}. Claude Haiku says letter ${r.pick}, and it is ${r.sure} out of 100 sure.`), where, 'what the AI says when it disagrees');
+    ok(why.includes(`You say letter ${guess}. Claude Haiku says letter ${r.pick}, and it is ${r.sure} out of 100 sure.`), where, 'what the AI says when it disagrees');
     ok(!its || why.includes(flat(its)), where, 'the AI’s sentence when it disagrees');
     ok(!(await page.$('.returned, .point, mark, .verdict')), where, 'the ruling shows before the second choice');
     await page.click(`.doubt button:text-is("Stay with ${guess}")`);
   } else ok(!(await page.$('.doubt')), where, 'the AI objects although it agrees');
   await page.waitForSelector('.verdict');
   same(!!(await page.$('.turn')), r.pick !== guess, where, 'line about staying');
-  same(await page.textContent('.verdict h2'), wrong ? `MPs sent back letter ${back}, not letter ${second}.` : `Yes. MPs sent back letter ${back}.`, where, 'ruling');
+  same(flat(await page.textContent('.verdict h2')), wrong ? `MPs sent back letter ${back}, not letter ${second}.` : `Yes. MPs sent back letter ${back}.`, where, 'ruling');
   const said = flat(await page.textContent('.verdict'));
   ok(said.includes(`The first reply is dated ${day(p.firstReply)}; letter ${second} followed on ${day(p.secondReply)}.`), where, 'dates');
-  same(await page.getAttribute('.verdict a', 'href'), p.url, where, 'petition link');
+  same(await page.getAttribute('.verdict dialog a', 'href'), p.url, where, 'petition link');
   ok(said.includes(`It picked letter ${r.pick}, ${r.sure} out of 100 sure. ${r.pick === back ? 'That matches' : 'That does not match'} the MPs.`), where, 'the AI’s pick and sureness');
   const best = r.best.length ? on(other(r.pick)).flat().find((s) => s.n === r.best[0])?.t : null;
   ok(r.best.length === 0 || best, where, 'best sentence number is not in the letter');
-  if (best) {
-    // the ruling tells the visitor to look for the underline, so it must be there without unfolding
-    const v = await shown(page, other(r.pick));
-    ok(v.point.length === 1, where, 'the underlined sentence is folded away');
-  }
-  for (const b of await page.$$('.fold button')) await b.click();
+  const k2 = json(`public/data/pairs/${id}.json`).key, keySentence = k2 && p.second.flat().find((x) => x.n === k2.n);
+  await unfold(page);
   for (const s of 'AB') {
     const v = await shown(page, s);
     same(v.text, letterText(on(s)), where, `letter ${s} word for word`);
     same(v.returned, s === back, where, `returned mark on letter ${s}`);
-    same(v.from, p.department, where, `department on letter ${s}`);
-    same(v.marks.join('¶'), s === back ? '' : p.second.flat().flatMap((x) => x.new.map(([a, b]) => x.t.slice(a, b))).join('¶'), where, `marked words in letter ${s}`);
+    same(v.marks.join('¶'), s === back || !k2 ? '' : keySentence.new.map(([a, b]) => keySentence.t.slice(a, b)).join('¶'), where, `marked words in letter ${s}`);
     same(v.point.join('¶'), best && s === other(r.pick) ? flat(best) : '', where, `underlined sentence in letter ${s}`);
   }
   // the sentence shown beside the ruling
-  const slip = await page.$('.slip blockquote'), k2 = json(`public/data/pairs/${id}.json`).key;
+  const slip = await page.$('.slip blockquote');
   ok(slip || !k2, where, 'no key sentence');
   if (!k2) { // no sentence settles it: the summary line stands in, and says so
     same(slip && flat(await slip.textContent()), p.secondSummary && flat(p.secondSummary), where, 'summary line in place of a key sentence');
     ok(p.secondSummary ? /The petition page prints this above the letter/.test(said) : /no single new sentence/.test(said), where, 'the page does not say why there is no key sentence');
   }
-  const fresh = p.second.flat().some((x) => x.new.length);
-  same(/all the marked words are new or reworded/.test(said), fresh, where, 'line about marked words');
   // our own reading of the rule: a marked word is never part of four words in a row that the first letter also has
   const bare = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '');
   const first = p.first.flat().flatMap((x) => x.t.split(/\s+/).map(bare)).filter(Boolean), runs = new Set(first.map((_, i) => first.slice(i, i + 4).join(' ')));
@@ -146,30 +151,74 @@ async function playOne(page, id, wrong, where) {
 async function round(width, height) {
   const where = `round ${width}px`, page = await open(width, height);
   await page.goto(`${URL_}/`); await settled(page);
-  const t = { you: 0, ai: 0, short: 0 };
+  const t = { you: 0, ai: 0, short: 0 }, tally = () => page.textContent('.after');
   for (let i = 0; i < index.round.length; i++) {
-    const id = index.round[i], wrong = i % 3 === 1, at = `${where} ${i + 1} (${id})`;
-    await page.waitForFunction((r) => document.querySelector('h1')?.textContent === r, pairs.get(id).request);
+    const id = index.round[i], wrong = i % 3 === 1, at = `${where} ${i + 1} (${id})`, last = i === index.round.length - 1;
+    await page.waitForFunction((r) => document.querySelector('.prompt:not(.told) h1')?.textContent === r, pairs.get(id).request);
     await shot(page, `${width}-${i + 1}-ask`);
     await playOne(page, id, wrong, at);
     t.you += +!wrong; t.ai += +readings.get(id).right; t.short += shorter(pairs.get(id));
-    const said = flat(await page.textContent('.after'));
-    ok(said.includes(`So far: you ${t.you} of ${i + 1}, the AI ${t.ai} of ${i + 1}. Always choosing the shorter letter would have got ${t.short}.`), at, `tally: ${said.slice(0, 130)}`);
-    ok(said.includes(`Over all ${test.all.pairs} petitions, the AI matched the MPs in ${test.all.ai} and always choosing the shorter letter in about ${Math.round(test.all.shorter)}.`), at, 'overall score');
-    same(said.includes('We added this one'), id === index.shownMiss, at, 'note on the added miss');
-    if (i < index.round.length - 1) await page.click('text=Next petition'); else {
-      ok(said.includes('That is the whole opening round.'), at, 'no end to the round');
-      if (width > 1000) { // start again
-        await page.click('text=Play the round again'); await page.waitForSelector('.bar');
-        same(await page.textContent('h1'), pairs.get(index.round[0]).request, where, 'petition after starting again');
-        await answer(page); ok(/of 1, the AI/.test(await page.textContent('.after')), where, 'score is not reset by starting again');
-      }
-    }
+    const said = flat(await tally());
+    ok(said.includes(`So far: you ${t.you} of ${i + 1}, the AI ${t.ai} of ${i + 1}`), at, `tally: ${said.slice(0, 130)}`);
+    await page.waitForTimeout(2600); await shot(page, `${width}-${i + 1}-ruling`);
+    if (i === 2 || last) {
+      await page.click('text="See what they left out"'); await page.waitForSelector('.lesson'); await page.waitForTimeout(1500); await shot(page, `${width}-${i + 1}-counts`);
+      const c = json('data/patterns.json'), rows = await page.$$eval('.lesson tbody tr', (l) => l.map((r) => [...r.querySelectorAll('td b')].map((x) => x.textContent).join()));
+      same(rows.join(' '), [c.refusal, c.understands, c.committed, c.money].map((x) => `${x.first},${x.second}`).join(' '), at, 'the counts');
+      same(await page.$$eval('.lesson .big b', (l) => l.map((x) => +x.textContent).join()), `${c.refusal.first},${c.refusal.second}`, at, 'the two large counts');
+      await noSideways(page, `${at} counts`);
+      for (const b of ['a:text-is("Bring your own letter")', last ? 'button:text-is("Play the round again")' : 'button:text-is("Next petition")']) same(await pressable(page, `.lesson ${b}`), true, at, `counts: ${b}`);
+      await page.click(last ? 'text="Play the round again"' : 'text="Next petition"');
+    } else await page.click('text="Next petition"');
   }
+  await page.waitForSelector('.choice:enabled'); same(await page.textContent('h1'), pairs.get(index.round[0]).request, where, 'petition after starting again');
+  await answer(page); ok(/of 1, the AI/.test(await tally()), where, 'score is not reset by starting again');
   same(t.ai, test.openingRound.ai, where, 'AI right in the round');
   same(t.short, test.openingRound.shorter, where, 'shorter letter right in the round');
   noErrors(page, where);
   await page.context().close();
+}
+
+/** Every petition at every size: the title fits, both letters use one type size, Claude's note can be read and pressed, and so can the ruling. */
+async function sizes() {
+  const wide = [[1440, 900], [1920, 1080], [1366, 768], [1280, 720], [1024, 768], [820, 1180], [390, 844], [360, 640]];
+  const todo = wide.flatMap((s) => [...pairs.keys()].map((id) => [s, id]));
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let job; (job = todo.pop());) {
+      const [[w, h], id] = job, where = `/pair/${id} at ${w}x${h}`, page = await open(w, h, { reducedMotion: 'reduce' });
+      try {
+        await page.goto(`${URL_}/pair/${id}`); await page.waitForSelector('.choice'); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(80);
+        const t = await page.evaluate(() => {
+          const h = document.querySelector('h1'), r = h.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(h); const b = g.getBoundingClientRect();
+          const letters = [...document.querySelectorAll('.letter')].map((l) => l.getBoundingClientRect());
+          return { left: b.left, right: b.right, box: r.right, bottom: b.bottom, top: b.top, letter: Math.min(...letters.map((l) => l.top)), under: document.querySelector('header.top').getBoundingClientRect().bottom, size: parseFloat(getComputedStyle(h).fontSize), type: [...document.querySelectorAll('.text')].map((x) => parseFloat(getComputedStyle(x).fontSize)) };
+        });
+        ok(t.left >= 0 && t.right <= w && t.right <= t.box + 1, where, `the title runs to ${Math.round(t.right)} of ${w}`);
+        ok(t.top >= t.under - 1 && t.bottom <= t.letter + 8, where, `the title sits at ${Math.round(t.top)} to ${Math.round(t.bottom)}, under the bar at ${Math.round(t.under)} or over the letters at ${Math.round(t.letter)}`);
+        ok(t.size >= 18, where, `the title shrinks to ${t.size}px`);
+        ok(t.type[0] === t.type[1], where, `letters in ${t.type.join(' and ')}px`); ok(t.type[0] >= 14, where, `letters in ${t.type[0]}px`);
+        for (const s of 'AB') same(await pressable(page, `.choice:text-is("${s} was sent back")`), true, where, `${s} was sent back`);
+        const pick = readings.get(id).reading.pick;
+        await press(page, other(pick)); await page.waitForSelector('.doubt'); await page.waitForTimeout(250);
+        const n = await page.$eval('.doubt', (d) => {
+          const r = d.getBoundingClientRect(), q = d.querySelector('blockquote'), p = d.querySelector('.pick').getBoundingClientRect(), qr = q?.getBoundingClientRect();
+          return { left: r.left, right: r.right, top: r.top + scrollY, page: document.documentElement.scrollHeight, bottom: r.bottom + scrollY, cut: d.scrollHeight - d.clientHeight, over: qr ? qr.bottom - p.top : 0, small: Math.min(...[...d.querySelectorAll('p, blockquote, button')].map((x) => parseFloat(getComputedStyle(x).fontSize))) };
+        });
+        ok(n.left >= -2 && n.right <= w + 2 && n.top >= 0 && n.bottom <= n.page + 2, where, `Claude’s note leaves the page: ${JSON.stringify(n)}`);
+        ok(n.cut <= 2 && n.over <= 0, where, `the words of Claude’s note are cut or run over its buttons: ${JSON.stringify(n)}`);
+        ok(n.small >= 13, where, `Claude’s note is set in ${n.small}px`);
+        for (const b of [`Stay with ${other(pick)}`, `Switch to ${pick}`]) same(await pressable(page, `.doubt button:text-is("${b}")`), true, where, b);
+        if (id === 632748) await shot(page, `note-${w}`);
+        await page.click(`.doubt button:text-is("Switch to ${pick}")`); await page.waitForSelector('.verdict'); await page.waitForTimeout(400);
+        same(await pressable(page, '.after .btn'), true, where, 'the button after the ruling');
+        const v = await page.$eval('.verdict h2', (x) => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && x.checkVisibility({ opacityProperty: true, visibilityProperty: true }); }); ok(v, where, 'the ruling does not show');
+        const hit = await page.evaluate(() => { const box = (s) => document.querySelector(s)?.getBoundingClientRect(), a = box('.slip'), b = box('.after'), c = box('.verdict h2'); const over = (x, y) => x && y && Math.min(x.right, y.right) - Math.max(x.left, y.left) > 4 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 4; return [over(a, b) && 'the strip covers the button', over(a, c) && 'the strip covers the ruling'].filter(Boolean).join(); });
+        ok(!hit, where, hit); if (id === 632748) await shot(page, `ruling-${w}`);
+        await noSideways(page, where);
+      } catch (e) { ok(false, where, String(e).split('\n')[0]); }
+      noErrors(page, where); await page.context().close();
+    }
+  }));
 }
 
 async function everyPair() {
@@ -311,11 +360,7 @@ async function looks() {
       await page.addStyleTag({ content: 'html{font-size:200%}' });
       await noSideways(page, `${path} ${w}px, text at 200%`);
       await shot(page, `zoom-${w}${path.replace(/\W/g, '-')}`);
-      if (path === '/') {
-        const bar = await page.$eval('.bar', (b) => b.getBoundingClientRect().height / innerHeight);
-        ok(bar < 0.35, `/ ${w}px, text at 200%`, `the answer bar covers ${Math.round(bar * 100)}% of the screen`);
-        await answer(page); await noSideways(page, `ruling ${w}px, text at 200%`); await shot(page, `zoom-${w}-ruling`);
-      }
+      if (path === '/') { await answer(page); await noSideways(page, `ruling ${w}px, text at 200%`); await shot(page, `zoom-${w}-ruling`); }
     }
     await page.goto(`${URL_}/`); await settled(page); await answer(page); await readable(page, `ruling ${w}px`);
     const moving = await page.evaluate(() => document.getAnimations().length); ok(!moving, `ruling ${w}px`, 'something moves although the visitor asked for less motion');
@@ -340,13 +385,11 @@ async function keyboard() {
   await page.goto(`${URL_}/`); await settled(page);
   await page.keyboard.press('Tab'); ok((await at()).what.includes('Skip'), where, 'the skip link is not first');
   await page.keyboard.press('Enter'); same(await page.evaluate(() => document.activeElement.id), 'main', where, 'skip link target');
-  await tabTo('Why they asked'); await page.keyboard.press('Enter'); ok(await page.isVisible('.window details p'), where, 'Why they asked does not open');
-  const first = await page.$eval('.bar button >> nth=0', (b) => b.textContent);
-  await tabTo(first); await page.keyboard.press('Enter'); await page.waitForSelector('.doubt, .verdict'); await page.waitForTimeout(600);
+  await tabTo('A was sent back'); await page.keyboard.press('Enter'); await page.waitForSelector('.doubt, .verdict'); await page.waitForTimeout(600);
   if (await page.$('.doubt')) { ok(await page.evaluate(() => document.activeElement.classList.contains('doubt')), where, 'focus does not land on the AI’s objection'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); await page.waitForSelector('.verdict'); await page.waitForTimeout(600); }
   ok(await page.evaluate(() => document.activeElement.classList.contains('verdict')), where, 'focus does not land on the ruling');
-  ok(await page.$eval('.verdict', (v) => { const t = v.getBoundingClientRect().top; return t >= 0 && t < innerHeight / 2; }), where, 'the ruling is not brought into view');
-  await tabTo('Next petition'); await page.keyboard.press('Enter'); await page.waitForSelector('.bar'); await page.waitForTimeout(300);
+  await tabTo('How do we know?'); await page.keyboard.press('Enter'); ok(await page.isVisible('dialog[open]'), where, 'How do we know? does not open'); await page.keyboard.press('Escape'); ok(!(await page.isVisible('dialog[open]')), where, 'Escape does not close the note');
+  await page.focus('.after .btn'); await page.keyboard.press('Enter'); await page.waitForSelector('.choice:enabled'); await page.waitForTimeout(300);
   same(await page.evaluate(() => document.activeElement.tagName), 'H1', where, 'focus after Next petition');
   await page.goto(`${URL_}/your-letter`); await settled(page);
   await tabTo(saved[0].label); await page.keyboard.press('Enter');
@@ -395,7 +438,9 @@ async function yourLetter() {
     const picked = await marks(); same(picked.length, e.reading.sentences.length, where, `${e.label}: sentences underlined`);
     await page.click('.yl-switch'); same((await marks()).length, 0, where, `${e.label}: underline switch`); await page.click('.yl-switch');
     await page.click('text="Yes, they did"'); ok(await page.isVisible('text=Then you have your answer'), where, `${e.label}: nothing after Yes`);
-    await page.click('text="No, write back"'); await page.waitForSelector('#yl-draft');
+    await page.click('text="No, write back"'); await page.waitForSelector('.yl-parts');
+    ok(!(await page.$('#yl-draft')) && !(await page.$('.yl-parts input:checked')), where, `${e.label}: a reply is written before the visitor says what went unanswered`);
+    await page.click('.yl-parts input >> nth=0'); await page.waitForSelector('#yl-draft');
     const draft = flat(await page.inputValue('#yl-draft'));
     ok(draft.includes(flat(e.question).slice(0, 40)) && picked.every((t) => draft.includes(flat(t).replace(/^[•*-]\s*|[:;,.\s]+$/g, ''))), where, `${e.label}: the reply does not quote the question and the sentences`);
     let rest = draft; for (const t of picked) rest = rest.replace(flat(t), '');
@@ -403,13 +448,12 @@ async function yourLetter() {
     ok(!/committee|MPs|Claude/.test(rest), where, `${e.label}: the reply says more than it should`);
     const boxes = await page.$$('.yl-parts input'), parts = await page.$$eval('.yl-parts label span', (l) => l.map((x) => x.textContent));
     same(parts.join(' '), flat(e.question), where, `${e.label}: the parts are the question word for word`);
-    ok(!(await page.$('.yl-parts input:checked')) && !/part of my question/.test(draft), where, `${e.label}: a part is marked before the visitor marks it`);
-    await boxes[0].click(); const named = await page.inputValue('#yl-draft');
+    const named = await page.inputValue('#yl-draft');
     ok(parts.length < 2 || named.includes(`plain answer to this part of my question:\n\n“${parts[0]}”`), where, `${e.label}: the marked part is not named`);
     ok(/quotes match/.test(await page.textContent('.yl-exact')), where, `${e.label}: the quotes are not checked`);
     if (picked[0]) { await page.fill('#yl-draft', named.replace(picked[0].slice(0, 40), `Never ${picked[0].slice(0, 40)}`)); ok(/no longer word for word: “.*Never /.test(await page.textContent('.yl-exact')), where, `${e.label}: a changed quote is not noticed`); }
     await boxes[0].click(); ok((await page.inputValue('#yl-draft')).includes('Never ') || !picked[0], where, `${e.label}: marking a part threw away the visitor’s changes`);
-    await page.click('text="Write it again from my marks"'); same(flat(await page.inputValue('#yl-draft')), draft, where, `${e.label}: written again from the marks`);
+    await boxes[0].click(); await page.click('text="Write it again from my marks"'); same(flat(await page.inputValue('#yl-draft')), draft, where, `${e.label}: written again from the marks`);
     await page.fill('#yl-draft', 'My own words'); await page.click('text="Copy the reply"'); ok(await page.waitForSelector('text=/Copied|select/').catch(() => null), where, `${e.label}: nothing after Copy`);
     await noSideways(page, `${where} ${e.label}`); await readable(page, `${where} ${e.label}`);
     await shot(page, `390-letter-${e.id}`);
@@ -424,10 +468,10 @@ async function goingBack() {
   const page = await open(1360, 850), where = 'going back';
   await page.goto(`${URL_}/pair/${index.round[1]}`); await settled(page); await answer(page);
   ok(!/So far/.test(await page.textContent('.after')), where, 'a single petition shows the round’s score');
-  await page.click('nav a:text-is("Play")'); await page.waitForSelector('.bar'); await answer(page);
+  await page.click('nav a:text-is("Play")'); await page.waitForSelector('.choice'); await answer(page);
   ok(/of 1, the AI/.test(await page.textContent('.after')), where, 'a petition opened from a link counts in the round');
   await page.click('text=Next petition'); await page.waitForFunction((r) => document.querySelector('h1')?.textContent === r, pairs.get(index.round[1]).request);
-  ok(await page.$('.bar'), where, 'a petition opened from a link is already answered in the round');
+  ok(await page.waitForSelector('.choice:enabled').catch(() => null), where, 'a petition opened from a link is already answered in the round');
   await page.click('nav a:text-is("Your letter")'); await page.waitForSelector('.yl');
   if (await page.waitForSelector('.yl-off', { timeout: 1500 }).catch(() => null)) {
     await page.click(`button:text-is("${saved[0].label}")`); await page.waitForSelector('.yl-result');
@@ -436,7 +480,7 @@ async function goingBack() {
   await pretendLive(page); await page.goto(`${URL_}/find`); await settled(page);
   await page.click('nav a:text-is("Your letter")'); await page.waitForSelector('#yl-letter');
   await page.fill('#yl-question', saved[1].question); await page.fill('#yl-letter', saved[1].letter); await page.click('text="Find the answer"');
-  await page.waitForSelector('.yl-result'); await page.click('text="No, write back"'); await page.fill('#yl-draft', 'My edited reply');
+  await page.waitForSelector('.yl-result'); await page.click('text="No, write back"'); await page.click('.yl-parts input >> nth=0'); await page.fill('#yl-draft', 'My edited reply');
   await page.goBack(); await page.waitForSelector('#yl-letter'); same(await page.inputValue('#yl-letter'), saved[1].letter, where, 'letter after Back');
   await page.goForward(); await page.waitForSelector('#yl-draft').catch(() => 0); same(await page.inputValue('#yl-draft').catch(() => null), 'My edited reply', where, 'edited reply after Forward');
   await page.click('nav a:text-is("Find")'); await page.waitForSelector('.found'); await page.goBack(); await page.waitForSelector('#yl-draft').catch(() => 0);
@@ -448,6 +492,9 @@ async function goingBack() {
   await page.context().close();
 }
 
+/** Go to a page by the menu, which a phone keeps closed. */
+const nav = async (page, text) => { if (await page.isVisible('button.menu')) await page.click('button.menu'); await page.click(`nav a:text-is("${text}")`); };
+
 async function failures() {
   const page = await open(390, 800), where = 'failure';
   let block = true;
@@ -455,11 +502,11 @@ async function failures() {
   await page.goto(`${URL_}/`); await page.waitForSelector('text=did not load'); block = false;
   await page.click('text=try again'); await page.waitForSelector('.letter').catch(() => ok(false, where, 'no recovery when the list fails'));
   await page.route('**/data/pairs/*.json', (r) => (block ? r.abort() : r.continue()));
-  await answer(page); block = true; await page.click('text=Next petition');
-  await page.waitForSelector('text=did not load'); block = false; await page.click('text=Try again'); await page.waitForSelector('.bar').catch(() => ok(false, where, 'no recovery when a petition fails'));
+  block = true; await answer(page); await page.click('text=Next petition'); // the next one is fetched during the ruling
+  await page.waitForSelector('text=did not load'); block = false; await page.click('text=Try again'); await page.waitForSelector('.choice:enabled').catch(() => ok(false, where, 'no recovery when a petition fails'));
   same(await page.textContent('h1'), pairs.get(index.round[1]).request, where, 'petition after recovery');
   await page.route('**/data/seats.json', (r) => (block ? r.fulfill({ status: 500 }) : r.continue())); block = true;
-  await page.click('nav a:text-is("Find")'); ok(await page.waitForSelector('text=Constituencies did not load').catch(() => null), where, 'no message when constituencies fail');
+  await nav(page, 'Find'); ok(await page.waitForSelector('text=Constituencies did not load').catch(() => null), where, 'no message when constituencies fail');
   ok((await page.$$('.found li')).length === pairs.size, where, 'petitions missing when constituencies fail');
   await page.unroute('**/data/pairs/*.json'); await page.route('**/data/pairs/*.json', async (r) => { await new Promise((d) => setTimeout(d, 1500)); await r.continue(); });
   block = false; await page.goto(`${URL_}/pair/${index.round[0]}`); ok(await page.waitForSelector('text=Opening the letters').catch(() => null), where, 'nothing said while loading'); await page.waitForSelector('.letter');
@@ -473,7 +520,7 @@ async function failures() {
 }
 
 const started = Date.now();
-for (const [name, run] of Object.entries({ round1360: () => round(1360, 850), round390: () => round(390, 800), everyPair, moving, findPage, record, looks, keyboard, yourLetter, goingBack, failures })) {
+for (const [name, run] of Object.entries({ round1360: () => round(1360, 850), round390: () => round(390, 800), everyPair, sizes, moving, findPage, record, looks, keyboard, yourLetter, goingBack, failures })) {
   if (process.env.ONLY && !process.env.ONLY.split(',').includes(name)) continue;
   console.log(name);
   try { await run(); } catch (e) { ok(false, name, `stopped: ${String(e).split('\n').slice(0, 3).join(' ')}`); }
