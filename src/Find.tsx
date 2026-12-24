@@ -65,4 +65,4 @@ export function Find({ index }: { index: Index }) {
     </article>
   );
 }
-const List = ({ rows }: { rows: [Listed, string][] }) => <ul class="found rows">{rows.map(([p, t]) => <li key={p.id}><a href={`/pair/${p.id}`} onClick={go}>{p.request}</a><i /><span>{t}</span></li>)}</ul>;
+const List = ({ rows }: { rows: [Listed, string][] }) => <ul class="found rows">{rows.map(([p, t]) => <li key={p.id}><a href={`/pair/${p.id}`} onClick={go}>{p.request}<i /></a><span>{t}</span></li>)}</ul>;

@@ -1,16 +1,20 @@
 /* AI's record and Find. Shell, colours, paper and buttons come from desk.css. */
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
-.page { position: relative; width: calc(1440 * var(--u)); min-height: 100dvh; margin: 0 auto; }
+.page { position: relative; isolation: isolate; width: calc(1440 * var(--u)); min-height: 100dvh; margin: 0 auto; }
+
+/* The lamp is lowest where words lie on the leather. */
+.page::before { content: ''; position: fixed; inset: 0; z-index: -1; background: #06140c80; }
 
 /* One line of a ledger: title, dots, figure. The whole line is the link. */
 .rows { list-style: none; margin: 0; padding: 0; }
 .rows li { position: relative; isolation: isolate; display: flex; align-items: last baseline; gap: calc(9 * var(--u)); min-height: 48px; padding: calc(12 * var(--u)) calc(12 * var(--u)); margin: 0 calc(-12 * var(--u)); border-bottom: 1px solid #5c534630; }
 .rows li::before { content: ''; position: absolute; inset: 5px 0; z-index: -1; background: linear-gradient(100deg, #ffe14d66, #ffe14dd9 1.6em, #ffe14dcc calc(100% - 1em), #ffe14d59); border-radius: 4px 10px 5px 12px; opacity: 0; transform: scaleX(.94); transform-origin: 0 50%; transition: opacity .14s, transform .24s var(--out); }
 .rows li:hover::before, .rows li:has(:focus-visible)::before { opacity: 1; transform: none; }
-.rows a, .on-desk .note-paper .rows a { font: 500 max(17px, calc(17.5 * var(--u)))/1.3 var(--serif); color: var(--ink); text-decoration: none; position: static; flex: 0 1 auto; min-width: 0; }
+.rows a, .on-desk .note-paper .rows a { font: 500 max(17px, calc(17.5 * var(--u)))/1.3 var(--serif); color: var(--ink); text-decoration: none; position: static; flex: 1; min-width: 0; overflow: clip; }
 .rows a::after { content: ''; position: absolute; inset: 0; }
 .rows a:focus-visible { outline: none; } .rows a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -4px; border-radius: 5px; }
-.rows i { position: relative; flex: 1 1 calc(20 * var(--u)); min-width: calc(18 * var(--u)); height: 3px; background: radial-gradient(circle, #5c5346b3 1px, #0000 1.4px) 100% 50% / 7px 3px repeat-x; }
+.rows i { position: relative; } /* dots from the last word to the figure, cut off by the title's box */
+.rows i::before { content: ''; position: absolute; left: 9px; bottom: .28em; width: 60em; height: 3px; background: radial-gradient(circle, #5c5346b3 1px, #0000 1.4px) 0 50% / 7px 3px repeat-x; }
 .rows span:not(.unseen) { position: relative; flex: none; font: 500 max(14px, calc(15 * var(--u)))/1.3 var(--sans); font-variant-numeric: tabular-nums; color: var(--soft); }
 .rows li:hover span, .rows li:has(:focus-visible) span { color: var(--ink); }
 
@@ -20,8 +24,8 @@
 .record .score { font-weight: 600; font-variant-numeric: lining-nums; letter-spacing: -.045em; }
 .record h1 { animation: rise .6s var(--out) both; }
 .record .score b { display: block; font-weight: 600; font-size: calc(400 * var(--u)); line-height: .8; margin: calc(8 * var(--u)) 0 0 calc(-15 * var(--u)); color: #efb84a; }
-.record .score span { font-size: calc(150 * var(--u)); line-height: 1.02; letter-spacing: -.03em; color: #f6eedc; margin-left: calc(-4 * var(--u)); }
-.record .who { font: 400 calc(18 * var(--u))/1.5 var(--sans); color: var(--says-soft); max-width: 27em; margin-top: calc(18 * var(--u)); }
+.record .score span { margin-right: calc(10 * var(--u)); font-size: calc(150 * var(--u)); line-height: 1.02; letter-spacing: -.03em; color: #f6eedc; margin-left: calc(-4 * var(--u)); }
+.record .who { font: 400 calc(18 * var(--u))/1.5 var(--sans); color: var(--says); max-width: 27em; margin-top: calc(18 * var(--u)); }
 .record .more { display: flex; flex-wrap: wrap; gap: 0 calc(28 * var(--u)); align-self: start; margin-top: calc(14 * var(--u)); }
 
 .count-sheet { grid-area: 1 / 2 / 4 / 3; align-self: start; rotate: .8deg; padding: calc(36 * var(--u)) calc(46 * var(--u)) calc(34 * var(--u)); animation: laid .55s var(--out) both; }
@@ -68,7 +72,8 @@
 .ledger { position: absolute; left: calc(546 * var(--u)); top: calc(112 * var(--u)); width: calc(812 * var(--u)); bottom: calc(44 * var(--u)); rotate: .35deg; animation: laid .5s var(--out) both; }
 .ledger::before { content: ''; position: absolute; inset: 3px -3px -4px 4px; z-index: -1; rotate: .9deg; background: linear-gradient(142deg, #e9dcc0, #cbb993); box-shadow: 6px 9px 14px #0009, 20px 32px 50px #0009; border-radius: 2px; }
 .ledger > .paper { position: absolute; inset: 0; }
-.leaf { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; padding: calc(34 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u)); scrollbar-width: thin; scrollbar-color: #5c534699 transparent; mask: linear-gradient(#0000, #000 calc(20 * var(--u)) calc(100% - 46 * var(--u)), #0000); }
+.leaf { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; padding: calc(34 * var(--u)) calc(40 * var(--u)) calc(50 * var(--u)); mask: linear-gradient(#0000, #000 calc(20 * var(--u)) calc(100% - 46 * var(--u)), #0000); }
+.leaf::-webkit-scrollbar { width: 12px; } .leaf::-webkit-scrollbar-track { background: none; } .leaf::-webkit-scrollbar-thumb { background: #5c534680; background-clip: content-box; border: 3px solid #0000; border-radius: 9px; }
 .leaf section + section { margin-top: calc(40 * var(--u)); }
 .leaf h2 { font: 600 calc(29 * var(--u))/1.2 var(--display); margin: 0; padding-bottom: calc(12 * var(--u)); border-bottom: 2px solid var(--ink); }
 .leaf .small { font: 400 max(14px, calc(15 * var(--u)))/1.45 var(--sans); color: var(--soft); margin-top: calc(14 * var(--u)); }
@@ -87,13 +92,13 @@
   .record .score b { font-size: min(62vw, 300px); margin: 6px 0 0 -8px; } .record .score span { font-size: min(21vw, 98px); margin-left: -2px; }
   .record .who { font-size: 16px; margin-top: 12px; }
   .count-sheet { margin: 26px -6px 0; padding: 22px 22px 24px; align-self: stretch; rotate: .5deg; }
-  .legend span:first-of-type { margin-left: 0; }
+  .legend { display: block; } .legend span { margin-right: 16px; } .legend span:first-of-type { margin-left: 0; } .legend span:first-of-type::before { content: ''; display: block; }
   .tally p { font-size: 16px; } .tally p b { font-size: 26px; }
   .marks { gap: 5px 4px; } .mark { height: 10px; } .legend .mark { width: 15px; }
   .count-sheet .rule { font-size: 16.5px; }
   .record .more { flex-direction: column; margin-top: 18px; } .record .more .quiet { font-size: 16px; text-align: left; }
   .record .note-paper > div { padding: 24px 20px 0; } .record .note-paper > div > .btn-quiet { margin: 20px -20px 0; width: calc(100% + 40px); }
-  .rows li { flex-wrap: wrap; gap: 3px 8px; padding: 11px 8px; margin: 0 -8px; } .rows a { flex: 1 0 100%; }
+  .rows li { flex-wrap: wrap; gap: 3px 8px; padding: 11px 8px; margin: 0 -8px; } .rows a { flex: 1 0 100%; } .rows span:not(.unseen) { margin-left: auto; }
 
   .note-paper table, .note-paper tbody, .note-paper tr, .note-paper th[scope=row], .note-paper td { display: block; } .note-paper thead { position: absolute; clip-path: inset(50%); }
   .note-paper tr { padding: 12px 0; border-bottom: 1px solid #5c534640; } .note-paper tbody th { font-weight: 600; font-size: 16px; padding: 0 0 4px; border: 0; }

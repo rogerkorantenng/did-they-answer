@@ -51,7 +51,7 @@ export function Record({ index }: { index: Index }) {
       <div class="more">
         <Note label="Where Claude and the MPs disagreed" title="Where Claude and the MPs disagreed">
           <p>These {wrong.length} are good ones to try yourself.</p>
-          <ul class="misses rows">{wrong.map((p) => <li key={p.id}><a href={`/pair/${p.id}`} onClick={go}>{p.request}</a><span class="unseen">, </span><i /><span>{p.sure} out of 100 sure</span></li>)}</ul>
+          <ul class="misses rows">{wrong.map((p) => <li key={p.id}><a href={`/pair/${p.id}`} onClick={go}>{p.request}<i /></a><span class="unseen">, </span><span>{p.sure} out of 100 sure</span></li>)}</ul>
         </Note>
         <Note label="How the test was run" title="How the test was run">
           <p>We wrote the test down before it compared a single pair, and the pass rule before any answer was scored. The right answer is always the MPs’ own decision.</p>
