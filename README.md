@@ -4,7 +4,7 @@ When 10,000 people sign a UK petition, the Government writes back. Sometimes a c
 
 This site shows you both letters for a real petition. You pick the one MPs sent back. Then you see their ruling, what an AI picked, and the words the second letter adds.
 
-You can also paste a letter of your own, from a council, landlord, school or company, with the question you asked. The AI points to the sentences that respond, or says it could not find an answer. That part is untested outside UK petitions, and nothing you paste is stored.
+Then bring a letter of your own, from a council, landlord, school or company, with the question you asked. The AI underlines the sentences closest to an answer and gives no verdict. You decide whether they answered, and if not, you get a short reply to edit and send. It has only been tried on UK petitions, and nothing you paste is stored.
 
 ## Run it
 
@@ -40,7 +40,16 @@ The test was written before any reading, and the pass rule before any scoring: `
 
 Ties in length count as half. Where only one of the two was right, the AI was right 28 times and the rule 5.
 
-Limits: the AI was told that one of the two letters had been sent back, which is easier than judging a letter alone. It may have met some of these pages in training. In 30 petitions it got right, the sentence it chose answered the request in 23, partly in 6 and not in 1, as judged by another Claude model, not a person. We make no claim about replies MPs did not send back.
+**One letter alone** is a different question, so it has its own test: `docs/one-letter-test.md`. Haiku read 103 letters MPs sent back and 103 they let stand, one at a time, without being told that any had been sent back.
+
+| | Sent back, and faulted | Let stand, but faulted |
+|---|---|---|
+| Checking each part of the request | 50 of 103 (49%) | 17 of 103 (17%) |
+| One score for the whole letter | 56 of 103 (54%) | 16 of 103 (16%) |
+
+We had fixed the limits first: catch at least 50% and wrongly fault at most 25%, checking each part. It missed the first, so the site gives no verdict on a single letter. The whole-letter score was there only to compare.
+
+Limits: in the pair test the AI was told that one of the two letters had been sent back. It may have met some of these pages in training. In 30 petitions it got right, the sentence it chose answered the request in 23, partly in 6 and not in 1, as judged by another Claude model, not a person. We make no claim about replies MPs did not send back.
 
 ## Rebuild the data
 
@@ -48,6 +57,7 @@ Limits: the AI was told that one of the two letters had been sent back, which is
 python3 -I pipeline/build_pairs.py CACHE_DIR
 python3 -I pipeline/score.py data/haiku-output data/pair-key.json
 python3 -I pipeline/constituencies.py PETITION_JSON_DIR
+python3 -I pipeline/patterns.py
 ```
 
 Each script says at the top what its folder must hold. Sources and licences: `data/SOURCES.md`. Code: MIT.

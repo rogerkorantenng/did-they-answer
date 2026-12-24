@@ -16,7 +16,6 @@ const key = new Map(Object.values(json('data/pair-key.json')).map((k) => [k.id, 
 const test = json('data/pair-test.json');
 const index = json('public/data/index.json');
 const seats = json('public/data/seats.json');
-const single = json('data/single-scores.json');
 const saved = json('data/saved-readings.json').examples;
 
 const faults = [];
@@ -328,6 +327,7 @@ const readable2 = (page, where, path) => (path === '/pair/999' ? faint(page).the
 
 async function keyboard() {
   const page = await open(1360, 850), where = 'keyboard';
+  await pretendLive(page);
   const at = () => page.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e), b = e.getBoundingClientRect(); return { what: `${e.tagName} ${e.textContent.trim().slice(0, 40)}`, ring: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, seen: b.bottom > 0 && b.top < innerHeight && b.width > 0 }; });
   const tabTo = async (text, max = 40) => {
     for (let i = 0; i < max; i++) {

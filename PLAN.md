@@ -5,11 +5,11 @@
 ## Screens
 | Path | What happens |
 |---|---|
-| `/` | A petition and its two replies, in the order the AI saw them. Pick the one MPs sent back. Then: the ruling, the AI's pick, and the words the second reply adds. Next petition. |
+| `/` | A petition and its two replies, in the order the AI saw them. Pick the one MPs sent back. If the AI disagrees, it shows its sentence and the visitor may switch. Then: the ruling, the AI's pick, and the words the second reply adds. Next petition. |
 | `/pair/ID` | The same screen for any one petition, so it can be shared. |
 | `/find` | Every pair, by word or by constituency. |
 | `/record` | Every pair the AI judged, right and wrong, beside a rule that just picks the shorter letter. How it was tested, sources, licence. |
-| `/your-letter` | Paste a question and a letter. The AI marks the sentences that respond, or says it could not find an answer. Marked untested. Nothing is stored. |
+| `/your-letter` | Paste a question and a letter. The AI underlines the sentences closest to an answer and gives no verdict. The visitor decides, and can take away a reply. Nothing is stored. |
 
 ## Who decides what
 - MPs: which reply was sent back. Shown as fact, quoted from the petition page.
@@ -36,4 +36,4 @@ MPs asked for a more direct reply; second reply 0.8 to 1.25 times the length of 
 5. Browser test, fixes, write-up.
 
 ## Look
-The inside of an envelope: blue security print, a clear window holding the request, two white letters, a returned-post mark, a highlighter. The one bold moment is the mark landing on the letter.
+A brown envelope: security print, a clear window holding the request, two white letters, a returned-post mark. Yellow marks new words, a green underline marks what the AI picked. The one bold moment is the mark landing on the letter.
