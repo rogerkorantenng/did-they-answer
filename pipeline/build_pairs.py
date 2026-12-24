@@ -81,25 +81,28 @@ def compare(a, b):
             s['same'] = t in other or len(t.split()) > 3 and t in whole
 
 def fresh(ps, other):
-    """Character ranges in each sentence whose words are not in the closest sentence of the other reply."""
-    O = [[norm(w) for w in s['t'].split()] for s in flat(other)]
+    """Character ranges in each sentence that are new: words outside every run of four or more
+    words that the other reply also has. Lone short words and lost spaces do not count as new."""
     squash = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
-    whole = squash(' '.join(s['t'] for s in flat(other)))
+    said = [w for s in flat(other) for w in map(squash, s['t'].split()) if w]
+    grams = {tuple(said[i:i + 4]) for i in range(len(said) - 3)}
+    whole = ''.join(said)
     for s in flat(ps):
-        if s['same'] or squash(s['t']) in whole: s['new'] = []; continue  # a lost space is not a new word
-        spans = [(m.start(), m.end()) for m in re.finditer(r'\S+', s['t'])]
-        w = [norm(s['t'][a:b]) for a, b in spans]
-        sms = [difflib.SequenceMatcher(None, o, w, autojunk=False) for o in O]
-        best = max(sms, key=lambda m: sum(b.size for b in m.get_matching_blocks()), default=None)
-        size = sum(b.size for b in best.get_matching_blocks() if b.size >= 4) if best else 0
-        if size < .4 * len(w): s['new'] = [[0, len(s['t'])]]; continue
-        runs = [[j1, j2] for tag, _, _, j1, j2 in best.get_opcodes() if tag in ('insert', 'replace') and j2 > j1]
-        joined = []
-        for j1, j2 in runs:  # join runs split by one or two shared words, so marks read as phrases
-            if joined and j1 - joined[-1][1] <= 2: joined[-1][1] = j2
-            else: joined.append([j1, j2])
-        s['new'] = [[spans[j1][0], spans[j2 - 1][1]] for j1, j2 in joined if j2 - j1 > 1 or len(w[j1]) > 3 or w[j1] in ('no', 'not')]
-        s['new'] = [[a, b] for a, b in s['new'] if len(s['t'][a:b].split()) > 1 or squash(s['t'][a:b]) not in whole]
+        s['new'] = []
+        if s['same'] or squash(s['t']) in whole: continue
+        spans = [(m.start(), m.end()) for m in re.finditer(r'\S+', s['t']) if squash(m.group())]
+        w = [squash(s['t'][i:j]) for i, j in spans]
+        old = [False] * len(w)
+        for i in range(len(w) - 3):
+            if tuple(w[i:i + 4]) in grams: old[i:i + 4] = [True] * 4
+        i = 0
+        while i < len(w):
+            if old[i]: i += 1; continue
+            j = i
+            while j < len(w) and not old[j]: j += 1
+            if j - i > 1 and ''.join(w[i:j]) not in whole or j - i == 1 and (w[i] in ('no', 'not') or len(w[i]) > 3 and w[i] not in whole):
+                s['new'].append([spans[i][0], spans[j - 1][1]])
+            i = j
 
 def main():
     rows, skipped, dropped = [], [], []

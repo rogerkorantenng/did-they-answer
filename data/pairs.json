@@ -17,7 +17,7 @@
 "new": [
 [
 113,
-214
+119
 ]
 ]
 }
@@ -27,12 +27,7 @@
 "n": 2,
 "t": "We are clear that patients should always be able to access the best possible treatments based on quality of care and value for money, not the type of provider they receive this care from.",
 "same": false,
-"new": [
-[
-0,
-6
-]
-]
+"new": []
 }
 ],
 [
@@ -43,7 +38,7 @@
 "new": [
 [
 0,
-6
+53
 ]
 ]
 },
@@ -67,7 +62,7 @@
 "same": false,
 "new": [
 [
-4,
+0,
 18
 ]
 ]
@@ -92,12 +87,7 @@
 "n": 9,
 "t": "The NHS has also published a set of recommendations for legislative changes that would enable the NHS to go faster and further in realising the ambitions set out in the Long Term Plan.",
 "same": false,
-"new": [
-[
-169,
-184
-]
-]
+"new": []
 },
 {
 "n": 10,
@@ -111,7 +101,7 @@
 "same": false,
 "new": [
 [
-110,
+145,
 201
 ]
 ]
@@ -135,7 +125,7 @@
 "new": [
 [
 0,
-98
+56
 ]
 ]
 }
@@ -151,12 +141,7 @@
 "n": 3,
 "t": "We are fully supporting the NHS as it faces unprecedented challenges due to the Coronavirus pandemic.",
 "same": false,
-"new": [
-[
-0,
-6
-]
-]
+"new": []
 },
 {
 "n": 4,
@@ -189,7 +174,7 @@
 "new": [
 [
 0,
-197
+175
 ]
 ]
 },
@@ -213,10 +198,6 @@
 "new": [
 [
 0,
-37
-],
-[
-61,
 95
 ]
 ]
@@ -280,7 +261,7 @@
 "same": false,
 "new": [
 [
-6,
+0,
 16
 ]
 ]
@@ -387,7 +368,7 @@
 "new": [
 [
 146,
-172
+181
 ]
 ]
 },
@@ -410,7 +391,7 @@
 "same": false,
 "new": [
 [
-18,
+0,
 22
 ]
 ]
@@ -490,10 +471,10 @@
 "new": [
 [
 0,
-155
+8
 ],
 [
-232,
+204,
 249
 ]
 ]
@@ -521,12 +502,7 @@
 "n": 1,
 "t": "The Government fully recognises the contribution that unpaid and family carers make in providing significant care and continuity of support to family and friends That is why in June 2018, the Department of Health and Social Care published a Carers Action Plan ‘Supporting carers today’, which set out a two-year programme of targeted work to support unpaid carers.",
 "same": false,
-"new": [
-[
-0,
-173
-]
-]
+"new": []
 },
 {
 "n": 2,
@@ -578,6 +554,10 @@
 "new": [
 [
 0,
+56
+],
+[
+92,
 127
 ]
 ]
@@ -588,7 +568,12 @@
 "n": 7,
 "t": "However, the support unpaid carers need extends far beyond financial help and can’t just come from Government.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+27
+]
+]
 },
 {
 "n": 8,
@@ -611,7 +596,7 @@
 "new": [
 [
 0,
-11
+35
 ],
 [
 72,
@@ -629,7 +614,7 @@
 11
 ],
 [
-75,
+79,
 89
 ]
 ]
@@ -776,6 +761,10 @@
 "new": [
 [
 0,
+47
+],
+[
+81,
 172
 ]
 ]
@@ -821,7 +810,12 @@
 "n": 8,
 "t": "However, the support that carers need extends far beyond financial help and can’t just come from Government.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+25
+]
+]
 },
 {
 "n": 9,
@@ -862,7 +856,7 @@
 "same": false,
 "new": [
 [
-25,
+0,
 50
 ]
 ]
@@ -1002,7 +996,12 @@
 "n": 2,
 "t": "The Government is committed to recognising that importance by delivering programmes and policies, which bring the benefits of trees into all of our lives.",
 "same": false,
-"new": []
+"new": [
+[
+43,
+58
+]
+]
 },
 {
 "n": 3,
@@ -1158,7 +1157,7 @@
 "new": [
 [
 43,
-84
+82
 ]
 ]
 },
@@ -1383,7 +1382,7 @@
 "new": [
 [
 123,
-130
+144
 ]
 ]
 },
@@ -1521,7 +1520,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 296
 ]
 ]
@@ -1545,7 +1544,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 191
 ]
 ]
@@ -1580,7 +1579,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 202
 ]
 ]
@@ -1762,7 +1761,7 @@
 "new": [
 [
 0,
-195
+173
 ]
 ]
 }
@@ -1894,11 +1893,7 @@
 "same": false,
 "new": [
 [
-91,
-162
-],
-[
-183,
+87,
 203
 ]
 ]
@@ -1947,6 +1942,10 @@
 "new": [
 [
 0,
+106
+],
+[
+129,
 211
 ]
 ]
@@ -2005,12 +2004,12 @@
 "same": false,
 "new": [
 [
-55,
-80
+0,
+18
 ],
 [
-128,
-139
+58,
+80
 ]
 ]
 },
@@ -2021,6 +2020,10 @@
 "new": [
 [
 0,
+60
+],
+[
+109,
 151
 ]
 ]
@@ -2048,8 +2051,8 @@
 "same": false,
 "new": [
 [
-0,
-188
+38,
+143
 ]
 ]
 },
@@ -2059,7 +2062,7 @@
 "same": false,
 "new": [
 [
-25,
+0,
 60
 ]
 ]
@@ -2106,6 +2109,10 @@
 "new": [
 [
 0,
+43
+],
+[
+69,
 91
 ]
 ]
@@ -2130,7 +2137,7 @@
 "new": [
 [
 0,
-141
+79
 ]
 ]
 },
@@ -2151,7 +2158,7 @@
 "same": false,
 "new": [
 [
-0,
+30,
 161
 ]
 ]
@@ -2200,7 +2207,7 @@
 "new": [
 [
 0,
-220
+178
 ]
 ]
 }
@@ -2237,7 +2244,7 @@
 "new": [
 [
 0,
-92
+59
 ]
 ]
 },
@@ -2247,7 +2254,7 @@
 "same": false,
 "new": [
 [
-0,
+35,
 145
 ]
 ]
@@ -2262,7 +2269,7 @@
 "same": false,
 "new": [
 [
-13,
+0,
 47
 ]
 ]
@@ -2287,7 +2294,7 @@
 "new": [
 [
 0,
-182
+88
 ]
 ]
 }
@@ -2305,11 +2312,7 @@
 "same": false,
 "new": [
 [
-87,
-139
-],
-[
-164,
+129,
 197
 ]
 ]
@@ -2323,6 +2326,14 @@
 "new": [
 [
 0,
+40
+],
+[
+79,
+108
+],
+[
+144,
 191
 ]
 ]
@@ -2336,6 +2347,10 @@
 "new": [
 [
 0,
+60
+],
+[
+87,
 216
 ]
 ]
@@ -2362,6 +2377,10 @@
 "new": [
 [
 0,
+98
+],
+[
+141,
 245
 ]
 ]
@@ -2374,7 +2393,7 @@
 "same": false,
 "new": [
 [
-16,
+0,
 30
 ]
 ]
@@ -2388,6 +2407,10 @@
 "new": [
 [
 0,
+58
+],
+[
+107,
 166
 ]
 ]
@@ -2518,7 +2541,7 @@
 "same": false,
 "new": [
 [
-18,
+0,
 27
 ],
 [
@@ -2538,7 +2561,11 @@
 "new": [
 [
 0,
-228
+67
+],
+[
+97,
+146
 ]
 ]
 },
@@ -2649,7 +2676,7 @@
 "same": false,
 "new": [
 [
-18,
+0,
 26
 ],
 [
@@ -3007,6 +3034,10 @@
 "new": [
 [
 0,
+14
+],
+[
+42,
 71
 ]
 ]
@@ -3165,6 +3196,10 @@
 "new": [
 [
 0,
+22
+],
+[
+50,
 72
 ]
 ]
@@ -3287,7 +3322,16 @@
 "n": 10,
 "t": "The Minister for Safeguarding has written to the Master of Rolls and the Royal Courts of Justice requesting that a Judicial Working Group should consider criminality in regard to the enrolled deed roll process.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+29
+],
+[
+197,
+210
+]
+]
 }
 ],
 [
@@ -3318,7 +3362,7 @@
 "new": [
 [
 201,
-212
+228
 ]
 ]
 }
@@ -3390,7 +3434,12 @@
 "n": 24,
 "t": "We will not allow sex offenders to evade justice by changing their identity.",
 "same": false,
-"new": []
+"new": [
+[
+49,
+76
+]
+]
 }
 ]
 ],
@@ -3428,6 +3477,10 @@
 "new": [
 [
 0,
+16
+],
+[
+40,
 145
 ]
 ]
@@ -3461,6 +3514,10 @@
 "new": [
 [
 0,
+17
+],
+[
+46,
 105
 ]
 ]
@@ -3506,8 +3563,12 @@
 "same": false,
 "new": [
 [
-30,
+0,
 48
+],
+[
+216,
+229
 ]
 ]
 }
@@ -3528,12 +3589,7 @@
 "n": 14,
 "t": "We have also written to the Disclosure and Barring Service (DBS) to recommend that they undertake a feasibility study to determine the impact of requiring those seeking a DBS certificate to present a birth certificate alongside other primary and trusted Government documents.",
 "same": false,
-"new": [
-[
-28,
-58
-]
-]
+"new": []
 }
 ],
 [
@@ -3612,7 +3668,7 @@
 "same": false,
 "new": [
 [
-14,
+0,
 24
 ]
 ]
@@ -3670,7 +3726,7 @@
 "new": [
 [
 201,
-211
+227
 ]
 ]
 }
@@ -3691,7 +3747,7 @@
 "new": [
 [
 49,
-98
+113
 ]
 ]
 }
@@ -3857,6 +3913,10 @@
 "new": [
 [
 0,
+105
+],
+[
+127,
 154
 ]
 ]
@@ -4085,6 +4145,14 @@
 "new": [
 [
 0,
+20
+],
+[
+49,
+128
+],
+[
+151,
 174
 ]
 ]
@@ -4274,6 +4342,10 @@
 "new": [
 [
 0,
+100
+],
+[
+129,
 269
 ]
 ]
@@ -4335,6 +4407,10 @@
 "new": [
 [
 0,
+174
+],
+[
+196,
 342
 ]
 ]
@@ -4345,7 +4421,7 @@
 "same": false,
 "new": [
 [
-0,
+53,
 161
 ]
 ]
@@ -4557,6 +4633,10 @@
 "new": [
 [
 0,
+30
+],
+[
+71,
 86
 ]
 ]
@@ -4693,7 +4773,7 @@
 "same": false,
 "new": [
 [
-0,
+31,
 142
 ]
 ]
@@ -4851,6 +4931,10 @@
 "new": [
 [
 0,
+14
+],
+[
+46,
 160
 ]
 ]
@@ -4920,7 +5004,7 @@
 "same": false,
 "new": [
 [
-0,
+31,
 171
 ]
 ]
@@ -5019,6 +5103,10 @@
 "new": [
 [
 0,
+69
+],
+[
+102,
 184
 ]
 ]
@@ -5121,6 +5209,10 @@
 "new": [
 [
 0,
+45
+],
+[
+74,
 107
 ]
 ]
@@ -5299,6 +5391,10 @@
 "new": [
 [
 0,
+93
+],
+[
+118,
 219
 ]
 ]
@@ -5317,7 +5413,7 @@
 "same": false,
 "new": [
 [
-3,
+0,
 27
 ]
 ]
@@ -5331,6 +5427,10 @@
 "new": [
 [
 0,
+59
+],
+[
+76,
 119
 ]
 ]
@@ -5342,6 +5442,10 @@
 "new": [
 [
 0,
+134
+],
+[
+158,
 219
 ]
 ]
@@ -5389,7 +5493,7 @@
 "same": false,
 "new": [
 [
-0,
+28,
 153
 ]
 ]
@@ -5404,7 +5508,7 @@
 "same": false,
 "new": [
 [
-0,
+60,
 87
 ]
 ]
@@ -5474,6 +5578,10 @@
 "new": [
 [
 0,
+56
+],
+[
+80,
 179
 ]
 ]
@@ -5484,7 +5592,7 @@
 "same": false,
 "new": [
 [
-0,
+16,
 103
 ]
 ]
@@ -5498,6 +5606,10 @@
 "new": [
 [
 0,
+187
+],
+[
+217,
 238
 ]
 ]
@@ -5551,7 +5663,7 @@
 "same": false,
 "new": [
 [
-3,
+0,
 16
 ],
 [
@@ -6099,7 +6211,7 @@
 "same": false,
 "new": [
 [
-0,
+36,
 95
 ]
 ]
@@ -6221,7 +6333,7 @@
 "same": false,
 "new": [
 [
-0,
+36,
 123
 ]
 ]
@@ -6472,7 +6584,7 @@
 "same": false,
 "new": [
 [
-4,
+0,
 24
 ]
 ]
@@ -6675,7 +6787,7 @@
 "same": false,
 "new": [
 [
-0,
+50,
 203
 ]
 ]
@@ -6709,6 +6821,10 @@
 "new": [
 [
 0,
+80
+],
+[
+113,
 127
 ]
 ]
@@ -6719,7 +6835,11 @@
 "same": false,
 "new": [
 [
-0,
+77,
+93
+],
+[
+167,
 217
 ]
 ]
@@ -6833,6 +6953,14 @@
 "new": [
 [
 0,
+33
+],
+[
+64,
+99
+],
+[
+132,
 174
 ]
 ]
@@ -6858,7 +6986,7 @@
 21
 ],
 [
-119,
+95,
 135
 ]
 ]
@@ -6894,6 +7022,10 @@
 "new": [
 [
 0,
+64
+],
+[
+144,
 177
 ]
 ]
@@ -7154,6 +7286,10 @@
 "new": [
 [
 0,
+65
+],
+[
+87,
 126
 ]
 ]
@@ -7167,6 +7303,10 @@
 "new": [
 [
 0,
+58
+],
+[
+77,
 112
 ]
 ]
@@ -7202,7 +7342,7 @@
 "new": [
 [
 48,
-65
+90
 ]
 ]
 },
@@ -7251,7 +7391,7 @@
 "new": [
 [
 112,
-131
+147
 ]
 ]
 },
@@ -7332,6 +7472,10 @@
 "new": [
 [
 0,
+14
+],
+[
+37,
 102
 ]
 ]
@@ -7364,6 +7508,10 @@
 "new": [
 [
 0,
+19
+],
+[
+50,
 85
 ]
 ]
@@ -7410,10 +7558,6 @@
 "new": [
 [
 48,
-71
-],
-[
-97,
 106
 ]
 ]
@@ -7438,7 +7582,12 @@
 "n": 11,
 "t": "The Department for Education has published detailed guidance for schools and other education settings on how to open to more pupils.",
 "same": false,
-"new": []
+"new": [
+[
+112,
+132
+]
+]
 },
 {
 "n": 12,
@@ -7681,6 +7830,10 @@
 [
 18,
 26
+],
+[
+99,
+116
 ]
 ]
 }
@@ -7700,6 +7853,10 @@
 [
 18,
 30
+],
+[
+77,
+99
 ]
 ]
 }
@@ -7743,7 +7900,15 @@
 "new": [
 [
 0,
+87
+],
+[
+123,
 175
+],
+[
+236,
+249
 ]
 ]
 },
@@ -7769,7 +7934,7 @@
 "new": [
 [
 41,
-62
+71
 ]
 ]
 },
@@ -7811,6 +7976,10 @@
 [
 18,
 26
+],
+[
+99,
+116
 ]
 ]
 },
@@ -7828,6 +7997,10 @@
 [
 18,
 30
+],
+[
+77,
+99
 ]
 ]
 }
@@ -7875,7 +8048,11 @@
 "new": [
 [
 0,
-286
+110
+],
+[
+130,
+251
 ]
 ]
 },
@@ -7883,17 +8060,18 @@
 "n": 12,
 "t": "This does not mean these groups have been forgotten or that support is not available for those who are not eligible through the CJRS and SEISS.",
 "same": false,
-"new": []
+"new": [
+[
+60,
+74
+]
+]
 },
 {
 "n": 13,
 "t": "The CJRS and SEISS continue to be just two elements of a much larger package of support for individuals and businesses.",
 "same": false,
 "new": [
-[
-0,
-18
-],
 [
 55,
 68
@@ -7906,8 +8084,12 @@
 "same": false,
 "new": [
 [
-0,
-277
+41,
+121
+],
+[
+160,
+242
 ]
 ]
 },
@@ -8073,7 +8255,7 @@
 "same": false,
 "new": [
 [
-0,
+31,
 83
 ]
 ]
@@ -8449,7 +8631,7 @@
 "same": false,
 "new": [
 [
-0,
+31,
 111
 ]
 ]
@@ -8552,10 +8734,6 @@
 "new": [
 [
 149,
-170
-],
-[
-185,
 206
 ]
 ]
@@ -8578,14 +8756,10 @@
 "new": [
 [
 0,
-49
+61
 ],
 [
 202,
-208
-],
-[
-238,
 244
 ]
 ]
@@ -8625,7 +8799,7 @@
 ],
 [
 116,
-139
+164
 ]
 ]
 },
@@ -8635,7 +8809,7 @@
 "same": false,
 "new": [
 [
-3,
+0,
 18
 ],
 [
@@ -8644,7 +8818,7 @@
 ],
 [
 201,
-236
+247
 ]
 ]
 },
@@ -8654,8 +8828,8 @@
 "same": false,
 "new": [
 [
-7,
-68
+0,
+81
 ],
 [
 209,
@@ -8670,6 +8844,10 @@
 "new": [
 [
 0,
+105
+],
+[
+157,
 171
 ]
 ]
@@ -8683,7 +8861,7 @@
 "new": [
 [
 0,
-92
+63
 ]
 ]
 },
@@ -8730,7 +8908,7 @@
 "same": false,
 "new": [
 [
-173,
+149,
 191
 ]
 ]
@@ -8742,7 +8920,7 @@
 "new": [
 [
 0,
-146
+125
 ]
 ]
 }
@@ -8754,12 +8932,16 @@
 "same": false,
 "new": [
 [
-3,
+0,
 44
 ],
 [
-198,
-241
+66,
+96
+],
+[
+189,
+213
 ]
 ]
 },
@@ -8770,7 +8952,7 @@
 "new": [
 [
 0,
-40
+50
 ]
 ]
 },
@@ -8914,7 +9096,7 @@
 "new": [
 [
 0,
-163
+142
 ]
 ]
 },
@@ -8938,15 +9120,11 @@
 "new": [
 [
 0,
-40
-],
-[
-70,
 82
 ],
 [
-109,
-120
+228,
+274
 ]
 ]
 },
@@ -8987,6 +9165,18 @@
 "new": [
 [
 0,
+40
+],
+[
+68,
+140
+],
+[
+185,
+220
+],
+[
+244,
 286
 ]
 ]
@@ -9022,12 +9212,12 @@
 "same": false,
 "new": [
 [
-39,
+27,
 53
 ],
 [
 98,
-121
+124
 ]
 ]
 }
@@ -9125,8 +9315,8 @@
 "same": false,
 "new": [
 [
-8,
-16
+0,
+34
 ]
 ]
 },
@@ -9148,7 +9338,7 @@
 "new": [
 [
 0,
-65
+29
 ]
 ]
 },
@@ -9202,7 +9392,7 @@
 "new": [
 [
 0,
-139
+94
 ]
 ]
 }
@@ -9216,7 +9406,11 @@
 "same": false,
 "new": [
 [
-8,
+0,
+40
+],
+[
+76,
 83
 ],
 [
@@ -9246,7 +9440,7 @@
 "same": false,
 "new": [
 [
-36,
+40,
 59
 ]
 ]
@@ -9260,6 +9454,22 @@
 "new": [
 [
 0,
+18
+],
+[
+46,
+67
+],
+[
+83,
+89
+],
+[
+139,
+186
+],
+[
+213,
 292
 ]
 ]
@@ -9351,7 +9561,7 @@
 "same": false,
 "new": [
 [
-7,
+0,
 11
 ]
 ]
@@ -9675,6 +9885,14 @@
 "new": [
 [
 0,
+13
+],
+[
+91,
+195
+],
+[
+241,
 265
 ]
 ]
@@ -9685,7 +9903,7 @@
 "same": false,
 "new": [
 [
-15,
+0,
 19
 ]
 ]
@@ -9757,6 +9975,10 @@
 "new": [
 [
 0,
+12
+],
+[
+59,
 169
 ]
 ]
@@ -10244,7 +10466,11 @@
 "same": false,
 "new": [
 [
-0,
+18,
+33
+],
+[
+62,
 192
 ]
 ]
@@ -10611,6 +10837,10 @@
 "new": [
 [
 0,
+39
+],
+[
+63,
 114
 ]
 ]
@@ -10624,7 +10854,7 @@
 "new": [
 [
 0,
-154
+114
 ]
 ]
 },
@@ -10720,8 +10950,8 @@
 "same": false,
 "new": [
 [
-181,
-258
+183,
+256
 ]
 ]
 },
@@ -10739,7 +10969,11 @@
 "same": false,
 "new": [
 [
-0,
+91,
+174
+],
+[
+192,
 304
 ]
 ]
@@ -10751,6 +10985,10 @@
 "new": [
 [
 0,
+85
+],
+[
+117,
 253
 ]
 ]
@@ -10762,6 +11000,10 @@
 "new": [
 [
 0,
+93
+],
+[
+126,
 226
 ]
 ]
@@ -10775,6 +11017,18 @@
 "new": [
 [
 0,
+183
+],
+[
+217,
+321
+],
+[
+446,
+484
+],
+[
+508,
 553
 ]
 ]
@@ -10804,7 +11058,7 @@
 "same": false,
 "new": [
 [
-0,
+29,
 104
 ]
 ]
@@ -10828,6 +11082,10 @@
 [
 0,
 37
+],
+[
+139,
+153
 ]
 ]
 }
@@ -11352,7 +11610,7 @@
 "same": false,
 "new": [
 [
-0,
+33,
 133
 ]
 ]
@@ -11459,7 +11717,7 @@
 "same": false,
 "new": [
 [
-0,
+43,
 161
 ]
 ]
@@ -11903,7 +12161,7 @@
 "new": [
 [
 52,
-66
+75
 ]
 ]
 },
@@ -11965,10 +12223,6 @@
 "same": false,
 "new": [
 [
-5,
-18
-],
-[
 42,
 52
 ]
@@ -12001,7 +12255,7 @@
 "same": false,
 "new": [
 [
-5,
+0,
 14
 ],
 [
@@ -12093,6 +12347,10 @@
 "new": [
 [
 0,
+33
+],
+[
+62,
 112
 ]
 ]
@@ -12126,12 +12384,7 @@
 "n": 13,
 "t": "Being able to procure at speed has been critical in the Government’s response to COVID-19 and at the outset of the coronavirus outbreak, we made it clear to all public authorities that they may need to procure new services with extreme urgency.",
 "same": false,
-"new": [
-[
-52,
-89
-]
-]
+"new": []
 },
 {
 "n": 14,
@@ -12271,6 +12524,10 @@
 "new": [
 [
 0,
+78
+],
+[
+100,
 123
 ]
 ]
@@ -12282,6 +12539,14 @@
 "new": [
 [
 0,
+3
+],
+[
+39,
+72
+],
+[
+107,
 143
 ]
 ]
@@ -12338,7 +12603,7 @@
 "same": false,
 "new": [
 [
-22,
+0,
 26
 ]
 ]
@@ -12350,7 +12615,11 @@
 "new": [
 [
 0,
-4
+22
+],
+[
+58,
+86
 ]
 ]
 },
@@ -12361,6 +12630,10 @@
 "new": [
 [
 0,
+26
+],
+[
+59,
 130
 ]
 ]
@@ -12635,7 +12908,7 @@
 "same": false,
 "new": [
 [
-0,
+27,
 182
 ]
 ]
@@ -12647,6 +12920,10 @@
 "new": [
 [
 0,
+11
+],
+[
+39,
 208
 ]
 ]
@@ -12941,7 +13218,7 @@
 "same": false,
 "new": [
 [
-19,
+0,
 27
 ]
 ]
@@ -13184,7 +13461,7 @@
 "same": false,
 "new": [
 [
-85,
+108,
 139
 ]
 ]
@@ -13245,7 +13522,7 @@
 "new": [
 [
 228,
-234
+242
 ]
 ]
 }
@@ -13316,10 +13593,6 @@
 "new": [
 [
 23,
-29
-],
-[
-43,
 60
 ]
 ]
@@ -13372,7 +13645,12 @@
 "n": 13,
 "t": "Sport England has provided £1.5 million funding to help girls’ confidence to take part in sport and activity as part of the This Girl Can campaign, which has already inspired over 3.9 million women and girls to take steps to get active.",
 "same": false,
-"new": []
+"new": [
+[
+225,
+236
+]
+]
 }
 ],
 [
@@ -13627,6 +13905,14 @@
 "new": [
 [
 0,
+5
+],
+[
+42,
+71
+],
+[
+145,
 212
 ]
 ]
@@ -13863,7 +14149,12 @@
 "n": 30,
 "t": "We are also reviewing opportunities for the sector to assist in wider recovery and resilience work.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+11
+]
+]
 }
 ],
 [
@@ -14140,7 +14431,7 @@
 "new": [
 [
 150,
-248
+160
 ]
 ]
 },
@@ -14192,7 +14483,7 @@
 "new": [
 [
 0,
-45
+48
 ]
 ]
 }
@@ -14205,7 +14496,7 @@
 "new": [
 [
 0,
-144
+106
 ]
 ]
 },
@@ -14229,6 +14520,10 @@
 "new": [
 [
 0,
+18
+],
+[
+65,
 148
 ]
 ]
@@ -14240,6 +14535,10 @@
 "new": [
 [
 0,
+55
+],
+[
+75,
 212
 ]
 ]
@@ -14257,7 +14556,7 @@
 ],
 [
 95,
-110
+127
 ]
 ]
 },
@@ -14357,7 +14656,7 @@
 "new": [
 [
 0,
-256
+202
 ]
 ]
 }
@@ -14370,7 +14669,7 @@
 "new": [
 [
 0,
-186
+139
 ]
 ]
 },
@@ -14567,7 +14866,12 @@
 "n": 5,
 "t": "In addition to these options, surgical sterilisation by means of an operation may be an appropriate and acceptable option for some women.",
 "same": false,
-"new": []
+"new": [
+[
+85,
+137
+]
+]
 }
 ],
 [
@@ -14602,7 +14906,7 @@
 "same": false,
 "new": [
 [
-59,
+23,
 80
 ]
 ]
@@ -14679,7 +14983,7 @@
 "new": [
 [
 83,
-91
+108
 ]
 ]
 },
@@ -14696,7 +15000,7 @@
 "new": [
 [
 252,
-416
+285
 ]
 ]
 }
@@ -14817,7 +15121,12 @@
 "n": 9,
 "t": "The suitability of all contraceptive options for individual women needs to be considered in the context of medical history, lifestyle and personal circumstances.",
 "same": false,
-"new": []
+"new": [
+[
+23,
+65
+]
+]
 },
 {
 "n": 10,
@@ -14845,12 +15154,7 @@
 "n": 13,
 "t": "All medicines and medical devices have side effects, but it can be difficult to predict which individuals may be at risk.",
 "same": false,
-"new": [
-[
-60,
-66
-]
-]
+"new": []
 },
 {
 "n": 14,
@@ -14870,7 +15174,12 @@
 "n": 16,
 "t": "However, rare cases of venous thromboembolism (blood clots in the veins especially in the legs and lungs), arterial thromboembolism (blood clots in arteries e.g. heart attack or stroke) may occur.",
 "same": false,
-"new": []
+"new": [
+[
+83,
+98
+]
+]
 },
 {
 "n": 17,
@@ -14951,6 +15260,10 @@
 "new": [
 [
 0,
+91
+],
+[
+115,
 210
 ]
 ]
@@ -15013,7 +15326,7 @@
 "same": false,
 "new": [
 [
-0,
+24,
 144
 ]
 ]
@@ -15033,11 +15346,7 @@
 "new": [
 [
 55,
-69
-],
-[
-94,
-118
+116
 ],
 [
 141,
@@ -15045,7 +15354,7 @@
 ],
 [
 197,
-206
+218
 ]
 ]
 },
@@ -15053,12 +15362,7 @@
 "n": 4,
 "t": "To aid the Taskforce, the Department for Transport has commissioned its own engineering advice on the Bridge’s state of repair.",
 "same": false,
-"new": [
-[
-0,
-50
-]
-]
+"new": []
 }
 ],
 [
@@ -15068,7 +15372,7 @@
 "same": false,
 "new": [
 [
-15,
+0,
 33
 ]
 ]
@@ -15092,6 +15396,18 @@
 "new": [
 [
 0,
+57
+],
+[
+105,
+147
+],
+[
+170,
+251
+],
+[
+294,
 329
 ]
 ]
@@ -15102,7 +15418,7 @@
 "same": false,
 "new": [
 [
-0,
+56,
 231
 ]
 ]
@@ -15111,7 +15427,12 @@
 "n": 4,
 "t": "The Department has also commissioned its own engineering advice on the Bridge’s state of repair.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+23
+]
+]
 }
 ],
 [
@@ -15145,7 +15466,7 @@
 "same": false,
 "new": [
 [
-15,
+0,
 24
 ]
 ]
@@ -15223,12 +15544,7 @@
 "n": 8,
 "t": "AET actively promote improved autism practice in schools and improved educational access, and provide a range of practical resources to inform practice..",
 "same": false,
-"new": [
-[
-46,
-56
-]
-]
+"new": []
 },
 {
 "n": 9,
@@ -15280,7 +15596,7 @@
 "same": false,
 "new": [
 [
-9,
+0,
 25
 ]
 ]
@@ -15492,7 +15808,7 @@
 "new": [
 [
 0,
-7
+16
 ]
 ]
 }
@@ -16683,12 +16999,7 @@
 "n": 4,
 "t": "The Independent Parliamentary Standards Authority (IPSA) is responsible for setting and regulating MPs’ salaries, pensions, business costs and expenses.",
 "same": false,
-"new": [
-[
-0,
-49
-]
-]
+"new": []
 },
 {
 "n": 5,
@@ -16730,12 +17041,7 @@
 "n": 1,
 "t": "The Independent Parliamentary Standards Authority (IPSA) has announced that salaries for Members of Parliament will remain unchanged for the financial year 2021-22.",
 "same": false,
-"new": [
-[
-0,
-49
-]
-]
+"new": []
 },
 {
 "n": 2,
@@ -17024,7 +17330,7 @@
 "same": false,
 "new": [
 [
-0,
+45,
 133
 ]
 ]
@@ -17125,7 +17431,7 @@
 "same": false,
 "new": [
 [
-0,
+56,
 215
 ]
 ]
@@ -17211,6 +17517,10 @@
 "new": [
 [
 0,
+136
+],
+[
+163,
 293
 ]
 ]
@@ -17268,6 +17578,10 @@
 "new": [
 [
 0,
+153
+],
+[
+174,
 208
 ]
 ]
@@ -17280,7 +17594,7 @@
 "same": false,
 "new": [
 [
-0,
+56,
 295
 ]
 ]
@@ -17918,6 +18232,10 @@
 "new": [
 [
 0,
+122
+],
+[
+152,
 217
 ]
 ]
@@ -18190,12 +18508,7 @@
 "n": 16,
 "t": "The new rule will not apply to those with (or eligible for) leave granted under the EU Settlement Scheme or other cohorts protected by the Withdrawal Agreement, nor will it apply to those who are settled in the UK or to those granted permission to stay on the basis of asylum or human rights.",
 "same": false,
-"new": [
-[
-0,
-12
-]
-]
+"new": []
 },
 {
 "n": 17,
@@ -18448,6 +18761,10 @@
 "same": false,
 "new": [
 [
+0,
+24
+],
+[
 117,
 125
 ]
@@ -18462,7 +18779,11 @@
 "new": [
 [
 0,
-306
+97
+],
+[
+163,
+249
 ]
 ]
 },
@@ -18502,7 +18823,12 @@
 "n": 7,
 "t": "This builds on the £63 million allocated to English LAs last Summer.",
 "same": false,
-"new": []
+"new": [
+[
+52,
+68
+]
+]
 },
 {
 "n": 8,
@@ -18517,7 +18843,7 @@
 "new": [
 [
 0,
-7
+27
 ]
 ]
 }
@@ -18527,7 +18853,16 @@
 "n": 10,
 "t": "The Holiday Activities and Food (HAF) programme has provided healthy food and enriching activities to disadvantaged children since 2018, and is being expanded across England to cover Easter, Summer and Christmas in 2021.",
 "same": false,
-"new": []
+"new": [
+[
+32,
+47
+],
+[
+137,
+143
+]
+]
 },
 {
 "n": 11,
@@ -18595,12 +18930,12 @@
 "same": false,
 "new": [
 [
-6,
+0,
 12
 ],
 [
 86,
-126
+144
 ]
 ]
 },
@@ -18610,12 +18945,12 @@
 "same": false,
 "new": [
 [
-0,
-6
+99,
+119
 ],
 [
-99,
-106
+231,
+259
 ]
 ]
 },
@@ -18653,11 +18988,11 @@
 "same": false,
 "new": [
 [
-5,
-25
+0,
+33
 ],
 [
-87,
+61,
 101
 ]
 ]
@@ -18681,7 +19016,7 @@
 "same": false,
 "new": [
 [
-0,
+16,
 69
 ]
 ]
@@ -18692,7 +19027,7 @@
 "same": false,
 "new": [
 [
-98,
+153,
 165
 ]
 ]
@@ -18789,6 +19124,10 @@
 "new": [
 [
 0,
+27
+],
+[
+52,
 162
 ]
 ]
@@ -18812,8 +19151,8 @@
 "same": false,
 "new": [
 [
-0,
-26
+140,
+158
 ]
 ]
 },
@@ -18823,7 +19162,7 @@
 "same": false,
 "new": [
 [
-5,
+0,
 39
 ],
 [
@@ -18842,10 +19181,6 @@
 57
 ],
 [
-106,
-133
-],
-[
 242,
 260
 ]
@@ -18859,7 +19194,7 @@
 "same": false,
 "new": [
 [
-0,
+16,
 60
 ]
 ]
@@ -18876,7 +19211,11 @@
 "same": false,
 "new": [
 [
-0,
+16,
+32
+],
+[
+84,
 126
 ]
 ]
@@ -18900,12 +19239,8 @@
 "same": false,
 "new": [
 [
-19,
+0,
 25
-],
-[
-86,
-95
 ]
 ]
 },
@@ -18915,7 +19250,7 @@
 "same": false,
 "new": [
 [
-12,
+0,
 32
 ],
 [
@@ -18933,7 +19268,7 @@
 "new": [
 [
 0,
-79
+53
 ]
 ]
 },
@@ -18942,6 +19277,10 @@
 "t": "This includes through the furlough scheme, which has now been extended until September 2021, and by spending billions on strengthening welfare support and ensuring the most vulnerable can meet their basic needs.",
 "same": false,
 "new": [
+[
+0,
+13
+],
 [
 43,
 154
@@ -18954,7 +19293,7 @@
 "same": false,
 "new": [
 [
-5,
+0,
 15
 ]
 ]
@@ -18969,10 +19308,6 @@
 [
 33,
 74
-],
-[
-229,
-241
 ]
 ]
 },
@@ -18983,7 +19318,7 @@
 "new": [
 [
 52,
-69
+82
 ]
 ]
 }
@@ -18994,6 +19329,10 @@
 "t": "Devolved administrations have received equivalent funding through the upfront funding guarantee provided, which was recently increased to £16 billion for the year to support their COVID-19 response.",
 "same": false,
 "new": [
+[
+0,
+29
+],
 [
 116,
 124
@@ -19007,10 +19346,6 @@
 "new": [
 [
 0,
-18
-],
-[
-39,
 48
 ],
 [
@@ -19025,7 +19360,16 @@
 "n": 23,
 "t": "The Holiday Activities and Food programme, which has provided healthy food and enriching activities to disadvantaged children since 2018, is also being expanded across England to cover Easter, summer and Christmas in 2021.",
 "same": false,
-"new": []
+"new": [
+[
+32,
+48
+],
+[
+138,
+145
+]
+]
 },
 {
 "n": 24,
@@ -19067,7 +19411,7 @@
 ],
 [
 107,
-176
+184
 ]
 ]
 },
@@ -19083,6 +19427,10 @@
 [
 111,
 156
+],
+[
+268,
+298
 ]
 ]
 },
@@ -19090,16 +19438,7 @@
 "n": 29,
 "t": "The Government has also boosted our Flexible Support Fund by £150 million to provide localised, tailored support across the UK and we are doubling the number of frontline Work Coaches to help people to find work, retrain or gain practical experience.",
 "same": false,
-"new": [
-[
-0,
-18
-],
-[
-199,
-220
-]
-]
+"new": []
 }
 ]
 ],
@@ -19347,6 +19686,14 @@
 "new": [
 [
 0,
+77
+],
+[
+106,
+121
+],
+[
+155,
 236
 ]
 ]
@@ -19628,7 +19975,7 @@
 "new": [
 [
 155,
-165
+173
 ]
 ]
 }
@@ -19660,7 +20007,7 @@
 "same": false,
 "new": [
 [
-122,
+125,
 149
 ]
 ]
@@ -19720,12 +20067,7 @@
 "n": 7,
 "t": "For phase one of the vaccine roll-out, the underlying principles at the forefront of the advice by the Joint Committee on Vaccination and Immunisation are; to reduce mortality, to protect the health and social care systems, and to save lives.",
 "same": false,
-"new": [
-[
-103,
-150
-]
-]
+"new": []
 },
 {
 "n": 8,
@@ -19781,7 +20123,12 @@
 "n": 14,
 "t": "In addition, if a first responder is identified as being in one of the at-risk cohorts, they will be contacted by the NHS at the appropriate time based on JCVI advice.",
 "same": false,
-"new": []
+"new": [
+[
+155,
+167
+]
+]
 }
 ],
 [
@@ -19791,7 +20138,7 @@
 "same": false,
 "new": [
 [
-4,
+23,
 53
 ]
 ]
@@ -19860,7 +20207,7 @@
 "new": [
 [
 69,
-76
+87
 ]
 ]
 },
@@ -19871,10 +20218,6 @@
 "new": [
 [
 93,
-100
-],
-[
-124,
 189
 ]
 ]
@@ -19885,7 +20228,7 @@
 "same": false,
 "new": [
 [
-22,
+0,
 37
 ]
 ]
@@ -19957,7 +20300,11 @@
 "same": false,
 "new": [
 [
-0,
+26,
+186
+],
+[
+245,
 253
 ]
 ]
@@ -19970,7 +20317,7 @@
 "same": false,
 "new": [
 [
-0,
+115,
 165
 ]
 ]
@@ -19982,6 +20329,10 @@
 "new": [
 [
 0,
+173
+],
+[
+196,
 235
 ]
 ]
@@ -19995,14 +20346,10 @@
 "new": [
 [
 38,
-44
+58
 ],
 [
 148,
-174
-],
-[
-194,
 275
 ]
 ]
@@ -20022,7 +20369,7 @@
 "new": [
 [
 49,
-70
+74
 ],
 [
 100,
@@ -20036,7 +20383,7 @@
 "same": false,
 "new": [
 [
-68,
+75,
 194
 ]
 ]
@@ -20135,7 +20482,7 @@
 "new": [
 [
 77,
-132
+156
 ]
 ]
 },
@@ -20146,6 +20493,10 @@
 "new": [
 [
 0,
+120
+],
+[
+143,
 164
 ]
 ]
@@ -20154,7 +20505,16 @@
 "n": 3,
 "t": "As the National Audit Office acknowledged, however, the Government was right to introduce the SEISS, which has been successful in helping to support millions of people.",
 "same": false,
-"new": []
+"new": [
+[
+29,
+51
+],
+[
+141,
+168
+]
+]
 }
 ],
 [
@@ -20176,7 +20536,7 @@
 "new": [
 [
 0,
-89
+61
 ]
 ]
 }
@@ -20211,7 +20571,11 @@
 "new": [
 [
 0,
-138
+31
+],
+[
+57,
+114
 ]
 ]
 }
@@ -20224,7 +20588,7 @@
 "new": [
 [
 69,
-81
+92
 ]
 ]
 },
@@ -20239,7 +20603,7 @@
 ],
 [
 107,
-116
+139
 ]
 ]
 },
@@ -20249,8 +20613,8 @@
 "same": false,
 "new": [
 [
-22,
-39
+0,
+43
 ]
 ]
 }
@@ -20305,6 +20669,10 @@
 "new": [
 [
 0,
+65
+],
+[
+83,
 108
 ]
 ]
@@ -20323,7 +20691,7 @@
 "same": false,
 "new": [
 [
-90,
+26,
 101
 ],
 [
@@ -20398,7 +20766,7 @@
 "new": [
 [
 0,
-156
+128
 ]
 ]
 },
@@ -20495,7 +20863,11 @@
 "same": false,
 "new": [
 [
-0,
+70,
+86
+],
+[
+118,
 198
 ]
 ]
@@ -20506,8 +20878,12 @@
 "same": false,
 "new": [
 [
+0,
+8
+],
+[
 99,
-112
+120
 ]
 ]
 },
@@ -20635,7 +21011,7 @@
 "new": [
 [
 0,
-176
+113
 ]
 ]
 }
@@ -20647,7 +21023,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 64
 ]
 ]
@@ -20660,8 +21036,8 @@
 "same": false,
 "new": [
 [
-0,
-81
+2,
+50
 ]
 ]
 }
@@ -20673,7 +21049,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 36
 ]
 ]
@@ -20686,7 +21062,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 84
 ]
 ]
@@ -20715,12 +21091,7 @@
 "n": 2,
 "t": "The government and the NHS are working hard to ensure everyone who is clinically prioritised to receive a vaccine will have access to a vaccine as soon as possible.",
 "same": false,
-"new": [
-[
-4,
-26
-]
-]
+"new": []
 },
 {
 "n": 3,
@@ -20728,7 +21099,7 @@
 "same": false,
 "new": [
 [
-5,
+0,
 9
 ],
 [
@@ -20824,7 +21195,11 @@
 "same": false,
 "new": [
 [
-0,
+30,
+68
+],
+[
+86,
 221
 ]
 ]
@@ -20900,7 +21275,7 @@
 "same": false,
 "new": [
 [
-0,
+33,
 133
 ]
 ]
@@ -20912,7 +21287,7 @@
 "new": [
 [
 78,
-94
+108
 ]
 ]
 },
@@ -21020,7 +21395,7 @@
 "new": [
 [
 0,
-76
+43
 ]
 ]
 },
@@ -21046,7 +21421,7 @@
 "new": [
 [
 33,
-59
+76
 ]
 ]
 },
@@ -21067,7 +21442,11 @@
 "same": false,
 "new": [
 [
-0,
+19,
+36
+],
+[
+91,
 219
 ]
 ]
@@ -21198,7 +21577,7 @@
 "new": [
 [
 0,
-175
+144
 ]
 ]
 }
@@ -21369,6 +21748,10 @@
 "new": [
 [
 0,
+29
+],
+[
+65,
 313
 ]
 ]
@@ -21525,7 +21908,7 @@
 "same": false,
 "new": [
 [
-85,
+76,
 107
 ]
 ]
@@ -21640,12 +22023,7 @@
 "n": 21,
 "t": "We are working to develop these areas and we will be setting out further details of the developer levy in due course.",
 "same": false,
-"new": [
-[
-0,
-41
-]
-]
+"new": []
 }
 ]
 ],
@@ -21658,6 +22036,10 @@
 "new": [
 [
 0,
+65
+],
+[
+188,
 287
 ]
 ]
@@ -21701,7 +22083,7 @@
 "new": [
 [
 76,
-88
+97
 ]
 ]
 },
@@ -21799,12 +22181,7 @@
 "n": 18,
 "t": "That is why the five-point plan announced on 10 February 2021 introduces a developer levy at Gateway 2 stage of the new Building Safety Regime, and a new tax which will be brought to bear on the largest housing developers in relation to the money they make from residential properties.",
 "same": false,
-"new": [
-[
-144,
-285
-]
-]
+"new": []
 },
 {
 "n": 19,
@@ -21821,7 +22198,7 @@
 "new": [
 [
 42,
-66
+79
 ]
 ]
 },
@@ -21838,6 +22215,10 @@
 "new": [
 [
 0,
+23
+],
+[
+46,
 117
 ]
 ]
@@ -21900,8 +22281,8 @@
 "same": false,
 "new": [
 [
-10,
-25
+0,
+30
 ]
 ]
 },
@@ -21911,7 +22292,7 @@
 "same": false,
 "new": [
 [
-0,
+61,
 294
 ]
 ]
@@ -21923,7 +22304,7 @@
 "new": [
 [
 0,
-37
+43
 ]
 ]
 }
@@ -21946,8 +22327,8 @@
 "same": false,
 "new": [
 [
-17,
-23
+0,
+27
 ]
 ]
 }
@@ -21984,6 +22365,10 @@
 "new": [
 [
 0,
+78
+],
+[
+120,
 162
 ]
 ]
@@ -22017,7 +22402,7 @@
 "new": [
 [
 0,
-89
+61
 ]
 ]
 },
@@ -22027,7 +22412,11 @@
 "same": false,
 "new": [
 [
-0,
+61,
+147
+],
+[
+172,
 238
 ]
 ]
@@ -22051,7 +22440,7 @@
 "same": false,
 "new": [
 [
-17,
+0,
 30
 ]
 ]
@@ -22062,7 +22451,7 @@
 "same": false,
 "new": [
 [
-0,
+22,
 96
 ]
 ]
@@ -22195,6 +22584,10 @@
 "new": [
 [
 0,
+93
+],
+[
+118,
 153
 ]
 ]
@@ -22206,7 +22599,7 @@
 "new": [
 [
 0,
-292
+270
 ]
 ]
 },
@@ -22249,6 +22642,10 @@
 "new": [
 [
 0,
+70
+],
+[
+106,
 113
 ]
 ]
@@ -22272,7 +22669,7 @@
 "same": false,
 "new": [
 [
-0,
+23,
 139
 ]
 ]
@@ -22301,6 +22698,10 @@
 "new": [
 [
 0,
+119
+],
+[
+141,
 228
 ]
 ]
@@ -22335,12 +22736,7 @@
 "n": 5,
 "t": "For example, the maximum penalty for rape is life imprisonment.",
 "same": false,
-"new": [
-[
-0,
-12
-]
-]
+"new": []
 },
 {
 "n": 6,
@@ -22468,6 +22864,10 @@
 "new": [
 [
 0,
+9
+],
+[
+41,
 216
 ]
 ]
@@ -22497,7 +22897,11 @@
 "same": false,
 "new": [
 [
-0,
+21,
+49
+],
+[
+78,
 193
 ]
 ]
@@ -22511,7 +22915,7 @@
 "new": [
 [
 0,
-169
+140
 ]
 ]
 }
@@ -22547,7 +22951,7 @@
 "same": false,
 "new": [
 [
-28,
+23,
 42
 ]
 ]
@@ -22578,7 +22982,7 @@
 "new": [
 [
 51,
-59
+66
 ]
 ]
 },
@@ -22674,7 +23078,7 @@
 ],
 [
 167,
-189
+196
 ]
 ]
 }
@@ -22776,7 +23180,7 @@
 "same": false,
 "new": [
 [
-57,
+51,
 95
 ]
 ]
@@ -22863,8 +23267,8 @@
 36
 ],
 [
-101,
-182
+120,
+189
 ]
 ]
 },
@@ -22875,6 +23279,10 @@
 "new": [
 [
 0,
+30
+],
+[
+58,
 82
 ]
 ]
@@ -23090,7 +23498,7 @@
 "new": [
 [
 124,
-208
+222
 ]
 ]
 },
@@ -23279,7 +23687,12 @@
 "n": 11,
 "t": "This includes an extra £51m to increase support for rape and domestic abuse victims and will specifically fund over 700 new ISVA and IDVA posts.",
 "same": false,
-"new": []
+"new": [
+[
+124,
+144
+]
+]
 },
 {
 "n": 12,
@@ -23386,6 +23799,10 @@
 "new": [
 [
 0,
+131
+],
+[
+169,
 217
 ]
 ]
@@ -23475,6 +23892,10 @@
 ],
 [
 32,
+52
+],
+[
+78,
 90
 ]
 ]
@@ -23493,7 +23914,7 @@
 "same": false,
 "new": [
 [
-104,
+100,
 162
 ]
 ]
@@ -23519,10 +23940,6 @@
 [
 24,
 55
-],
-[
-91,
-105
 ]
 ]
 },
@@ -23532,8 +23949,12 @@
 "same": false,
 "new": [
 [
+0,
+11
+],
+[
 89,
-135
+151
 ]
 ]
 }
@@ -23545,15 +23966,11 @@
 "same": false,
 "new": [
 [
-3,
+0,
 27
 ],
 [
 105,
-113
-],
-[
-127,
 179
 ]
 ]
@@ -23569,7 +23986,7 @@
 "new": [
 [
 148,
-155
+167
 ]
 ]
 },
@@ -23602,7 +24019,7 @@
 "new": [
 [
 76,
-133
+108
 ]
 ]
 }
@@ -23620,7 +24037,7 @@
 "same": false,
 "new": [
 [
-0,
+102,
 264
 ]
 ]
@@ -23634,6 +24051,10 @@
 "new": [
 [
 0,
+51
+],
+[
+113,
 194
 ]
 ]
@@ -23644,7 +24065,7 @@
 "same": false,
 "new": [
 [
-5,
+0,
 97
 ],
 [
@@ -23660,6 +24081,10 @@
 "new": [
 [
 0,
+27
+],
+[
+105,
 234
 ]
 ]
@@ -23677,10 +24102,6 @@
 ],
 [
 202,
-208
-],
-[
-222,
 251
 ],
 [
@@ -23755,7 +24176,7 @@
 "same": false,
 "new": [
 [
-0,
+71,
 171
 ]
 ]
@@ -23778,7 +24199,7 @@
 "same": false,
 "new": [
 [
-3,
+0,
 11
 ]
 ]
@@ -23833,6 +24254,10 @@
 "new": [
 [
 0,
+94
+],
+[
+117,
 164
 ]
 ]
@@ -23867,7 +24292,7 @@
 "same": false,
 "new": [
 [
-17,
+0,
 37
 ]
 ]
@@ -23882,7 +24307,12 @@
 "n": 18,
 "t": "The EA therefore uses a condition in environmental permits which is based on ‘offence to the senses’; this means that the odour is assessed by the level of offence it causes to the EA officer.",
 "same": false,
-"new": []
+"new": [
+[
+177,
+192
+]
+]
 }
 ],
 [
@@ -24003,6 +24433,10 @@
 "new": [
 [
 0,
+124
+],
+[
+153,
 262
 ]
 ]
@@ -24040,7 +24474,7 @@
 "new": [
 [
 0,
-139
+95
 ]
 ]
 },
@@ -24079,12 +24513,7 @@
 "n": 9,
 "t": "If the plan is accepted, it is incorporated into the site’s environmental permit as an ‘operating technique’.",
 "same": false,
-"new": [
-[
-53,
-73
-]
-]
+"new": []
 },
 {
 "n": 10,
@@ -24101,7 +24530,12 @@
 "n": 11,
 "t": "The EA also imposes a condition that requires operators to use approved measures to manage their activity to minimise odour emissions.",
 "same": false,
-"new": []
+"new": [
+[
+46,
+62
+]
+]
 },
 {
 "n": 12,
@@ -24110,6 +24544,10 @@
 "new": [
 [
 0,
+75
+],
+[
+98,
 137
 ]
 ]
@@ -24135,7 +24573,7 @@
 "new": [
 [
 177,
-186
+198
 ]
 ]
 }
@@ -24191,12 +24629,7 @@
 "n": 23,
 "t": "Local authorities also have a role to play in managing issues considered to be a nuisance, including odour.",
 "same": false,
-"new": [
-[
-91,
-107
-]
-]
+"new": []
 },
 {
 "n": 24,
@@ -24407,7 +24840,12 @@
 "n": 18,
 "t": "We are also investigating what other actions could be taken to better protect seals, such as developing and distributing clear guidelines to boat operators, those partaking in recreational water sports, and the public.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+11
+]
+]
 }
 ]
 ],
@@ -24739,7 +25177,7 @@
 "same": false,
 "new": [
 [
-0,
+42,
 161
 ]
 ]
@@ -24835,6 +25273,14 @@
 "new": [
 [
 0,
+12
+],
+[
+42,
+60
+],
+[
+100,
 219
 ]
 ]
@@ -25104,7 +25550,7 @@
 "new": [
 [
 71,
-120
+128
 ]
 ]
 },
@@ -25113,10 +25559,6 @@
 "t": "The Building Safety Bill is legislating to put this right and ensure a more accountable system for the future.",
 "same": false,
 "new": [
-[
-4,
-19
-],
 [
 47,
 68
@@ -25209,7 +25651,7 @@
 "new": [
 [
 0,
-218
+187
 ]
 ]
 }
@@ -25255,10 +25697,6 @@
 "new": [
 [
 0,
-15
-],
-[
-33,
 65
 ]
 ]
@@ -25385,6 +25823,10 @@
 "new": [
 [
 0,
+32
+],
+[
+51,
 90
 ]
 ]
@@ -25410,7 +25852,7 @@
 "same": false,
 "new": [
 [
-0,
+25,
 149
 ]
 ]
@@ -25469,8 +25911,12 @@
 "same": false,
 "new": [
 [
-0,
-184
+31,
+70
+],
+[
+142,
+157
 ]
 ]
 },
@@ -25565,8 +26011,8 @@
 "same": false,
 "new": [
 [
-17,
-23
+0,
+29
 ]
 ]
 }
@@ -25646,12 +26092,7 @@
 "n": 30,
 "t": "A new Residential Property Developer Tax will apply to the largest residential property developers and aims to raise at least £2bn over 10 years.",
 "same": false,
-"new": [
-[
-99,
-145
-]
-]
+"new": []
 }
 ],
 [
@@ -26078,7 +26519,7 @@
 "same": false,
 "new": [
 [
-6,
+0,
 49
 ]
 ]
@@ -26217,6 +26658,10 @@
 "new": [
 [
 0,
+54
+],
+[
+81,
 324
 ]
 ]
@@ -26263,6 +26708,10 @@
 "new": [
 [
 0,
+131
+],
+[
+161,
 320
 ]
 ]
@@ -26275,7 +26724,7 @@
 "same": false,
 "new": [
 [
-0,
+29,
 214
 ]
 ]
@@ -26297,12 +26746,16 @@
 "same": false,
 "new": [
 [
-21,
+0,
+39
+],
+[
+67,
 75
 ],
 [
 133,
-149
+159
 ]
 ]
 }
@@ -26328,7 +26781,7 @@
 "new": [
 [
 0,
-188
+161
 ]
 ]
 },
@@ -26374,7 +26827,7 @@
 "new": [
 [
 0,
-253
+212
 ]
 ]
 }
@@ -26387,7 +26840,7 @@
 "new": [
 [
 144,
-199
+213
 ]
 ]
 },
@@ -26398,7 +26851,15 @@
 "new": [
 [
 0,
-331
+78
+],
+[
+119,
+215
+],
+[
+250,
+312
 ]
 ]
 }
@@ -26422,6 +26883,10 @@
 "new": [
 [
 0,
+265
+],
+[
+289,
 333
 ]
 ]
@@ -26432,11 +26897,11 @@
 "same": false,
 "new": [
 [
-64,
-70
+0,
+10
 ],
 [
-91,
+64,
 127
 ]
 ]
@@ -26447,7 +26912,7 @@
 "same": false,
 "new": [
 [
-0,
+108,
 335
 ]
 ]
@@ -26463,7 +26928,7 @@
 "new": [
 [
 0,
-108
+81
 ]
 ]
 },
@@ -26485,7 +26950,7 @@
 "new": [
 [
 0,
-186
+138
 ]
 ]
 }
@@ -26497,7 +26962,7 @@
 "same": false,
 "new": [
 [
-0,
+28,
 218
 ]
 ]
@@ -26509,6 +26974,10 @@
 "new": [
 [
 0,
+49
+],
+[
+73,
 181
 ]
 ]
@@ -26520,7 +26989,11 @@
 "new": [
 [
 0,
-169
+90
+],
+[
+125,
+150
 ]
 ]
 },
@@ -26566,6 +27039,10 @@
 "new": [
 [
 0,
+123
+],
+[
+154,
 229
 ]
 ]
@@ -26577,6 +27054,10 @@
 "new": [
 [
 0,
+55
+],
+[
+113,
 189
 ]
 ]
@@ -26589,7 +27070,7 @@
 "same": false,
 "new": [
 [
-0,
+15,
 145
 ]
 ]
@@ -26603,6 +27084,10 @@
 "new": [
 [
 0,
+50
+],
+[
+78,
 294
 ]
 ]
@@ -26702,7 +27187,11 @@
 "same": false,
 "new": [
 [
-0,
+2,
+52
+],
+[
+93,
 227
 ]
 ]
@@ -26715,7 +27204,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 197
 ]
 ]
@@ -26737,8 +27226,8 @@
 "same": false,
 "new": [
 [
-142,
-173
+138,
+162
 ]
 ]
 }
@@ -26774,7 +27263,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 52
 ]
 ]
@@ -26786,7 +27275,7 @@
 "new": [
 [
 63,
-75
+95
 ],
 [
 195,
@@ -26880,7 +27369,12 @@
 "n": 8,
 "t": "Expressions of interest are invited from all NHS trusts in England who would like their plans to be considered, including from Queen Elizabeth Hospital, King’s Lynn.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+27
+]
+]
 }
 ],
 [
@@ -27106,7 +27600,7 @@
 "same": false,
 "new": [
 [
-24,
+0,
 28
 ],
 [
@@ -27290,7 +27784,7 @@
 "same": false,
 "new": [
 [
-0,
+20,
 142
 ]
 ]
@@ -27299,7 +27793,12 @@
 "n": 9,
 "t": "However, where legal aid is provided, the defendant may be liable to contribute towards their defence costs from their income, and if convicted, may be liable to pay any outstanding defence costs from their capital assets.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+14
+]
+]
 },
 {
 "n": 10,
@@ -27360,12 +27859,7 @@
 "n": 7,
 "t": "The ‘Interests of Justice’ merits test identifies if the individual requires the services of a lawyer and for those facing trial at the Crown Court, this test is always passed.",
 "same": false,
-"new": [
-[
-4,
-26
-]
-]
+"new": []
 },
 {
 "n": 8,
@@ -27403,7 +27897,7 @@
 "same": false,
 "new": [
 [
-0,
+20,
 118
 ]
 ]
@@ -27414,7 +27908,7 @@
 "same": false,
 "new": [
 [
-9,
+0,
 16
 ]
 ]
@@ -27642,7 +28136,7 @@
 "same": false,
 "new": [
 [
-0,
+30,
 239
 ]
 ]
@@ -27753,12 +28247,7 @@
 "n": 7,
 "t": "The Joint Committee on Vaccination and Immunisation (JCVI) is the independent body made up of scientists and clinical experts who provide advice to Government on immunisations for the prevention of infections and/or disease following due consideration of the evidence on the burden of disease, on vaccine safety and efficacy and on the impact of immunisation strategies.",
 "same": false,
-"new": [
-[
-4,
-51
-]
-]
+"new": []
 }
 ],
 [
@@ -27792,6 +28281,10 @@
 "new": [
 [
 0,
+27
+],
+[
+64,
 104
 ]
 ]
@@ -27849,8 +28342,8 @@
 "same": false,
 "new": [
 [
-0,
-120
+18,
+79
 ]
 ]
 },
@@ -27881,6 +28374,10 @@
 "new": [
 [
 0,
+74
+],
+[
+101,
 130
 ]
 ]
@@ -27892,6 +28389,14 @@
 "new": [
 [
 0,
+47
+],
+[
+94,
+123
+],
+[
+156,
 174
 ]
 ]
@@ -27935,7 +28440,7 @@
 "same": false,
 "new": [
 [
-6,
+0,
 13
 ],
 [
@@ -27951,14 +28456,6 @@
 "new": [
 [
 26,
-34
-],
-[
-50,
-77
-],
-[
-91,
 124
 ]
 ]
@@ -27969,7 +28466,7 @@
 "same": false,
 "new": [
 [
-35,
+0,
 41
 ]
 ]
@@ -28007,6 +28504,10 @@
 "new": [
 [
 0,
+36
+],
+[
+96,
 139
 ]
 ]
@@ -28016,10 +28517,6 @@
 "t": "A written ministerial statement (WMS) was laid on this issue at the earliest possible opportunity once the House had returned.",
 "same": false,
 "new": [
-[
-2,
-41
-],
 [
 103,
 126
@@ -28032,7 +28529,15 @@
 "same": false,
 "new": [
 [
-0,
+26,
+78
+],
+[
+102,
+125
+],
+[
+153,
 187
 ]
 ]
@@ -28043,7 +28548,7 @@
 "same": false,
 "new": [
 [
-14,
+0,
 143
 ]
 ]
@@ -28055,6 +28560,10 @@
 "new": [
 [
 0,
+41
+],
+[
+65,
 113
 ]
 ]
@@ -28083,12 +28592,7 @@
 "n": 11,
 "t": "Pfizer and Moderna are now authorised for those aged 12-17 years by the MHRA.",
 "same": false,
-"new": [
-[
-65,
-77
-]
-]
+"new": []
 },
 {
 "n": 12,
@@ -28152,7 +28656,7 @@
 "same": false,
 "new": [
 [
-0,
+18,
 36
 ]
 ]
@@ -28324,6 +28828,10 @@
 "new": [
 [
 0,
+12
+],
+[
+52,
 188
 ]
 ]
@@ -28429,6 +28937,10 @@
 "new": [
 [
 0,
+71
+],
+[
+104,
 147
 ]
 ]
@@ -28511,6 +29023,10 @@
 "new": [
 [
 0,
+26
+],
+[
+58,
 156
 ]
 ]
@@ -28606,12 +29122,7 @@
 "n": 1,
 "t": "The UK Health Security Agency (UKHSA) is aware of the European Parliament’s report and of reports and opinions developed by a range of national and international health authorities on the same health topics.",
 "same": false,
-"new": [
-[
-4,
-29
-]
-]
+"new": []
 },
 {
 "n": 2,
@@ -28843,6 +29354,10 @@
 "new": [
 [
 0,
+60
+],
+[
+99,
 136
 ]
 ]
@@ -29063,7 +29578,7 @@
 "new": [
 [
 0,
-250
+224
 ]
 ]
 },
@@ -29086,7 +29601,7 @@
 "same": false,
 "new": [
 [
-0,
+23,
 130
 ]
 ]
@@ -29195,7 +29710,7 @@
 "new": [
 [
 0,
-21
+26
 ]
 ]
 },
@@ -29243,6 +29758,10 @@
 "new": [
 [
 0,
+17
+],
+[
+40,
 151
 ]
 ]
@@ -29269,6 +29788,10 @@
 "new": [
 [
 0,
+50
+],
+[
+73,
 129
 ]
 ]
@@ -29290,18 +29813,18 @@
 "n": 3,
 "t": "Local leadership is also critical to levelling up.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+24
+]
+]
 },
 {
 "n": 4,
 "t": "That is why government is setting itself a mission that, by 2030, every part of England that wants a devolution deal will have one, with powers at or approaching the highest level of devolution, with a simplified, long-term funding settlement.",
 "same": false,
-"new": [
-[
-0,
-11
-]
-]
+"new": []
 }
 ],
 [
@@ -29374,12 +29897,7 @@
 "n": 14,
 "t": "It will also empower citizens with information about their local area, and make it easier for them to engage with local proposals, input into service design and build pride in their place.",
 "same": false,
-"new": [
-[
-0,
-12
-]
-]
+"new": []
 }
 ],
 [
@@ -29559,7 +30077,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 55
 ]
 ]
@@ -29572,7 +30090,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 160
 ]
 ]
@@ -29585,7 +30103,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 104
 ]
 ]
@@ -29638,6 +30156,10 @@
 "new": [
 [
 0,
+158
+],
+[
+189,
 202
 ]
 ]
@@ -29760,7 +30282,7 @@
 "new": [
 [
 79,
-83
+92
 ]
 ]
 },
@@ -29933,7 +30455,12 @@
 "n": 13,
 "t": "96.4% of applications were completed within that timeframe between January and July of 2022.",
 "same": false,
-"new": []
+"new": [
+[
+79,
+92
+]
+]
 },
 {
 "n": 14,
@@ -30034,7 +30561,11 @@
 "new": [
 [
 0,
-241
+70
+],
+[
+95,
+208
 ]
 ]
 }
@@ -30104,6 +30635,10 @@
 "new": [
 [
 0,
+19
+],
+[
+52,
 126
 ]
 ]
@@ -30116,7 +30651,7 @@
 "same": false,
 "new": [
 [
-0,
+35,
 97
 ]
 ]
@@ -30148,7 +30683,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 231
 ]
 ]
@@ -30212,7 +30747,7 @@
 "same": false,
 "new": [
 [
-28,
+0,
 36
 ]
 ]
@@ -30241,7 +30776,7 @@
 5
 ],
 [
-85,
+136,
 177
 ]
 ]
@@ -30265,7 +30800,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 29
 ]
 ]
@@ -30278,7 +30813,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 31
 ]
 ]
@@ -30291,7 +30826,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 22
 ]
 ]
@@ -30304,7 +30839,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 30
 ]
 ]
@@ -30317,7 +30852,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 35
 ]
 ]
@@ -30330,7 +30865,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 31
 ]
 ]
@@ -30343,7 +30878,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 33
 ]
 ]
@@ -30380,7 +30915,7 @@
 "same": false,
 "new": [
 [
-0,
+33,
 86
 ]
 ]
@@ -30529,23 +31064,13 @@
 "n": 3,
 "t": "We are committed to improving access to the countryside in different ways.",
 "same": false,
-"new": [
-[
-0,
-6
-]
-]
+"new": []
 },
 {
 "n": 4,
 "t": "This includes completing the England Coast Path, supporting our network of National Trails, and the intention to create a new National Trail across the north of England.",
 "same": false,
-"new": [
-[
-14,
-48
-]
-]
+"new": []
 },
 {
 "n": 5,
@@ -30590,7 +31115,7 @@
 "new": [
 [
 66,
-74
+87
 ]
 ]
 },
@@ -30665,7 +31190,7 @@
 ],
 [
 106,
-180
+112
 ]
 ]
 }
@@ -30675,12 +31200,7 @@
 "n": 7,
 "t": "This includes supporting our network of National Trails, completing the England Coast Path, and the intention to create a new National Trail across the North of England.",
 "same": false,
-"new": [
-[
-57,
-91
-]
-]
+"new": []
 },
 {
 "n": 8,
@@ -30716,7 +31236,7 @@
 "same": false,
 "new": [
 [
-4,
+0,
 16
 ]
 ]
@@ -30752,12 +31272,7 @@
 "n": 2,
 "t": "The Police Remuneration Review Body (PRRB) gathers and invites parties to submit evidence to inform its decisions.",
 "same": false,
-"new": [
-[
-4,
-35
-]
-]
+"new": []
 },
 {
 "n": 3,
@@ -30848,6 +31363,10 @@
 "new": [
 [
 0,
+17
+],
+[
+61,
 204
 ]
 ]
@@ -31853,6 +32372,10 @@
 "new": [
 [
 0,
+91
+],
+[
+127,
 235
 ]
 ]
@@ -31993,7 +32516,7 @@
 "new": [
 [
 324,
-354
+363
 ]
 ]
 },
@@ -32004,6 +32527,10 @@
 "new": [
 [
 0,
+5
+],
+[
+32,
 212
 ]
 ]
@@ -32034,7 +32561,7 @@
 "new": [
 [
 20,
-35
+43
 ]
 ]
 },
@@ -32188,6 +32715,14 @@
 "new": [
 [
 0,
+80
+],
+[
+134,
+201
+],
+[
+232,
 331
 ]
 ]
@@ -32199,7 +32734,7 @@
 "new": [
 [
 0,
-85
+55
 ]
 ]
 }
@@ -32220,7 +32755,12 @@
 "n": 14,
 "t": "We are committed to species recovery in England, and that is why, within the Environment Act 2021, we have set a new legally binding target to halt the decline in species abundance by 2030.",
 "same": false,
-"new": []
+"new": [
+[
+20,
+36
+]
+]
 },
 {
 "n": 15,
@@ -32232,12 +32772,7 @@
 "n": 16,
 "t": "We are considering the responses to the now closed consultation and the Government will publish its response in due course.",
 "same": false,
-"new": [
-[
-40,
-50
-]
-]
+"new": []
 }
 ],
 [
@@ -32520,12 +33055,7 @@
 "n": 27,
 "t": "In addition, since PIP was introduced 4.5 million initial decisions following an assessment have been made up to March 2022; 9% have been appealed and 4% have been overturned at a tribunal hearing.",
 "same": false,
-"new": [
-[
-0,
-12
-]
-]
+"new": []
 }
 ],
 [
@@ -32628,6 +33158,10 @@
 "new": [
 [
 0,
+108
+],
+[
+172,
 180
 ]
 ]
@@ -32853,7 +33387,7 @@
 "same": false,
 "new": [
 [
-0,
+45,
 83
 ]
 ]
@@ -32864,12 +33398,12 @@
 "same": false,
 "new": [
 [
-16,
+0,
 25
 ],
 [
-93,
-97
+70,
+109
 ]
 ]
 },
@@ -32898,7 +33432,7 @@
 "same": false,
 "new": [
 [
-0,
+20,
 141
 ]
 ]
@@ -32942,6 +33476,10 @@
 "new": [
 [
 0,
+57
+],
+[
+88,
 95
 ]
 ]
@@ -32952,7 +33490,7 @@
 "same": false,
 "new": [
 [
-0,
+19,
 60
 ]
 ]
@@ -32961,7 +33499,12 @@
 "n": 5,
 "t": "The scheme will run for six months covering energy use from 1 October 2022 until 31 March 2023.",
 "same": false,
-"new": []
+"new": [
+[
+60,
+95
+]
+]
 },
 {
 "n": 6,
@@ -33104,6 +33647,10 @@
 "new": [
 [
 0,
+14
+],
+[
+44,
 269
 ]
 ]
@@ -33130,6 +33677,10 @@
 "new": [
 [
 0,
+109
+],
+[
+140,
 209
 ]
 ]
@@ -33342,7 +33893,12 @@
 "n": 3,
 "t": "However, HM Government must balance the views of those who want to repeal or amend breed specific legislation with our responsibility to ensure that the public is properly protected from dog attacks.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+11
+]
+]
 }
 ],
 [
@@ -33500,6 +34056,14 @@
 "new": [
 [
 0,
+53
+],
+[
+94,
+202
+],
+[
+235,
 250
 ]
 ]
@@ -33510,7 +34074,7 @@
 "same": false,
 "new": [
 [
-0,
+31,
 267
 ]
 ]
@@ -33537,7 +34101,12 @@
 "n": 3,
 "t": "However, the Government must balance the views of those who want to repeal or amend breed specific legislation with our responsibility to ensure that the public is properly protected from dog attacks.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+12
+]
+]
 },
 {
 "n": 4,
@@ -33546,6 +34115,10 @@
 "new": [
 [
 0,
+36
+],
+[
+65,
 107
 ]
 ]
@@ -33573,11 +34146,11 @@
 "new": [
 [
 0,
-39
+35
 ],
 [
 69,
-85
+92
 ]
 ]
 }
@@ -33696,7 +34269,7 @@
 "same": false,
 "new": [
 [
-0,
+32,
 130
 ]
 ]
@@ -33710,6 +34283,10 @@
 "new": [
 [
 0,
+23
+],
+[
+64,
 175
 ]
 ]
@@ -33732,7 +34309,7 @@
 "new": [
 [
 31,
-66
+72
 ]
 ]
 }
@@ -33775,7 +34352,7 @@
 "new": [
 [
 32,
-79
+96
 ]
 ]
 },
@@ -33841,7 +34418,7 @@
 "new": [
 [
 0,
-36
+34
 ]
 ]
 },
@@ -33875,7 +34452,7 @@
 "same": false,
 "new": [
 [
-49,
+32,
 64
 ]
 ]
@@ -33887,6 +34464,10 @@
 "new": [
 [
 0,
+42
+],
+[
+62,
 145
 ]
 ]
@@ -33898,7 +34479,7 @@
 "new": [
 [
 0,
-143
+119
 ]
 ]
 },
@@ -34377,7 +34958,7 @@
 "same": false,
 "new": [
 [
-4,
+0,
 14
 ]
 ]
@@ -34442,7 +35023,7 @@
 "same": false,
 "new": [
 [
-12,
+0,
 25
 ]
 ]
@@ -34489,7 +35070,7 @@
 "same": false,
 "new": [
 [
-3,
+0,
 61
 ]
 ]
@@ -34531,7 +35112,12 @@
 "n": 7,
 "t": "These extra-costs benefits are also passports to additional support, such as the Blue Badge scheme, Motability, and Carer’s Allowance for a carer.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+17
+]
+]
 }
 ],
 [
@@ -34655,7 +35241,12 @@
 "n": 2,
 "t": "It is longstanding policy that income-related benefits treat all couples as a single household unit when assessing benefit entitlement.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+25
+]
+]
 },
 {
 "n": 3,
@@ -34694,6 +35285,10 @@
 "new": [
 [
 0,
+155
+],
+[
+175,
 189
 ]
 ]
@@ -34853,6 +35448,10 @@
 "new": [
 [
 0,
+98
+],
+[
+125,
 246
 ]
 ]
@@ -34880,12 +35479,7 @@
 "n": 10,
 "t": "For example, the UK Government has committed over £1.5 billion through the City Region and Growth Deals, helping to boost economic growth and create employment opportunities across all parts of Scotland; the UK Shared Prosperity Fund has awarded £212 million directly to Scottish Local Authorities, freeing them up from EU red tape; and earlier this year, the UK and Scottish Governments made a landmark agreement to establish two new Freeports in Scotland, which will help to regenerate areas, create thousands of high-quality jobs, and attract billions of pounds in inward investment.",
 "same": false,
-"new": [
-[
-204,
-332
-]
-]
+"new": []
 }
 ],
 [
@@ -34988,6 +35582,10 @@
 "new": [
 [
 0,
+13
+],
+[
+58,
 194
 ]
 ]
@@ -35001,6 +35599,10 @@
 "new": [
 [
 0,
+111
+],
+[
+138,
 185
 ]
 ]
@@ -35423,12 +36025,7 @@
 "n": 16,
 "t": "Should the UK Government wish to accept an IHR amendment, then changes to domestic law considered necessary or appropriate to reflect obligations under the IHR amendment, may be required depending on the content of the respective IHR amendment.",
 "same": false,
-"new": [
-[
-187,
-244
-]
-]
+"new": []
 },
 {
 "n": 17,
@@ -35465,7 +36062,7 @@
 "same": false,
 "new": [
 [
-12,
+14,
 64
 ]
 ]
@@ -35550,7 +36147,7 @@
 "same": false,
 "new": [
 [
-0,
+26,
 83
 ]
 ]
@@ -35586,12 +36183,7 @@
 "n": 18,
 "t": "Should the UK Government wish to accept an IHR amendment, then depending on the content of the respective IHR amendment, changes to domestic law considered necessary or appropriate to reflect obligations under the IHR amendment, may be required.",
 "same": false,
-"new": [
-[
-63,
-120
-]
-]
+"new": []
 },
 {
 "n": 19,
@@ -35616,6 +36208,10 @@
 "new": [
 [
 0,
+16
+],
+[
+32,
 221
 ]
 ]
@@ -35643,12 +36239,7 @@
 "n": 1,
 "t": "NHS England (NHSE) published the National Infection Prevention and Control Manual (NIPCM) - in April 2022.",
 "same": false,
-"new": [
-[
-0,
-11
-]
-]
+"new": []
 },
 {
 "n": 2,
@@ -35660,12 +36251,7 @@
 "n": 3,
 "t": "The NIPCM is mandatory across NHSE or settings where NHSE services are delivered and is complemented by pathogen/disease specific guidance produced by the UK Health Security Agency (UKHSA).",
 "same": false,
-"new": [
-[
-151,
-180
-]
-]
+"new": []
 }
 ],
 [
@@ -35779,6 +36365,14 @@
 "new": [
 [
 0,
+69
+],
+[
+103,
+170
+],
+[
+209,
 232
 ]
 ]
@@ -35972,7 +36566,7 @@
 "new": [
 [
 0,
-218
+161
 ]
 ]
 }
@@ -35998,6 +36592,10 @@
 "new": [
 [
 0,
+9
+],
+[
+46,
 365
 ]
 ]
@@ -36034,7 +36632,7 @@
 "same": false,
 "new": [
 [
-0,
+79,
 196
 ]
 ]
@@ -36057,6 +36655,14 @@
 "new": [
 [
 0,
+66
+],
+[
+82,
+97
+],
+[
+140,
 243
 ]
 ]
@@ -36270,7 +36876,11 @@
 "same": false,
 "new": [
 [
-0,
+19,
+49
+],
+[
+70,
 157
 ]
 ]
@@ -36441,7 +37051,11 @@
 "same": false,
 "new": [
 [
-0,
+19,
+89
+],
+[
+111,
 249
 ]
 ]
@@ -36729,7 +37343,7 @@
 "new": [
 [
 108,
-113
+116
 ],
 [
 152,
@@ -36746,7 +37360,7 @@
 "new": [
 [
 0,
-175
+152
 ]
 ]
 },
@@ -36757,6 +37371,14 @@
 "new": [
 [
 0,
+67
+],
+[
+90,
+157
+],
+[
+172,
 210
 ]
 ]
@@ -36793,6 +37415,10 @@
 "new": [
 [
 0,
+81
+],
+[
+117,
 249
 ]
 ]
@@ -36902,6 +37528,10 @@
 "new": [
 [
 0,
+233
+],
+[
+248,
 309
 ]
 ]
@@ -37015,11 +37645,7 @@
 "same": false,
 "new": [
 [
-51,
-69
-],
-[
-89,
+31,
 97
 ],
 [
@@ -37187,7 +37813,7 @@
 "new": [
 [
 0,
-142
+94
 ]
 ]
 }
@@ -37200,19 +37826,11 @@
 "new": [
 [
 24,
-71
-],
-[
-92,
-105
+124
 ],
 [
 163,
 175
-],
-[
-194,
-204
 ]
 ]
 },
@@ -37231,7 +37849,7 @@
 "new": [
 [
 0,
-155
+136
 ]
 ]
 },
@@ -37242,7 +37860,7 @@
 "new": [
 [
 0,
-87
+62
 ]
 ]
 }
@@ -37400,6 +38018,10 @@
 "new": [
 [
 287,
+331
+],
+[
+347,
 474
 ]
 ]
@@ -37418,7 +38040,15 @@
 "same": false,
 "new": [
 [
-0,
+76,
+102
+],
+[
+120,
+250
+],
+[
+282,
 328
 ]
 ]
@@ -37432,7 +38062,15 @@
 "new": [
 [
 0,
-465
+88
+],
+[
+127,
+199
+],
+[
+336,
+346
 ]
 ]
 },
@@ -37451,7 +38089,7 @@
 "new": [
 [
 0,
-204
+151
 ]
 ]
 },
@@ -37473,6 +38111,10 @@
 "new": [
 [
 0,
+59
+],
+[
+94,
 160
 ]
 ]
@@ -37502,7 +38144,7 @@
 "new": [
 [
 0,
-8
+10
 ],
 [
 45,
@@ -37523,6 +38165,10 @@
 ],
 [
 47,
+51
+],
+[
+90,
 119
 ]
 ]
@@ -37586,7 +38232,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 62
 ]
 ]
@@ -37599,8 +38245,8 @@
 "same": false,
 "new": [
 [
-0,
-78
+2,
+47
 ]
 ]
 }
@@ -37620,7 +38266,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 26
 ]
 ]
@@ -37634,7 +38280,7 @@
 "new": [
 [
 0,
-231
+178
 ]
 ]
 }
@@ -37660,6 +38306,10 @@
 "new": [
 [
 0,
+110
+],
+[
+153,
 224
 ]
 ]
@@ -37735,7 +38385,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 31
 ]
 ]
@@ -37748,7 +38398,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 84
 ]
 ]
@@ -37761,7 +38411,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 37
 ]
 ]
@@ -37894,7 +38544,7 @@
 "new": [
 [
 83,
-90
+98
 ]
 ]
 },
@@ -37905,6 +38555,10 @@
 "new": [
 [
 0,
+28
+],
+[
+61,
 79
 ]
 ]
@@ -37916,6 +38570,10 @@
 "new": [
 [
 0,
+38
+],
+[
+62,
 164
 ]
 ]
@@ -37934,10 +38592,6 @@
 [
 24,
 31
-],
-[
-114,
-125
 ]
 ]
 },
@@ -37948,10 +38602,14 @@
 "new": [
 [
 0,
-35
+22
 ],
 [
 63,
+81
+],
+[
+119,
 174
 ]
 ]
@@ -38023,7 +38681,7 @@
 ],
 [
 149,
-163
+169
 ]
 ]
 },
@@ -38034,6 +38692,14 @@
 "new": [
 [
 0,
+20
+],
+[
+40,
+137
+],
+[
+167,
 181
 ]
 ]
@@ -38100,6 +38766,10 @@
 [
 0,
 31
+],
+[
+56,
+73
 ]
 ]
 },
@@ -38110,7 +38780,7 @@
 "new": [
 [
 84,
-90
+98
 ]
 ]
 }
@@ -38142,7 +38812,7 @@
 "new": [
 [
 0,
-15
+10
 ],
 [
 74,
@@ -38184,7 +38854,7 @@
 "same": false,
 "new": [
 [
-13,
+0,
 82
 ],
 [
@@ -38193,7 +38863,7 @@
 ],
 [
 188,
-209
+215
 ]
 ]
 },
@@ -38204,6 +38874,10 @@
 "new": [
 [
 0,
+33
+],
+[
+53,
 106
 ]
 ]
@@ -38230,6 +38904,14 @@
 "new": [
 [
 0,
+57
+],
+[
+78,
+87
+],
+[
+130,
 139
 ]
 ]
@@ -38241,7 +38923,11 @@
 "new": [
 [
 0,
-229
+144
+],
+[
+168,
+210
 ]
 ]
 },
@@ -38318,7 +39004,7 @@
 "same": false,
 "new": [
 [
-0,
+55,
 246
 ]
 ]
@@ -38331,7 +39017,11 @@
 "same": false,
 "new": [
 [
-0,
+22,
+28
+],
+[
+52,
 170
 ]
 ]
@@ -38343,7 +39033,7 @@
 "new": [
 [
 0,
-240
+161
 ]
 ]
 },
@@ -38544,7 +39234,7 @@
 "new": [
 [
 0,
-126
+100
 ]
 ]
 },
@@ -38555,7 +39245,7 @@
 "new": [
 [
 0,
-177
+147
 ]
 ]
 }
@@ -38567,11 +39257,7 @@
 "same": false,
 "new": [
 [
-0,
-35
-],
-[
-65,
+22,
 73
 ]
 ]
@@ -38793,7 +39479,7 @@
 "new": [
 [
 0,
-111
+68
 ]
 ]
 }
@@ -38953,12 +39639,7 @@
 "n": 2,
 "t": "It is right that tech companies should take responsibility to ensure their products are safe for UK children, and the Online Safety Act 2023 (the ‘Act’) is a crucial tool in holding them to account for this.",
 "same": false,
-"new": [
-[
-141,
-152
-]
-]
+"new": []
 }
 ],
 [
@@ -38969,7 +39650,7 @@
 "new": [
 [
 231,
-293
+255
 ]
 ]
 }
@@ -38981,7 +39662,11 @@
 "same": false,
 "new": [
 [
-0,
+27,
+63
+],
+[
+93,
 132
 ]
 ]
@@ -38992,7 +39677,7 @@
 "same": false,
 "new": [
 [
-0,
+77,
 197
 ]
 ]
@@ -39002,6 +39687,10 @@
 "t": "This month, the government has commissioned a feasibility study into future research to understand the ongoing impact of smartphones and social media on children, to enhance the evidence base in this area.",
 "same": false,
 "new": [
+[
+0,
+30
+],
 [
 166,
 173
@@ -39033,7 +39722,7 @@
 "same": false,
 "new": [
 [
-0,
+29,
 133
 ]
 ]
@@ -39253,7 +39942,7 @@
 "same": false,
 "new": [
 [
-0,
+27,
 209
 ]
 ]
@@ -39270,7 +39959,7 @@
 "same": false,
 "new": [
 [
-0,
+20,
 67
 ]
 ]
@@ -39317,6 +40006,10 @@
 "new": [
 [
 0,
+11
+],
+[
+75,
 278
 ]
 ]
@@ -39339,7 +40032,7 @@
 "new": [
 [
 0,
-4
+26
 ]
 ]
 }
@@ -39351,7 +40044,11 @@
 "same": false,
 "new": [
 [
-0,
+29,
+72
+],
+[
+101,
 204
 ]
 ]
@@ -39441,6 +40138,10 @@
 "new": [
 [
 123,
+133
+],
+[
+175,
 208
 ]
 ]
@@ -39554,12 +40255,8 @@
 "same": false,
 "new": [
 [
-8,
+0,
 50
-],
-[
-81,
-88
 ]
 ]
 }
@@ -39689,6 +40386,10 @@
 "new": [
 [
 0,
+118
+],
+[
+149,
 236
 ]
 ]
@@ -39749,7 +40450,7 @@
 "same": false,
 "new": [
 [
-8,
+0,
 90
 ]
 ]
@@ -39956,7 +40657,7 @@
 "new": [
 [
 0,
-74
+39
 ]
 ]
 },
@@ -39967,7 +40668,7 @@
 "new": [
 [
 88,
-119
+130
 ]
 ]
 },
@@ -40232,12 +40933,7 @@
 "n": 5,
 "t": "Supporting Cadets in schools - the Cadet Expansion Programme (CEP): Recognising the benefits of cadet activity to Young People and Society and in schools, the joint MOD/DfE CEP was launched in 2012.",
 "same": false,
-"new": [
-[
-29,
-67
-]
-]
+"new": []
 },
 {
 "n": 6,
@@ -40267,7 +40963,12 @@
 "n": 10,
 "t": "We are currently at approximately 90% of aspiration.",
 "same": false,
-"new": []
+"new": [
+[
+34,
+52
+]
+]
 },
 {
 "n": 11,
@@ -40287,16 +40988,7 @@
 "n": 13,
 "t": "School Staff Instructors (SSI): The School Staff Instructors are considered a vital component for the successful delivery of school-based cadets and the MOD remunerates School Staff Instructors through the mechanism of volunteer allowance and this level of support has remained unchanged.",
 "same": false,
-"new": [
-[
-36,
-60
-],
-[
-169,
-193
-]
-]
+"new": []
 },
 {
 "n": 14,
@@ -40311,7 +41003,7 @@
 "new": [
 [
 65,
-85
+100
 ]
 ]
 },
@@ -40378,12 +41070,7 @@
 "n": 5,
 "t": "Supporting Cadets in schools: recognising the benefits of cadet activity to young people and society, and in schools, the joint MOD/DfE the Cadet Expansion Programme (CEP) was launched in 2012.",
 "same": false,
-"new": [
-[
-136,
-165
-]
-]
+"new": []
 },
 {
 "n": 6,
@@ -40416,7 +41103,7 @@
 "new": [
 [
 34,
-45
+57
 ]
 ]
 },
@@ -40462,7 +41149,7 @@
 "new": [
 [
 65,
-90
+105
 ]
 ]
 },
@@ -40972,6 +41659,14 @@
 "new": [
 [
 0,
+29
+],
+[
+70,
+133
+],
+[
+175,
 208
 ]
 ]
@@ -40984,16 +41679,12 @@
 "same": false,
 "new": [
 [
-0,
-19
-],
-[
 59,
 95
 ],
 [
-132,
-140
+116,
+149
 ]
 ]
 },
@@ -41007,12 +41698,8 @@
 33
 ],
 [
-59,
-80
-],
-[
 140,
-149
+169
 ]
 ]
 }
@@ -41051,6 +41738,10 @@
 "new": [
 [
 0,
+324
+],
+[
+351,
 378
 ]
 ]
@@ -41103,6 +41794,10 @@
 "new": [
 [
 0,
+167
+],
+[
+194,
 272
 ]
 ]
@@ -41123,8 +41818,8 @@
 "same": false,
 "new": [
 [
-0,
-50
+2,
+38
 ]
 ]
 }
@@ -41135,10 +41830,6 @@
 "t": "• ensuring all children and young people have the support they need to achieve and thrive;",
 "same": false,
 "new": [
-[
-0,
-10
-],
 [
 41,
 67
@@ -41154,7 +41845,7 @@
 "new": [
 [
 81,
-142
+116
 ]
 ]
 }
@@ -41166,8 +41857,8 @@
 "same": false,
 "new": [
 [
-0,
-51
+2,
+39
 ],
 [
 88,
@@ -41184,7 +41875,7 @@
 "new": [
 [
 114,
-131
+151
 ]
 ]
 }
@@ -41277,8 +41968,8 @@
 "same": false,
 "new": [
 [
-75,
-142
+90,
+109
 ]
 ]
 },
@@ -41296,7 +41987,15 @@
 "same": false,
 "new": [
 [
-0,
+45,
+64
+],
+[
+122,
+136
+],
+[
+171,
 238
 ]
 ]
@@ -41393,8 +42092,8 @@
 "same": false,
 "new": [
 [
-0,
-191
+49,
+161
 ]
 ]
 }
@@ -41407,7 +42106,7 @@
 "new": [
 [
 57,
-88
+92
 ]
 ]
 }
@@ -41433,12 +42132,7 @@
 "n": 3,
 "t": "This Government will restore our chalk streams to better ecological health, fixing the systemic issues in the water system is essential to address the multiple pressures facing chalk streams.",
 "same": false,
-"new": [
-[
-0,
-75
-]
-]
+"new": []
 }
 ],
 [
@@ -41460,7 +42154,7 @@
 "new": [
 [
 0,
-112
+28
 ]
 ]
 },
@@ -41482,6 +42176,10 @@
 "new": [
 [
 0,
+120
+],
+[
+146,
 178
 ]
 ]
@@ -41505,7 +42203,7 @@
 "same": false,
 "new": [
 [
-7,
+0,
 14
 ]
 ]
@@ -41607,7 +42305,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 256
 ]
 ]
@@ -41620,8 +42318,8 @@
 "same": false,
 "new": [
 [
-0,
-226
+49,
+196
 ]
 ]
 }
@@ -41634,7 +42332,11 @@
 "new": [
 [
 57,
-138
+64
+],
+[
+96,
+143
 ]
 ]
 }
@@ -41691,7 +42393,7 @@
 "same": false,
 "new": [
 [
-22,
+0,
 33
 ],
 [
@@ -41700,7 +42402,7 @@
 ],
 [
 236,
-249
+260
 ]
 ]
 },
@@ -41710,8 +42412,16 @@
 "same": false,
 "new": [
 [
+0,
+27
+],
+[
 66,
 115
+],
+[
+147,
+170
 ]
 ]
 }
@@ -41723,7 +42433,7 @@
 "same": false,
 "new": [
 [
-0,
+38,
 195
 ]
 ]
@@ -41735,7 +42445,7 @@
 "new": [
 [
 0,
-155
+107
 ]
 ]
 }
@@ -41753,8 +42463,8 @@
 "same": false,
 "new": [
 [
-150,
-162
+0,
+40
 ]
 ]
 }
@@ -41765,10 +42475,6 @@
 "t": "A central part of the 10-Year Health Plan will be our workforce and how we ensure we train and provide the staff, technology and infrastructure the NHS needs to care for patients across our communities.",
 "same": false,
 "new": [
-[
-75,
-84
-],
 [
 114,
 143
@@ -41781,7 +42487,7 @@
 "same": false,
 "new": [
 [
-69,
+66,
 146
 ]
 ]
@@ -41850,7 +42556,12 @@
 "n": 16,
 "t": "There are currently no plans to add to the list of conditions that give entitlement to free prescriptions.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+19
+]
+]
 },
 {
 "n": 17,
@@ -41867,7 +42578,7 @@
 ],
 [
 145,
-152
+162
 ]
 ]
 },
@@ -41883,7 +42594,7 @@
 "same": false,
 "new": [
 [
-15,
+0,
 22
 ]
 ]
@@ -41907,8 +42618,8 @@
 "same": false,
 "new": [
 [
-206,
-326
+215,
+225
 ]
 ]
 },
@@ -41931,7 +42642,11 @@
 "same": false,
 "new": [
 [
-0,
+36,
+184
+],
+[
+215,
 272
 ]
 ]
@@ -42013,7 +42728,7 @@
 "new": [
 [
 59,
-65
+88
 ]
 ]
 },
@@ -42021,7 +42736,16 @@
 "n": 2,
 "t": "Nationally, there are initiatives supporting service improvement and better care for Parkinson’s patients, including the RightCare Progressive Neurological Conditions Toolkit and the Getting It Right First Time Neurology Programme.",
 "same": false,
-"new": []
+"new": [
+[
+85,
+106
+],
+[
+211,
+231
+]
+]
 },
 {
 "n": 3,
@@ -42030,6 +42754,14 @@
 "new": [
 [
 0,
+34
+],
+[
+73,
+92
+],
+[
+124,
 233
 ]
 ]
@@ -42042,8 +42774,8 @@
 "same": false,
 "new": [
 [
-0,
-169
+38,
+121
 ]
 ]
 }
@@ -42076,7 +42808,7 @@
 "new": [
 [
 66,
-72
+75
 ]
 ]
 },
@@ -42093,6 +42825,10 @@
 "t": "In January, NHSE published a new Elective Reform Plan, which sets out a whole system approach to hitting the 18-week referral to treatment target by 2029.",
 "same": false,
 "new": [
+[
+0,
+28
+],
 [
 149,
 154
@@ -42202,6 +42938,10 @@
 [
 0,
 6
+],
+[
+129,
+142
 ]
 ]
 },
@@ -42238,7 +42978,7 @@
 "new": [
 [
 0,
-123
+12
 ]
 ]
 }
@@ -42250,7 +42990,7 @@
 "same": false,
 "new": [
 [
-46,
+36,
 55
 ]
 ]
@@ -42360,7 +43100,7 @@
 "same": false,
 "new": [
 [
-15,
+0,
 55
 ],
 [
@@ -42466,7 +43206,7 @@
 "new": [
 [
 0,
-52
+62
 ]
 ]
 },
@@ -42529,7 +43269,7 @@
 "new": [
 [
 0,
-112
+66
 ]
 ]
 }
@@ -42602,12 +43342,7 @@
 "n": 6,
 "t": "More broadly, the Department is developing an overarching approach to animal welfare and has initiated a series of meetings with key animal welfare stakeholders as part of this work.",
 "same": false,
-"new": [
-[
-0,
-88
-]
-]
+"new": []
 },
 {
 "n": 7,
@@ -42616,7 +43351,7 @@
 "new": [
 [
 33,
-41
+56
 ]
 ]
 }
@@ -42677,8 +43412,12 @@
 "same": false,
 "new": [
 [
+0,
+23
+],
+[
 108,
-113
+119
 ]
 ]
 },
@@ -42713,14 +43452,6 @@
 "same": false,
 "new": [
 [
-0,
-33
-],
-[
-120,
-131
-],
-[
 193,
 240
 ]
@@ -42734,15 +43465,7 @@
 "same": false,
 "new": [
 [
-45,
-54
-],
-[
 107,
-117
-],
-[
-144,
 165
 ]
 ]
@@ -42791,8 +43514,8 @@
 "same": false,
 "new": [
 [
-0,
-14
+55,
+65
 ]
 ]
 },
@@ -42962,7 +43685,7 @@
 "same": false,
 "new": [
 [
-0,
+39,
 207
 ]
 ]
@@ -42972,10 +43695,6 @@
 "t": "The ban on XL bullies is an important measure to protect public safety and this Government is committed to ensuring that the ban is fully implemented and enforced to safeguard our communities from dangerous dogs.",
 "same": false,
 "new": [
-[
-75,
-90
-],
 [
 138,
 153
@@ -43000,12 +43719,7 @@
 "n": 27,
 "t": "As part of this work, the Government has reconvened the Responsible Dog Ownership Taskforce.",
 "same": false,
-"new": [
-[
-0,
-21
-]
-]
+"new": []
 },
 {
 "n": 28,
@@ -43053,7 +43767,7 @@
 "new": [
 [
 0,
-109
+83
 ]
 ]
 }
@@ -43101,7 +43815,11 @@
 "new": [
 [
 0,
-244
+61
+],
+[
+184,
+200
 ]
 ]
 },
@@ -43125,10 +43843,6 @@
 "new": [
 [
 0,
-35
-],
-[
-49,
 65
 ]
 ]
@@ -43141,6 +43855,10 @@
 [
 45,
 63
+],
+[
+116,
+145
 ]
 ]
 },
@@ -43181,7 +43899,7 @@
 "same": false,
 "new": [
 [
-25,
+19,
 36
 ]
 ]
@@ -43190,7 +43908,12 @@
 "n": 17,
 "t": "If further steps are needed, for example further veterinary treatment or rehoming an animal, a court order may be applied for.",
 "same": false,
-"new": []
+"new": [
+[
+73,
+84
+]
+]
 }
 ],
 [
@@ -43201,6 +43924,10 @@
 "new": [
 [
 0,
+22
+],
+[
+49,
 77
 ]
 ]
@@ -43242,7 +43969,7 @@
 "same": false,
 "new": [
 [
-0,
+24,
 306
 ]
 ]
@@ -43292,6 +44019,10 @@
 "new": [
 [
 0,
+67
+],
+[
+89,
 158
 ]
 ]
@@ -43410,6 +44141,10 @@
 "new": [
 [
 0,
+88
+],
+[
+117,
 245
 ]
 ]
@@ -43434,7 +44169,7 @@
 "new": [
 [
 0,
-126
+72
 ]
 ]
 },
@@ -43455,7 +44190,7 @@
 "same": false,
 "new": [
 [
-0,
+66,
 186
 ]
 ]
@@ -43467,7 +44202,11 @@
 "new": [
 [
 0,
-191
+85
+],
+[
+116,
+158
 ]
 ]
 }
@@ -43498,7 +44237,7 @@
 "same": false,
 "new": [
 [
-0,
+44,
 339
 ]
 ]
@@ -43523,7 +44262,7 @@
 "new": [
 [
 0,
-82
+53
 ]
 ]
 },
@@ -43545,6 +44284,10 @@
 "new": [
 [
 0,
+145
+],
+[
+173,
 223
 ]
 ]
@@ -43623,12 +44366,7 @@
 "n": 2,
 "t": "We are focusing on improving inclusivity and expertise in mainstream schools and are working with families and education and care experts to deliver this in the best interests of all children.",
 "same": false,
-"new": [
-[
-0,
-6
-]
-]
+"new": []
 }
 ],
 [
@@ -43649,7 +44387,7 @@
 "same": false,
 "new": [
 [
-0,
+63,
 195
 ]
 ]
@@ -43671,12 +44409,7 @@
 "n": 6,
 "t": "Our review of content for the ITTECF paid particular attention to the needs of trainees and Early Careers Teachers when supporting pupils with SEND, and we tested this approach with SEND educational experts.",
 "same": false,
-"new": [
-[
-149,
-207
-]
-]
+"new": []
 },
 {
 "n": 7,
@@ -43684,12 +44417,16 @@
 "same": false,
 "new": [
 [
-3,
+0,
 15
 ],
 [
 212,
-271
+221
+],
+[
+264,
+280
 ]
 ]
 },
@@ -43708,6 +44445,10 @@
 "new": [
 [
 0,
+82
+],
+[
+127,
 345
 ]
 ]
@@ -43779,7 +44520,7 @@
 "new": [
 [
 0,
-268
+230
 ]
 ]
 },
@@ -43790,7 +44531,7 @@
 "new": [
 [
 0,
-232
+192
 ]
 ]
 }
@@ -43868,12 +44609,7 @@
 "n": 4,
 "t": "That is why we published the Digital Inclusion Action Plan, which sets out our immediate actions to deliver digital inclusion for everyone across the UK, regardless of their circumstances.",
 "same": false,
-"new": [
-[
-0,
-11
-]
-]
+"new": []
 },
 {
 "n": 5,
@@ -43882,6 +44618,10 @@
 "new": [
 [
 0,
+31
+],
+[
+74,
 146
 ]
 ]
@@ -43989,7 +44729,7 @@
 "same": false,
 "new": [
 [
-5,
+0,
 30
 ],
 [
@@ -44027,7 +44767,7 @@
 "new": [
 [
 110,
-174
+203
 ]
 ]
 },
@@ -44081,7 +44821,7 @@
 "new": [
 [
 0,
-122
+89
 ]
 ]
 },
@@ -44185,7 +44925,7 @@
 "same": false,
 "new": [
 [
-0,
+42,
 221
 ]
 ]
@@ -44279,7 +45019,7 @@
 "same": false,
 "new": [
 [
-4,
+0,
 33
 ]
 ]
@@ -44310,7 +45050,7 @@
 "new": [
 [
 0,
-175
+141
 ]
 ]
 },
@@ -44344,7 +45084,7 @@
 "same": false,
 "new": [
 [
-0,
+161,
 208
 ]
 ]
@@ -44391,7 +45131,12 @@
 "n": 19,
 "t": "This allows a relative or carer to act on the patient’s behalf, so that they can help them manage their health and care.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+13
+]
+]
 }
 ],
 [
@@ -44422,7 +45167,7 @@
 "new": [
 [
 110,
-118
+147
 ]
 ]
 }
@@ -44829,8 +45574,8 @@
 "same": false,
 "new": [
 [
-44,
-65
+32,
+86
 ]
 ]
 },
@@ -44838,7 +45583,12 @@
 "n": 8,
 "t": "These activities are therefore not currently in scope of the effective moratorium in England.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+30
+]
+]
 }
 ],
 [
@@ -44848,7 +45598,7 @@
 "same": false,
 "new": [
 [
-0,
+32,
 150
 ]
 ]
@@ -44895,6 +45645,10 @@
 "new": [
 [
 0,
+60
+],
+[
+93,
 133
 ]
 ]
@@ -44963,6 +45717,14 @@
 "new": [
 [
 0,
+40
+],
+[
+104,
+123
+],
+[
+171,
 182
 ]
 ]
@@ -44976,7 +45738,7 @@
 "new": [
 [
 0,
-251
+218
 ]
 ]
 }
@@ -45017,7 +45779,7 @@
 "same": false,
 "new": [
 [
-4,
+0,
 10
 ]
 ]
@@ -45030,7 +45792,7 @@
 "same": false,
 "new": [
 [
-15,
+0,
 26
 ],
 [
@@ -45045,7 +45807,7 @@
 "same": false,
 "new": [
 [
-0,
+19,
 125
 ]
 ]
@@ -45073,7 +45835,7 @@
 "new": [
 [
 0,
-100
+63
 ]
 ]
 },
@@ -45114,12 +45876,8 @@
 "same": false,
 "new": [
 [
-4,
+0,
 18
-],
-[
-52,
-75
 ]
 ]
 }
@@ -45131,7 +45889,7 @@
 "same": false,
 "new": [
 [
-15,
+0,
 26
 ],
 [
@@ -45153,6 +45911,10 @@
 "new": [
 [
 0,
+130
+],
+[
+161,
 394
 ]
 ]
@@ -45163,7 +45925,7 @@
 "same": false,
 "new": [
 [
-0,
+19,
 162
 ]
 ]
@@ -45238,7 +46000,7 @@
 "same": false,
 "new": [
 [
-8,
+0,
 12
 ],
 [
@@ -45319,12 +46081,7 @@
 "n": 7,
 "t": "It is for schools to find reasonable ways, in accordance with the law, to ensure every child’s right to access clean and safe toilet facilities when they need them: Advice on standards for school premises",
 "same": false,
-"new": [
-[
-165,
-204
-]
-]
+"new": []
 }
 ],
 [
@@ -45853,12 +46610,7 @@
 "n": 10,
 "t": "The government’s response to this consultation is available on The government will consider the potential role of this labelling as part of the ongoing development of the government’s wider animal welfare strategy.",
 "same": false,
-"new": [
-[
-0,
-62
-]
-]
+"new": []
 },
 {
 "n": 11,
@@ -45867,6 +46619,10 @@
 "new": [
 [
 0,
+30
+],
+[
+50,
 163
 ]
 ]
@@ -45897,6 +46653,10 @@
 "new": [
 [
 0,
+110
+],
+[
+136,
 221
 ]
 ]
@@ -46068,6 +46828,10 @@
 "new": [
 [
 0,
+126
+],
+[
+151,
 163
 ]
 ]
@@ -46080,7 +46844,7 @@
 "same": false,
 "new": [
 [
-15,
+0,
 26
 ],
 [
@@ -46117,12 +46881,7 @@
 "n": 9,
 "t": "For this fireworks season, to ensure people continue to use fireworks in a safe and considerate manner, the Government has launched a fireworks campaign for this fireworks season to provide guidance on minimising the impacts of fireworks on animal welfare and encouraging responsible use.",
 "same": false,
-"new": [
-[
-0,
-26
-]
-]
+"new": []
 },
 {
 "n": 10,
@@ -46265,7 +47024,7 @@
 "same": false,
 "new": [
 [
-0,
+118,
 146
 ],
 [
@@ -46289,10 +47048,6 @@
 "new": [
 [
 0,
-17
-],
-[
-43,
 59
 ]
 ]
@@ -46392,7 +47147,7 @@
 "same": false,
 "new": [
 [
-12,
+0,
 23
 ]
 ]
@@ -46438,7 +47193,7 @@
 "new": [
 [
 0,
-50
+71
 ]
 ]
 }
@@ -46480,7 +47235,7 @@
 "same": false,
 "new": [
 [
-0,
+60,
 153
 ]
 ]
@@ -46562,6 +47317,10 @@
 "new": [
 [
 0,
+16
+],
+[
+45,
 161
 ]
 ]
@@ -46584,6 +47343,10 @@
 "new": [
 [
 0,
+69
+],
+[
+146,
 223
 ]
 ]
@@ -46597,7 +47360,7 @@
 "new": [
 [
 86,
-134
+159
 ]
 ]
 },
@@ -46709,7 +47472,12 @@
 "n": 24,
 "t": "Menopause treatment options, including Hormone Replacement Therapy (HRT), can be used to treat symptoms including mood problems and anxiety.",
 "same": false,
-"new": []
+"new": [
+[
+67,
+77
+]
+]
 },
 {
 "n": 25,
@@ -46754,7 +47522,7 @@
 "same": false,
 "new": [
 [
-70,
+60,
 104
 ]
 ]
@@ -46790,6 +47558,10 @@
 "new": [
 [
 0,
+52
+],
+[
+92,
 245
 ]
 ]
@@ -46800,8 +47572,8 @@
 "same": false,
 "new": [
 [
-89,
-120
+85,
+135
 ]
 ]
 }
@@ -46824,7 +47596,7 @@
 "same": false,
 "new": [
 [
-72,
+68,
 94
 ]
 ]
@@ -46974,7 +47746,7 @@
 "new": [
 [
 0,
-154
+97
 ]
 ]
 },
@@ -46985,6 +47757,10 @@
 "new": [
 [
 0,
+120
+],
+[
+150,
 252
 ]
 ]
@@ -47072,7 +47848,12 @@
 "n": 30,
 "t": "In 2025, we also announced that menopause questions will be included in routine NHS health checks for over-40s, raising awareness of symptoms and giving women the confidence to seek help.",
 "same": false,
-"new": []
+"new": [
+[
+0,
+16
+]
+]
 }
 ]
 ],
@@ -47164,6 +47945,10 @@
 "new": [
 [
 0,
+36
+],
+[
+63,
 148
 ]
 ]
@@ -47484,6 +48269,10 @@
 "new": [
 [
 0,
+6
+],
+[
+30,
 54
 ]
 ]
@@ -47554,7 +48343,7 @@
 "new": [
 [
 49,
-64
+70
 ]
 ]
 }
@@ -47757,7 +48546,7 @@
 "same": false,
 "new": [
 [
-0,
+71,
 170
 ]
 ]
@@ -47844,12 +48633,7 @@
 "n": 27,
 "t": "In addition, individuals can also submit complaints to Ofcom where they think a provider is failing to comply with their duties.",
 "same": false,
-"new": [
-[
-0,
-12
-]
-]
+"new": []
 },
 {
 "n": 28,
@@ -47903,7 +48687,12 @@
 "n": 35,
 "t": "Ofcom’s approach and timeline for implementation is here:",
 "same": false,
-"new": []
+"new": [
+[
+49,
+57
+]
+]
 }
 ]
 ],
@@ -48216,6 +49005,10 @@
 "new": [
 [
 0,
+70
+],
+[
+101,
 273
 ]
 ]
@@ -48283,12 +49076,7 @@
 "n": 1,
 "t": "Teaching Assistants play an important role in supporting children to achieve and thrive in all schools, including special schools.",
 "same": false,
-"new": [
-[
-88,
-130
-]
-]
+"new": []
 }
 ],
 [
@@ -48299,6 +49087,10 @@
 "new": [
 [
 0,
+11
+],
+[
+43,
 55
 ]
 ]
@@ -48320,8 +49112,8 @@
 "same": false,
 "new": [
 [
-0,
-134
+39,
+91
 ]
 ]
 },
@@ -48369,7 +49161,7 @@
 "new": [
 [
 0,
-137
+93
 ]
 ]
 }
@@ -48382,6 +49174,10 @@
 "new": [
 [
 0,
+30
+],
+[
+59,
 320
 ]
 ]
@@ -48394,8 +49190,8 @@
 "same": false,
 "new": [
 [
-0,
-187
+35,
+138
 ]
 ]
 },
@@ -48483,6 +49279,10 @@
 "new": [
 [
 0,
+26
+],
+[
+67,
 72
 ]
 ]
@@ -48520,6 +49320,10 @@
 "new": [
 [
 0,
+170
+],
+[
+207,
 218
 ]
 ]
@@ -48581,6 +49385,10 @@
 "new": [
 [
 0,
+93
+],
+[
+141,
 155
 ]
 ]
@@ -48593,7 +49401,7 @@
 "same": false,
 "new": [
 [
-0,
+31,
 83
 ]
 ]
@@ -48639,7 +49447,7 @@
 "same": false,
 "new": [
 [
-0,
+35,
 100
 ]
 ]
@@ -48651,7 +49459,7 @@
 "new": [
 [
 0,
-165
+116
 ]
 ]
 }
@@ -48762,6 +49570,10 @@
 [
 25,
 33
+],
+[
+162,
+180
 ]
 ]
 },
@@ -48772,10 +49584,6 @@
 "new": [
 [
 0,
-15
-],
-[
-40,
 75
 ]
 ]
@@ -48800,6 +49608,10 @@
 "new": [
 [
 0,
+63
+],
+[
+96,
 176
 ]
 ]
@@ -48879,7 +49691,7 @@
 ],
 [
 213,
-223
+240
 ]
 ]
 },
@@ -48889,8 +49701,8 @@
 "same": false,
 "new": [
 [
-29,
-54
+0,
+41
 ]
 ]
 },
@@ -48926,7 +49738,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 46
 ]
 ]
@@ -48939,7 +49751,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 63
 ]
 ]
@@ -48952,7 +49764,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 101
 ]
 ]
@@ -48965,7 +49777,7 @@
 "same": false,
 "new": [
 [
-0,
+2,
 154
 ]
 ]
@@ -49139,12 +49951,7 @@
 "n": 17,
 "t": "DfE continues to keep the role of mentoring, including any legislative implications, and opportunities to increase mental health support under review, as part of the Enduring Relationships Programme.",
 "same": false,
-"new": [
-[
-151,
-199
-]
-]
+"new": []
 }
 ]
 ],
@@ -49157,7 +49964,7 @@
 "new": [
 [
 0,
-122
+83
 ]
 ]
 }
@@ -49306,7 +50113,7 @@
 "same": false,
 "new": [
 [
-13,
+0,
 37
 ]
 ]
@@ -49352,6 +50159,10 @@
 "new": [
 [
 0,
+43
+],
+[
+120,
 198
 ]
 ]
@@ -49411,7 +50222,7 @@
 "same": false,
 "new": [
 [
-0,
+39,
 299
 ]
 ]
@@ -49425,6 +50236,10 @@
 "new": [
 [
 0,
+182
+],
+[
+259,
 332
 ]
 ]
@@ -49467,7 +50282,11 @@
 "same": false,
 "new": [
 [
-0,
+37,
+152
+],
+[
+178,
 190
 ]
 ]
@@ -49481,6 +50300,10 @@
 "new": [
 [
 0,
+50
+],
+[
+135,
 192
 ]
 ]
@@ -49492,7 +50315,11 @@
 "new": [
 [
 0,
-172
+42
+],
+[
+79,
+146
 ]
 ]
 }
@@ -49531,6 +50358,14 @@
 "new": [
 [
 0,
+75
+],
+[
+117,
+138
+],
+[
+179,
 235
 ]
 ]
@@ -49612,6 +50447,10 @@
 "new": [
 [
 0,
+30
+],
+[
+57,
 218
 ]
 ]
@@ -49625,6 +50464,10 @@
 "new": [
 [
 0,
+27
+],
+[
+65,
 165
 ]
 ]
@@ -49706,6 +50549,14 @@
 "new": [
 [
 0,
+135
+],
+[
+158,
+167
+],
+[
+193,
 330
 ]
 ]
@@ -49719,7 +50570,11 @@
 "new": [
 [
 0,
-212
+42
+],
+[
+127,
+175
 ]
 ]
 },
@@ -49730,6 +50585,14 @@
 "new": [
 [
 0,
+144
+],
+[
+166,
+208
+],
+[
+302,
 314
 ]
 ]
@@ -49859,12 +50722,7 @@
 "n": 2,
 "t": "In England and Wales, the first national legislative requirement for stunning before slaughter was the Slaughter of Animals Act 1933.",
 "same": false,
-"new": [
-[
-0,
-21
-]
-]
+"new": []
 },
 {
 "n": 3,
@@ -49978,23 +50836,13 @@
 "n": 1,
 "t": "The government encourages the highest standards of animal welfare at slaughter and would prefer all animals to be stunned before slaughter, but the government respects the rights of Jews and Muslims to eat meat prepared in accordance with their religious beliefs.",
 "same": false,
-"new": [
-[
-144,
-158
-]
-]
+"new": []
 },
 {
 "n": 2,
 "t": "The first national legislative requirement for stunning before slaughter was, in England and Wales, the Slaughter of Animals Act 1933.",
 "same": false,
-"new": [
-[
-78,
-99
-]
-]
+"new": []
 },
 {
 "n": 3,
@@ -50102,7 +50950,7 @@
 "new": [
 [
 0,
-196
+148
 ]
 ]
 }
@@ -50313,7 +51161,7 @@
 "new": [
 [
 0,
-18
+31
 ],
 [
 53,
@@ -50365,6 +51213,10 @@
 "new": [
 [
 0,
+21
+],
+[
+63,
 240
 ]
 ]
@@ -50376,6 +51228,10 @@
 "new": [
 [
 0,
+119
+],
+[
+147,
 185
 ]
 ]
@@ -50387,6 +51243,10 @@
 "new": [
 [
 0,
+109
+],
+[
+132,
 186
 ]
 ]
@@ -50411,6 +51271,10 @@
 "new": [
 [
 0,
+34
+],
+[
+52,
 174
 ]
 ]
@@ -50461,6 +51325,10 @@
 "new": [
 [
 0,
+75
+],
+[
+116,
 180
 ]
 ]
@@ -50483,7 +51351,7 @@
 "new": [
 [
 0,
-147
+116
 ]
 ]
 },
@@ -50494,7 +51362,7 @@
 "new": [
 [
 0,
-192
+161
 ]
 ]
 },
@@ -50505,6 +51373,10 @@
 "new": [
 [
 0,
+14
+],
+[
+41,
 142
 ]
 ]
@@ -50518,7 +51390,7 @@
 "new": [
 [
 0,
-162
+131
 ]
 ]
 },
@@ -50528,7 +51400,7 @@
 "same": false,
 "new": [
 [
-0,
+17,
 56
 ]
 ]
@@ -50613,10 +51485,6 @@
 "same": false,
 "new": [
 [
-23,
-34
-],
-[
 328,
 367
 ]
@@ -50634,7 +51502,12 @@
 "n": 7,
 "t": "When selling cats, they must ensure that the prospective owner is provided with information on the appropriate care of the animal, including in relation to neutering, veterinary care, housing, and the life expectancy of its species.",
 "same": false,
-"new": []
+"new": [
+[
+220,
+232
+]
+]
 },
 {
 "n": 8,
@@ -50683,7 +51556,7 @@
 "new": [
 [
 54,
-69
+84
 ]
 ]
 },
@@ -50693,8 +51566,8 @@
 "same": false,
 "new": [
 [
-104,
-133
+86,
+148
 ]
 ]
 },
@@ -50810,7 +51683,12 @@
 "n": 10,
 "t": "When selling cats, they must ensure that the prospective owner is provided with information on the appropriate care of the animal, including in relation to neutering, veterinary care, housing, and the life expectancy of the species.",
 "same": false,
-"new": []
+"new": [
+[
+220,
+232
+]
+]
 },
 {
 "n": 11,
@@ -50845,7 +51723,7 @@
 "new": [
 [
 157,
-172
+183
 ]
 ]
 },
@@ -50868,6 +51746,10 @@
 "same": false,
 "new": [
 [
+53,
+73
+],
+[
 107,
 178
 ]
@@ -50880,10 +51762,6 @@
 "new": [
 [
 90,
-106
-],
-[
-140,
 147
 ]
 ]
@@ -51007,7 +51885,7 @@
 "same": false,
 "new": [
 [
-15,
+0,
 78
 ],
 [
@@ -51177,6 +52055,10 @@
 "same": false,
 "new": [
 [
+0,
+29
+],
+[
 104,
 125
 ],
@@ -51197,6 +52079,14 @@
 "new": [
 [
 0,
+30
+],
+[
+70,
+96
+],
+[
+138,
 199
 ]
 ]
@@ -51394,7 +52284,7 @@
 "same": false,
 "new": [
 [
-15,
+30,
 73
 ],
 [
@@ -51414,6 +52304,10 @@
 "new": [
 [
 0,
+130
+],
+[
+150,
 215
 ]
 ]

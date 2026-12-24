@@ -28,6 +28,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
     return () => { live = false; };
   };
   useEffect(fetchPair, [id]);
+  useEffect(() => { if (pair && only) document.title = `${pair.request} | Did they answer?`; }, [pair, only]);
 
   if (failed) return <p class="note">This petition did not load. <button class="link" onClick={fetchPair}>Try again</button></p>;
   if (!pair || pair.id !== id) return <p class="note" role="status">Opening the letters…</p>;
@@ -44,6 +45,13 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   };
   const next = () => {
     place = at + 1; setAt(place); scrollTo(0, 0);
+    setTimeout(() => top.current?.focus({ preventScroll: true }), 60);
+  };
+
+  const again = () => {
+    index.round.forEach((i) => guesses.delete(i));
+    tally = { seen: 0, you: 0, ai: 0, shorter: 0 };
+    place = 0; setGuess(null); setAt(0); scrollTo(0, 0);
     setTimeout(() => top.current?.focus({ preventScroll: true }), 60);
   };
 
@@ -69,12 +77,12 @@ export function Play({ index, only }: { index: Index; only?: number }) {
       </div>
 
       {!guess
-        ? <div class="bar"><span id="q">Which one was sent back?</span><div role="group" aria-labelledby="q">{SIDES.map((s) => <button key={s} class="btn" onClick={() => choose(s)}>Letter {s}</button>)}</div></div>
+        ? <div class="bar"><span id="q">Which one was sent back?</span><div role="group" aria-labelledby="q">{SIDES.map((s) => <button key={s} class="btn" onClick={() => choose(s)}>{s} was sent back</button>)}</div></div>
         : <div class="after">
             {tally.seen > 0 && <p>So far: you {tally.you} of {tally.seen}, the AI {tally.ai} of {tally.seen}. Always choosing the shorter letter would have got {tally.shorter}.</p>}
             <p>Over all {index.test.all.pairs} petitions, the AI matched the MPs in {index.test.all.ai} and always choosing the shorter letter in about {Math.round(index.test.all.shorter)}.{id === index.shownMiss && only === undefined && ' The rule for this round brought up no AI mistakes, so we added this one for you to see.'}</p>
             {last
-              ? <p>{only === undefined && 'That is the whole opening round. '}<a class="btn" href="/find" onClick={go}>Find another petition</a> <a class="btn-quiet" href="/record" onClick={go}>See the AI’s full record</a></p>
+              ? <p>{only === undefined && 'That is the whole opening round. '}<a class="btn" href="/find" onClick={go}>Find another petition</a> <a class="btn-quiet" href="/record" onClick={go}>See the AI’s full record</a>{only === undefined && <> <button class="btn-quiet" onClick={again}>Play the round again</button></>}</p>
               : <button class="btn" onClick={next}>Next petition</button>}
           </div>}
     </article>
@@ -90,15 +98,16 @@ function Verdict({ pair, guess, box }: { pair: Pair; guess: Side; box: { current
   return (
     <section class="verdict" ref={box} tabIndex={-1} aria-live="polite">
       <h2>{right ? `Yes. MPs sent back letter ${back}.` : `MPs sent back letter ${back}, not letter ${guess}.`}</h2>
+      {!key && <p class="slip">Neither the AI nor our code found one new sentence in letter {second} that plainly settles the request. The answer may be spread out, missing, or in the summary line, which you can open at the foot of each letter.</p>}
       {key && <figure class="slip">
         <blockquote>{stretches(key).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</blockquote>
         <figcaption>The marked words are in letter {second} and not in letter {back}. {pair.key!.by === 'ai' ? 'Claude Haiku chose this sentence as the best answer.' : 'Our code found this sentence by its deciding words, because the AI picked the wrong letter.'} Does it answer the request? You can disagree.</figcaption>
       </figure>}
       <div class="said">
         <p>The petition page says: <q>The Petitions Committee requested a response which more directly addressed the request of the petition.</q> The first reply is dated {day(pair.firstReply)}; letter {second} followed on {day(pair.secondReply)}. <a href={pair.url}>See the petition page</a></p>
-        {r && <p>Claude Haiku read the same two letters in the same order, without being told. It picked letter {r.pick}, {r.sure} out of 100 sure. {aiRight ? 'That matches the MPs.' : 'That does not match the MPs.'}{' '}
+        {r && <p>Claude Haiku read the same two letters in the same order, knowing one had been sent back but not which. It picked letter {r.pick}, {r.sure} out of 100 sure. {aiRight ? 'That matches the MPs.' : 'That does not match the MPs.'}{' '}
           {!best ? `It found no sentence in letter ${other(r.pick)} that gives an answer the other lacks.` : !aiRight && <>It chose this from letter {back} as the best answer: <q>{best.t}</q></>}</p>}
-        <p>In letter {second} below, all the <mark>marked words</mark> are new or reworded.</p>
+        <p>{pair.second.flat().some((s) => s.new.length) ? <>In letter {second} below, all the <mark>marked words</mark> are new or reworded.</> : `We found no new wording in letter ${second}, beyond small changes.`}</p>
       </div>
     </section>
   );

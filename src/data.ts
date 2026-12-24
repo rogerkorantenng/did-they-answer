@@ -9,7 +9,7 @@ export type Pair = {
 };
 export type Listed = { id: number; request: string; year: string; signatures: number; department: string | null; right: boolean; sure: number | null; shorter: number };
 export type Tally = { pairs: number; ai: number; aiInterval: [number, number]; shorter: number; shorterInterval: [number, number] };
-export type Test = Record<'all' | 'lengthBalanced' | 'secondNotLonger' | 'beforeElection' | 'afterElection' | 'y2026' | 'openingRound', Tally> & { bySureness: { low: number; high: number; pairs: number; ai: number }[]; aiOnlyRight: number; shorterOnlyRight: number; pValue: number };
+export type Test = Record<'all' | 'lengthBalanced' | 'secondNotLonger' | 'beforeElection' | 'afterElection' | 'y2026' | 'openingRound', Tally> & { titleRule: number; bySureness: { low: number; high: number; pairs: number; ai: number }[]; aiOnlyRight: number; shorterOnlyRight: number; pValue: number };
 export type Index = { round: number[]; shownMiss: number | null; balanced: number[]; pairs: Listed[]; test: Test };
 
 const kept = new Map<string, Promise<unknown>>();

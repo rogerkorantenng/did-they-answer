@@ -39,7 +39,6 @@ export default function YourLetter() {
   const [letter, setLetter] = useState('');
   const [problem, setProblem] = useState<Problem | null>(null);
   const [reading, setReading] = useState(false);
-  const [filled, setFilled] = useState('');
   const [result, setResult] = useState<Result | null>(null);
   const waiting = useRef<AbortController | null>(null);
   const top = useRef<HTMLHeadingElement>(null);
@@ -55,18 +54,20 @@ export default function YourLetter() {
   function fill(e: Example) {
     setQuestion(e.question);
     setLetter(e.letter);
-    setProblem(null);
-    setFilled(e.label);
+    run(e.question, e.letter);
   }
 
   function edit(field: Field, text: string) {
     (field === 'question' ? setQuestion : setLetter)(text);
-    setFilled('');
     if (!problem?.field || problem.field === field) setProblem(null);
   }
 
-  async function submit(e: Event) {
+  function submit(e: Event) {
     e.preventDefault();
+    run(question, letter);
+  }
+
+  async function run(question: string, letter: string) {
     if (reading) return;
     const wrong = check('question', question) ?? check('letter', letter);
     setProblem(wrong);
@@ -92,7 +93,7 @@ export default function YourLetter() {
     boxes.letter.current?.focus();
   }
 
-  if (result) return <Answer {...result} back={() => setResult(null)} fresh={() => { setQuestion(''); setLetter(''); setFilled(''); setResult(null); }} />;
+  if (result) return <Answer {...result} back={() => setResult(null)} fresh={() => { setQuestion(''); setLetter(''); setResult(null); }} />;
 
   const box = (field: Field, label: string, hint: string, value: string, rows: number) => (
     <div class={`yl-field yl-${field}`}>
@@ -111,11 +112,10 @@ export default function YourLetter() {
       <p class="yl-lead">Paste a question you put to a council, landlord, school or company, and the letter you got back. Claude Haiku will point to the sentences that respond to it.</p>
 
       <div class="yl-try">
-        <p id="yl-try">Nothing to hand? Fill in a real petition and the government’s reply:</p>
+        <p id="yl-try">Nothing to hand? Read a real petition and the Government’s reply:</p>
         <div role="group" aria-labelledby="yl-try">
           {saved.examples.map((e) => <button key={e.id} type="button" class="btn-quiet" disabled={reading} onClick={() => fill(e)}>{e.label}</button>)}
         </div>
-        <p class="yl-hint" role="status">{filled && `“${filled}” is filled in below. Now choose Find the answer.`}</p>
       </div>
 
       <form onSubmit={submit} noValidate>

@@ -21,6 +21,7 @@ function App() {
   const [tries, setTries] = useState(0);
   useEffect(() => { setFailed(false); getIndex().then(setIndex, () => setFailed(true)); }, [tries]);
   const pair = path.match(/^\/pair\/(\d+)$/);
+  const missing = pair && index && !index.pairs.some((p) => p.id === Number(pair[1]));
   const name = pages.find(([p]) => p === path)?.[1];
   useEffect(() => { document.title = path === '/' || !name ? 'Did they answer?' : `${name} | Did they answer?`; }, [path]);
 
@@ -39,8 +40,8 @@ function App() {
           : !index ? <p class="note" role="status">Opening the letters…</p>
           : path === '/record' ? <Record index={index} />
           : path === '/find' ? <Find index={index} />
-          : path === '/' || pair ? <Play index={index} only={pair ? Number(pair[1]) : undefined} />
-          : <p class="note">There is no page here. <a href="/" onClick={go}>Go to the letters</a>.</p>}
+          : path === '/' || (pair && !missing) ? <Play index={index} only={pair ? Number(pair[1]) : undefined} />
+          : <p class="note">{missing ? 'We do not have a pair of letters for that petition. ' : 'There is no page here. '}<a href="/" onClick={go}>Go to the letters</a>.</p>}
       </main>
       <footer class="foot">
         <p>Petitions and replies: <a href="https://petition.parliament.uk">petition.parliament.uk</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. In the game, the letters are shown without web addresses, sign-offs and summary lines.</p>

@@ -31,7 +31,7 @@ It returns only letters, scores and sentence numbers. Code looks the words up, s
 
 ## How well it does
 
-The test and its pass rule were written before any reading: `docs/pair-test.md`. The right answer is the MPs' own decision.
+The test was written before any reading, and the pass rule before any scoring: `docs/pair-test.md`. The right answer is the MPs' own decision.
 
 | | Pairs | AI right | Always pick the shorter letter |
 |---|---|---|---|

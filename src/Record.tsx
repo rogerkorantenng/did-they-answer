@@ -1,3 +1,4 @@
+import single from '../data/single-scores.json';
 import { num, type Index, type Listed, type Tally } from './data';
 import { go } from './route';
 
@@ -5,7 +6,7 @@ const pct = (n: number) => Math.round(n * 100);
 const range = (i: [number, number]) => `${pct(i[0])} to ${pct(i[1])}%`;
 
 function Row({ name, t }: { name: string; t: Tally }) {
-  return <tr><th scope="row">{name}</th><td>{t.pairs}</td><td><b>{t.ai}</b> <span>({pct(t.ai / t.pairs)}%, range {range(t.aiInterval)})</span></td><td><b>{num(t.shorter)}</b> <span>({pct(t.shorter / t.pairs)}%, range {range(t.shorterInterval)})</span></td></tr>;
+  return <tr><th scope="row">{name}</th><td data-l="Pairs">{t.pairs}</td><td data-l="AI right"><b>{t.ai}</b> <span>({pct(t.ai / t.pairs)}%, range {range(t.aiInterval)})</span></td><td data-l="Shorter letter right"><b>{num(t.shorter)}</b> <span>({pct(t.shorter / t.pairs)}%, range {range(t.shorterInterval)})</span></td></tr>;
 }
 
 export function groups(pairs: Listed[]) {
@@ -24,7 +25,7 @@ export function Record({ index }: { index: Index }) {
   return (
     <article class="page">
       <h1>The AI picked the letter MPs sent back in {t.all.ai} of {t.all.pairs} petitions</h1>
-      <p>Claude Haiku 5.5 read both letters for each petition in a random order, once, and had to choose. We wrote the test and the pass rule down before any letter was read. The right answer is always the MPs’ own decision.</p>
+      <p>Claude Haiku 5.5 read both letters for each petition in a random order, once, and had to choose. We wrote the test down before any letter was read, and the pass rule before any answer was scored. The right answer is always the MPs’ own decision.</p>
       <p>Length gives some of it away: second replies are often longer. So we also scored a rule that needs no AI, always choosing the shorter letter.</p>
 
       <div class="sheet tally" role="img" aria-label={groups(index.pairs).map((g) => `${g.name}: ${g.n}`).join('. ')}>
@@ -47,7 +48,7 @@ export function Record({ index }: { index: Index }) {
           <Row name="First answered after it" t={t.afterElection} />
         </tbody>
       </table></div>
-      <p class="small">The range is a 95% interval. In the {t.aiOnlyRight + t.shorterOnlyRight} petitions where one was right and the other wrong, the AI was right in {t.aiOnlyRight}.</p>
+      <p class="small">The range is a 95% interval. Leaving out letters of the same length, just one of the two was right in {t.aiOnlyRight + t.shorterOnlyRight} petitions, and it was the AI in {t.aiOnlyRight} of them. Another simple rule, choosing the letter that uses fewer words from the petition’s title, gets {t.titleRule}.</p>
       <p>It also says how sure it is, and that is worth something: {t.bySureness.map((b, i) => `${i ? (i === 2 ? ' and ' : ', ') : ''}${b.ai} of ${b.pairs} right when it said ${b.low} to ${b.high} out of 100`).join('')}.</p>
 
       <h2>The {wrong.length} it got wrong</h2>
@@ -55,7 +56,7 @@ export function Record({ index }: { index: Index }) {
 
       <h2>What this does not show</h2>
       <ul>
-        <li>The AI knew that one of the two letters had been sent back. That is easier than judging a letter alone.</li>
+        <li>The AI knew that one of the two letters had been sent back. That is easier than judging a letter alone. In an earlier test it scored each letter by itself, not knowing there was another: the second letter scored higher in {single.secondHigher} of the {single.pairs}, the same in {single.same} and lower in {single.secondLower}.</li>
         <li>Claude Haiku may have met some of these pages in training. All {t.y2026.pairs} pairs from 2026, the least likely to be in it, were right, but that is a small number.</li>
         <li>In 30 petitions it got right, we checked the sentence it pointed to. All 30 were new in the second letter. 23 answered the request, 6 did so in part and 1 did not. Another Claude model did that reading, not a person.</li>
         <li>MPs may have had reasons beyond the text. A reply they did not send back is not proof that it answered.</li>

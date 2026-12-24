@@ -20,7 +20,7 @@ Written 24 December 2026, before any pair file was read by a model.
 
 5. A length-balanced set (added 24 December before any reading was scored): every pair whose second reply is not longer, each matched with the pair whose second reply is longer by the most similar ratio. The shorter-reply rule scores half on it by design.
 
-**If the reading does not clearly beat the shorter-reply rule** (difference on all pairs with p under 0.05, and a lower interval bound above one half on the balanced set), the site makes no claim that the model is a good judge.
+**Pass rule, also added before any reading was scored (half the batches had been read by then, none opened against the key). If the reading does not clearly beat the shorter-reply rule** (difference on all pairs with p under 0.05, and a lower interval bound above one half on the balanced set), the site makes no claim that the model is a good judge.
 
 **Second test: the sentence.** On 30 pairs drawn by seed 30, is the "best sentence" the model picked in the second reply new (checked by code) and an answer to the request (read by hand)?
 
