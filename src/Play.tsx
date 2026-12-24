@@ -193,7 +193,7 @@ function shown(pair: Pair, letter: Letter, point?: number): Set<number> | null {
   if (canFold(pair)) return new Set(all.filter((s) => !s.same || s.n === point).map((s) => s.n));
   const keep = new Set(all.filter((s) => !s.same || s.n === point).map((s) => s.n));
   let n = all.filter((s) => keep.has(s.n)).reduce((n, s) => n + s.t.length, 0);
-  for (const s of all) { if (keep.has(s.n)) continue; if (n + s.t.length > 520) break; keep.add(s.n); n += s.t.length; }
+  for (const s of all) { if (keep.has(s.n)) continue; if (n + s.t.length > 545) break; keep.add(s.n); n += s.t.length; }
   return keep.size < all.length ? keep : null;
 }
 
