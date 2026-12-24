@@ -101,6 +101,17 @@ def stamp():
 def render(name): bpy.context.scene.render.filepath = f'{out}/{name}.png'; bpy.ops.render.render(write_still=True)
 def want(n): return not only or n in only
 
+if want('desk'):
+    reset(19.2, 12, 150, clear=False, samples=128); lamp(-5.5, 5, 5.2, 1500, 1.4)
+    bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value = .1
+    bpy.ops.mesh.primitive_plane_add(size=40)
+    bpy.context.object.data.materials.append(mat('w', (.1, .05, .02), .4, coat=.3, img='dark_wood', scale=.11, bump=.8, tint=(.95, .55, .33))); render('desk')
+if want('marker'):
+    reset(1.4, 3.4, 260); lamp(); catcher()
+    y = mat('y', (.95, .70, .02), .3, coat=.7); k = mat('k', (.03, .03, .03), .35); l = mat('l', (.92, .9, .84), .5)
+    for prof, m in [(smooth([(0, -1.45), (.17, -1.44), (.2, -1.3), (.21, -.4), (.21, .55)], 10), y), ([(.21, .55), (.225, .56), (.225, .62), (.2, .63)], k), (smooth([(.215, .62), (.22, .8), (.215, 1.35), (.19, 1.47), (0, 1.48)], 10), k), ([(.213, -.95), (.2145, -.95), (.2145, .25), (.213, .25)], l)]:
+        o = lathe(prof, m); o.rotation_euler = (R(-90), 0, 0); o.scale = (1.35, .95, 1); o.location = (0, 0, .24)
+    box((.09, .62, .04), (0, .98, .46), k, .015); render('marker')
 if want('leather'):
     reset(19.2, 12, 150, clear=False, samples=96); lamp(-8, 7, 7, 2300, 1.2)
     bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value = .18
@@ -126,7 +137,7 @@ if want('pad'):
     tin = mat('t', (.03, .032, .035), .32, .3, coat=.5); ink = mat('i', (.23, .006, .022), .62, bump=1.0, noise=60)
     box((3.1, 2.0, .26), (0, 0, .13), tin, .1, 8); box((2.82, 1.72, .1), (0, 0, .26), mat('e', (.72, .5, .2), .3, 1), .04); box((2.7, 1.6, .13), (0, 0, .275), ink, .05); render('pad')
 if want('lying'):
-    reset(4, 3, 240); lamp(); catcher(); e = stamp(); e.rotation_euler = (R(90), 0, R(0)); e.location = (0, 1.0, .41); render('lying')
+    reset(3, 4, 240); lamp(); catcher(); e = stamp(); e.rotation_euler = (R(90), 0, R(180)); e.location = (0, -1.0, .41); render('lying')
 if want('stamp'):
     reset(3.2, 3.6, 260, tilt=48); lamp(-6, 3, 8, 1500); e = stamp(); e.location = (0, 0, -1.0); render('stamp')
 if want('pen'):

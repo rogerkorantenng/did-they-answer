@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import patterns from '../data/patterns.json';
 import { canFold, find, getPair, letterOn, num, other, stretches, words, type Index, type Letter, type Pair, type Sentence, type Side } from './data';
 import { go } from './route';
+import { bringDown } from './stamp';
+import { calm, Note, SentBack, useNarrow } from './ui';
 
 type Tally = { seen: number; you: number; ai: number; shorter: number };
 // Kept only while the page is open.
@@ -23,22 +26,29 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   const verdict = useRef<HTMLDivElement>(null);
   const doubt = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLHeadingElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false); // the stamp is played once, when the visitor settles
+  const [up, setUp] = useState<Side | null>(null); // the letter picked up on a wide screen
+  const [front, setFront] = useState<Side>('A'); // the letter on top of the pile on a phone
+  const narrow = useNarrow();
 
   const fetchPair = () => {
     setFailed(false); setPair(null);
     let live = true;
-    getPair(id).then((p) => { if (live) { setPair(p); setGuess(guesses.get(id) ?? null); setFirst(null); } }, () => live && setFailed(true));
+    getPair(id).then((p) => { if (live) { setPair(p); setGuess(guesses.get(id) ?? null); setFirst(null); setLive(false); setUp(null); setFront('A'); } }, () => live && setFailed(true));
     return () => { live = false; };
   };
   useEffect(fetchPair, [id]);
   useEffect(() => { if (pair && only) document.title = `${pair.request} | Did they answer?`; }, [pair, only]);
 
-  if (failed) return <p class="note">This petition did not load. <button class="link" onClick={fetchPair}>Try again</button></p>;
-  if (!pair || pair.id !== id) return <p class="note" role="status">Opening the letters…</p>;
+  useLayoutEffect(() => { if (live && guess && scene.current) bringDown(scene.current); }, [live, guess]);
+
+  if (failed) return <div class="wait"><div class="paper blank"><p>This petition did not load.</p><button class="btn" onClick={fetchPair}>Try again</button></div></div>;
+  if (!pair || pair.id !== id) return <Waiting />;
 
   const show = (box: { current: HTMLElement | null }) => requestAnimationFrame(() => {
     box.current?.focus({ preventScroll: true });
-    box.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
   });
   // The AI speaks up only when it disagrees. Then the visitor may switch.
   const choose = (s: Side) => {
@@ -48,7 +58,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
     const listed = index.pairs.find((p) => p.id === id)!;
     guesses.set(id, s);
     tally = { seen: tally.seen + 1, you: tally.you + +(s === pair.sentBack), ai: tally.ai + +listed.right, shorter: tally.shorter + listed.shorter };
-    setGuess(s); show(verdict);
+    setUp(null); setLive(true); setGuess(s); show(verdict);
   };
   const next = () => {
     place = at + 1; setAt(place); scrollTo(0, 0);
@@ -63,34 +73,48 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   };
 
   const last = only !== undefined || at >= index.round.length - 1;
+  const lesson = guess && only === undefined && (at === LESSON_AT || last);
+  const buttons = (s: Side) => <button key={s} class="btn" onClick={() => choose(s)}>{s} was sent back</button>;
   return (
     <article class="play">
-      <section class="envelope">
-        <div class="window">
-          <p>{num(pair.signatures)} people asked the UK Government to</p>
-          <h1 ref={top} tabIndex={-1}>{pair.request}</h1>
-          {pair.background && <details><summary>Why they asked</summary><p>{pair.background}</p></details>}
-        </div>
+      <section class={`prompt${guess || first ? ' said-so' : ''}`}>
+        {guess ? <Verdict pair={pair} guess={guess} first={first} box={verdict} live={live}>
+            <div class="after">
+              {last
+                ? (only === undefined ? <button class="btn" onClick={again}>Play the round again</button> : <a class="btn" href="/find" onClick={go}>Find another petition</a>)
+                : <button class="btn" onClick={next}>Next petition</button>}
+              {tally.seen > 0 && <p>So far: you {tally.you} of {tally.seen}, the AI {tally.ai} of {tally.seen}</p>}
+            </div>
+          </Verdict>
+          : first ? <Doubt pair={pair} first={first} settle={settle} box={doubt} />
+          : <>
+              <p class="count">{num(pair.signatures)} people asked:</p>
+              <h1 ref={top} tabIndex={-1}>{pair.request}</h1>
+              <p class="which" id="q">Two replies. MPs sent one back. Which?</p>
+            </>}
       </section>
 
-      {guess ? <Verdict pair={pair} guess={guess} first={first} box={verdict} />
-        : first ? <Doubt pair={pair} first={first} settle={settle} box={doubt} />
-        : <div class="ask">{at === 0 && only === undefined && <p>You may have had one of these from a council, a landlord or a school: a long, polite letter that never says yes or no. Claude spotted the one MPs sent back in {index.test.all.ai} of {index.test.all.pairs} petitions. Can you?</p>}<p>The Government wrote back twice, because MPs sent the first letter back and asked for one that dealt <q>more directly</q> with the request. <strong>Which letter did they send back?</strong></p></div>}
+      {narrow && !guess && <div class="tabs" role="group" aria-label="Which letter is on top">{SIDES.map((s) => <button key={s} aria-pressed={front === s} onClick={() => setFront(s)}>Letter {s}</button>)}</div>}
 
-      <div class={`desk${guess ? ' told' : ''}`}>
-        {SIDES.map((s) => <Sheet key={`${id}${s}`} pair={pair} side={s} told={!!guess} />)}
+      <div ref={scene} class={`desk${guess ? ' told' : ''}${live ? ' live' : ''}`}>
+        {SIDES.map((s) => <Sheet key={`${id}${s}`} pair={pair} side={s} told={!!guess} live={live} up={up === s} front={front === s}
+          press={() => (narrow ? setFront(s) : setUp(up === s ? null : s))}
+          foot={!guess && !first && !narrow ? buttons(s) : null} />)}
+        <img class="marker" src="/desk/marker.webp" alt="" />
+        <div class="stamp" aria-hidden="true"><i /><img class="lying" src="/desk/lying.webp" alt="" /><img class="standing" src="/desk/stamp.webp" alt="" /></div>
       </div>
 
-      {!guess ? !first
-        && <div class="bar"><span id="q">Which one was sent back?</span><div role="group" aria-labelledby="q">{SIDES.map((s) => <button key={s} class="btn" onClick={() => choose(s)}>{s} was sent back</button>)}</div></div>
-        : <div class="after">
-            {tally.seen > 0 && <p>So far: you {tally.you} of {tally.seen}, the AI {tally.ai} of {tally.seen}. Always choosing the shorter letter would have got {tally.shorter}.</p>}
-            <p>Over all {index.test.all.pairs} petitions, the AI matched the MPs in {index.test.all.ai} and always choosing the shorter letter in about {Math.round(index.test.all.shorter)}.{id === index.shownMiss && only === undefined && ' We added this one to the round because the AI got it wrong.'}</p>
-            {only === undefined && (at === LESSON_AT || last) && <Lesson />}
-            {last
-              ? <p>{only === undefined && 'That is the whole opening round. '}<a class="btn-quiet" href="/find" onClick={go}>Find another petition</a> <a class="btn-quiet" href="/record" onClick={go}>See the AI’s full record</a>{only === undefined && <> <button class="btn-quiet" onClick={again}>Play the round again</button></>}</p>
-              : <button class="btn" onClick={next}>Next petition</button>}
-          </div>}
+      {narrow && !guess && !first && <div class="bar" role="group" aria-labelledby="q">{SIDES.map(buttons)}</div>}
+
+      <div class="corner">
+        {pair.background && <Note label="Why they asked" title="Why they asked"><p>{pair.background}</p></Note>}
+        <Note label="About the letters" title="About the letters">
+          <p>The Government wrote back twice, because MPs sent the first letter back and asked for one that dealt <q>more directly</q> with the request.</p>
+          <p>Petitions and replies: <a href="https://petition.parliament.uk">petition.parliament.uk</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. In the game, the letters are shown without web addresses, sign-offs and summary lines.</p>
+          <p>This site is not run by Parliament or the Government. It asks whether a reply deals with the request, never whether the request is a good idea.</p>
+        </Note>
+      </div>
+      {lesson && <Lesson />}
     </article>
   );
 }
@@ -127,62 +151,81 @@ function Lesson() {
   );
 }
 
-function Verdict({ pair, guess, first, box }: { pair: Pair; guess: Side; first: Side | null; box: { current: HTMLDivElement | null } }) {
+function Verdict({ pair, guess, first, box, live, children }: { pair: Pair; guess: Side; first: Side | null; box: { current: HTMLDivElement | null }; live: boolean; children: ComponentChildren }) {
   const r = pair.reading;
   const back = pair.sentBack, second = other(back);
   const right = guess === back, aiRight = r?.pick === back;
   const best = r?.best.length ? find(letterOn(pair, other(r.pick)), r.best[0]) : undefined;
   const key = pair.key && find(pair.second, pair.key.n);
   return (
-    <section class="verdict" ref={box} tabIndex={-1} aria-live="polite">
-      <span class="returned" aria-hidden="true"><span>Letter {back}</span><span>sent back</span></span>
-      <h2>{right ? `Yes. MPs sent back letter ${back}.` : `MPs sent back letter ${back}, not letter ${guess}.`}</h2>
-      {first && <p class="turn">{first === guess ? (right ? 'You were right to stay. Claude was wrong.' : 'You stayed, and Claude was right.') : (right ? 'You were right to switch.' : 'You were right the first time. Claude was wrong.')}</p>}
-      {!key && (pair.secondSummary
-        ? <figure class="slip"><p>The summary line above letter {second}, the second reply, says:</p><blockquote>{pair.secondSummary}</blockquote><figcaption>The petition page prints this above the letter. We took it off, so neither you nor the AI saw it. We show it because we have no single new sentence from the letter to show you.</figcaption></figure>
-        : <p class="slip">We have no single new sentence from letter {second} to show you.</p>)}
-      {key && <figure class="slip">
-        <p>Letter {second}, the second reply, says:</p>
-        <blockquote>{stretches(key).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</blockquote>
-        <figcaption>Letter {back} does not have the marked words. {pair.key!.by === 'ai' ? 'Claude Haiku chose this sentence as the best answer.' : 'Our code found this sentence by its deciding words, because the AI picked the wrong letter.'} Does it answer the request? You can disagree.</figcaption>
-      </figure>}
-      <div class="said">
-        <p>The petition page says: <q>The Petitions Committee requested a response which more directly addressed the request of the petition.</q> The first reply is dated {day(pair.firstReply)}; letter {second} followed on {day(pair.secondReply)}. <a href={pair.url}>See the petition page</a></p>
-        {r && <p>Claude Haiku read the same two letters in the same order, knowing one had been sent back but not which. It picked letter {r.pick}, {r.sure} out of 100 sure. {aiRight ? 'That matches the MPs.' : 'That does not match the MPs.'}{' '}
-          {!best ? `It found no sentence in letter ${other(r.pick)} that gives an answer the other lacks.` : !aiRight && <>It chose this from letter {back} as the best answer: <q>{best.t}</q></>}</p>}
-        <p>{pair.second.flat().some((s) => s.new.length) ? <>In letter {second} below, all the <mark>marked words</mark> are new or reworded.</> : `We found no new wording in letter ${second}, beyond small changes.`}</p>
+    <section class={`verdict${live ? ' live' : ''}`} ref={box} tabIndex={-1} aria-live="polite">
+      <div class="ruling">
+        <h2>{right ? `Yes. MPs sent back letter ${back}.` : `MPs sent back letter ${back}, not letter ${guess}.`}</h2>
+        <p class="line">{key ? `Letter ${second} has the words it was missing.` : pair.secondSummary ? 'The answer is in a line above the second reply.' : `We have no single new sentence from letter ${second} to show you.`}{' '}
+          <Note label="How do we know?" title="How do we know?">
+            <p>The petition page says: <q>The Petitions Committee requested a response which more directly addressed the request of the petition.</q> The first reply is dated {day(pair.firstReply)}; letter {second} followed on {day(pair.secondReply)}. <a href={pair.url}>See the petition page</a></p>
+            {key && <p>Letter {back} does not have the marked words. {pair.key!.by === 'ai' ? 'Claude Haiku chose this sentence as the best answer.' : 'Our code found this sentence by its deciding words, because the AI picked the wrong letter.'} Does it answer the request? You can disagree.</p>}
+            {r && <p>Claude Haiku read the same two letters in the same order, knowing one had been sent back but not which. It picked letter {r.pick}, {r.sure} out of 100 sure. {aiRight ? 'That matches the MPs.' : 'That does not match the MPs.'}{' '}
+              {!best ? `It found no sentence in letter ${other(r.pick)} that gives an answer the other lacks.` : !aiRight && <>It chose this from letter {back} as the best answer: <q>{best.t}</q></>}</p>}
+          </Note></p>
+        {first && <p class="turn">{first === guess ? (right ? 'You were right to stay. Claude was wrong.' : 'You stayed, and Claude was right.') : (right ? 'You were right to switch.' : 'You were right the first time. Claude was wrong.')}</p>}
       </div>
+      {children}
     </section>
   );
 }
 
-function Sheet({ pair, side, told }: { pair: Pair; side: Side; told: boolean }) {
+const Waiting = () => <div class="wait" role="status"><div class="paper blank" /><div class="paper blank" /><p>Opening the letters…</p></div>;
+
+/** Sentences to show first. The rest are the same in both letters and stay folded away. */
+function shown(pair: Pair, letter: Letter, point?: number): Set<number> | null {
+  const all = letter.flat();
+  if (canFold(pair)) return new Set(all.filter((s) => !s.same || s.n === point).map((s) => s.n));
+  const keep = new Set(all.filter((s) => !s.same || s.n === point).map((s) => s.n));
+  let n = all.filter((s) => keep.has(s.n)).reduce((n, s) => n + s.t.length, 0);
+  for (const s of all) { if (keep.has(s.n)) continue; if (n + s.t.length > 400) break; keep.add(s.n); n += s.t.length; }
+  return keep.size < all.length ? keep : null;
+}
+
+function Sheet({ pair, side, told, live, up, front, press, foot }: { pair: Pair; side: Side; told: boolean; live: boolean; up: boolean; front: boolean; press: () => void; foot: ComponentChildren }) {
   const [open, setOpen] = useState(false);
-  const letter = letterOn(pair, side);
-  const back = told && side === pair.sentBack;
+  const text = useRef<HTMLDivElement>(null);
+  const letter = letterOn(pair, side), sentBack = side === pair.sentBack;
+  const back = told && sentBack;
   const point = told && pair.reading && side === other(pair.reading.pick) ? pair.reading.best[0] : undefined;
-  const folded = canFold(pair), both = words(letter) - words(letter, true);
-  const summary = side === pair.sentBack ? pair.firstSummary : pair.secondSummary;
+  const key = told && !sentBack ? pair.key?.n : undefined;
+  const keep = shown(pair, letter, point);
+  const own = open ? null : keep;
+  const rest = keep ? letter.flat().filter((s) => !keep.has(s.n)) : [];
+  const size = letter.flat().filter((s) => !own || own.has(s.n)).reduce((n, s) => n + s.t.length, 0);
+  // Bring the settling sentence into the sheet's own window before the pen reaches it.
+  useLayoutEffect(() => {
+    const box = text.current, m = box?.querySelector<HTMLElement>('.key');
+    if (box && m) box.scrollTo({ top: Math.max(0, m.offsetTop - box.clientHeight * .3), behavior: live && !calm() ? 'smooth' : 'auto' });
+  }, [told]);
+  const tap = (e: MouseEvent) => { if (!(e.target as Element).closest('button, a, summary') && !String(getSelection())) press(); };
   return (
-    <section class={`sheet letter${back ? ' back' : ''}`} aria-label={`Letter ${side}`}>
+    <section class={`sheet letter paper side-${side}${told ? (back ? ' back' : ' kept') : ''}${up ? ' up' : ''}${front ? ' front' : ''}`} aria-label={`Letter ${side}`} onClick={tap}>
       <header>
         <h2>Letter {side}</h2>
         {told && <p>{back ? 'The first reply' : 'The second reply'}</p>}
-        {back && <span class="returned"><span>Sent back</span><span>by MPs</span></span>}
       </header>
-      {folded && <p class="fold">{open ? 'This is the whole letter.' : `Only what the other letter does not say. ${both} words are the same in both.`} <button class="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Show only what differs' : 'Show the whole letter'}</button></p>}
-      <Paras letter={letter} own={folded && !open} marks={told && !back} point={point} />
-      {pair.department && <p class="from">{pair.department}</p>}
-      {told && summary && <details class="summary"><summary>Open the summary line we took off this letter</summary><p>{summary}</p><p class="small">The petition page prints this above the letter. Neither you nor the AI saw it, and it can hold the answer.</p></details>}
+      <div class={`text ${size < 520 ? 'large' : size < 900 ? 'middle' : 'small-type'}`} ref={text} tabIndex={0} role="group" aria-label={`Text of letter ${side}`}>
+        <Paras letter={letter} own={own} mark={key} point={point} />
+        {rest.length > 0 && <p class="fold"><button class="link" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Fold away what is the same' : `${rest.length} more ${rest.length === 1 ? 'sentence' : 'sentences'}, the same in both`}</button></p>}
+      </div>
+      {back && <SentBack />}
+      {foot && <footer>{foot}</footer>}
     </section>
   );
 }
 
-function Paras({ letter, own, marks, point }: { letter: Letter; own: boolean; marks: boolean; point?: number }) {
-  return <>{letter.filter((p) => !own || p.some((s) => !s.same || s.n === point)).map((p) => <p key={p[0].n}>{p.map((s, i) => {
-    const hidden = (x: Sentence) => own && x.same && x.n !== point;
-    if (hidden(s)) return i && hidden(p[i - 1]) ? null : <span key={s.n} class="gap" aria-hidden="true">[…] </span>;
-    const text = marks ? stretches(s).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t)) : s.t;
+function Paras({ letter, own, mark, point }: { letter: Letter; own: Set<number> | null; mark?: number; point?: number }) {
+  const hidden = (x: Sentence) => !!own && !own.has(x.n);
+  const last = Math.max(...letter.flat().filter((s) => !hidden(s)).map((s) => s.n));
+  return <>{letter.filter((p) => p.some((s) => !hidden(s))).map((p) => <p key={p[0].n}>{p.map((s, i) => {
+    if (hidden(s)) return s.n > last || (i && hidden(p[i - 1])) ? null : <span key={s.n} class="gap" aria-hidden="true">[…] </span>;
+    const text = s.n === mark ? <span class="key">{stretches(s).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</span> : s.t;
     return s.n === point ? <span key={s.n}><span class="point">{text}</span><small class="by"> Claude Haiku pointed here. </small></span> : <span key={s.n}>{text} </span>;
   })}</p>)}</>;
 }
