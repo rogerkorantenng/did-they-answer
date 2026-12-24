@@ -26,6 +26,7 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   const verdict = useRef<HTMLDivElement>(null);
   const doubt = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
   const scene = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false); // the stamp is played once, when the visitor settles
   const [front, setFront] = useState<Side>('A'); // the letter on top of the pile on a phone
@@ -40,6 +41,8 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   };
   useEffect(fetchPair, [id]);
   useEffect(loadFilm, []);
+  // after Next, focus goes to the new petition as soon as it is there, however slow the connection
+  useEffect(() => { if (pair?.id === id && moved.current) { moved.current = false; top.current?.focus({ preventScroll: true }); } }, [pair, id]);
   useEffect(() => { if (pair && only) document.title = `${pair.request} | Did they answer?`; }, [pair, only]);
 
   useLayoutEffect(() => { if (live && guess && scene.current) bringDown(scene.current); }, [live, guess]);
@@ -65,15 +68,13 @@ export function Play({ index, only }: { index: Index; only?: number }) {
   };
   const next = () => {
     setLeaving(true);
-    setTimeout(() => { setLeaving(false); place = at + 1; setAt(place); scrollTo(0, 0); }, calm() ? 0 : 330);
-    setTimeout(() => top.current?.focus({ preventScroll: true }), 450);
+    setTimeout(() => { setLeaving(false); moved.current = true; place = at + 1; setAt(place); scrollTo(0, 0); }, calm() ? 0 : 330);
   };
 
   const again = () => {
     index.round.forEach((i) => guesses.delete(i));
     tally = { seen: 0, you: 0, ai: 0, shorter: 0 };
-    place = 0; setGuess(null); setFirst(null); setAt(0); scrollTo(0, 0);
-    setTimeout(() => top.current?.focus({ preventScroll: true }), 60);
+    moved.current = true; place = 0; setGuess(null); setFirst(null); setAt(0); scrollTo(0, 0);
   };
 
   const last = only !== undefined || at >= index.round.length - 1;
