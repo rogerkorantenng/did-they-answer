@@ -20,4 +20,4 @@ Contains public sector information licensed under the Open Government Licence v3
 | `sentence-check.json` | 30 chosen sentences, each judged by a second Claude model | Claude Opus 5.6, on the sample drawn by seed 30 |
 | `../public/data/seats.json` | the five most signed of these petitions in each constituency | `pipeline/constituencies.py` |
 
-**Fonts:** Sofia Sans, Sofia Sans Extra Condensed and Gelasio, SIL Open Font License 1.1.
+**Fonts, pictures and surfaces:** `CREDITS.md`.

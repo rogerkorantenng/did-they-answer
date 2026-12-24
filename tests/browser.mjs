@@ -74,7 +74,8 @@ async function onward(page) {
   if (await page.waitForSelector('.lesson', { timeout: 700 }).catch(() => null)) await page.click('.lesson button:text-is("Next petition")');
 }
 /** Is this control really there to press: on the page, not covered, big enough? */
-const pressable = (page, selector) => page.$eval(selector, (b) => {
+const pressable = async (page, selector) => { let is; for (let i = 0; i < 12; i++) { is = await reach(page, selector); if (is === true) break; await page.waitForTimeout(200); } return is; }; // papers may still be moving
+const reach = (page, selector) => page.$eval(selector, (b) => {
   b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
   return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight + 1 && b.offsetHeight >= 44 && (hit === b || b.contains(hit)) || `${Math.round(r.left)},${Math.round(r.top)} to ${Math.round(r.right)},${Math.round(r.bottom)} of ${innerWidth}x${innerHeight}, on top: ${hit?.className || hit?.tagName}`;
 }).catch(() => 'not found');
@@ -182,8 +183,9 @@ async function round(width, height) {
 /** Every petition at every size: the title fits, both letters use one type size, Claude's note can be read and pressed, and so can the ruling. */
 async function sizes() {
   const wide = [[1440, 900], [1920, 1080], [1366, 768], [1280, 720], [1024, 768], [820, 1180], [390, 844], [360, 640]];
+  if (process.env.SIZE) wide.splice(0, wide.length, ...wide.filter(([w]) => process.env.SIZE.split(',').includes(String(w))));
   const todo = wide.flatMap((s) => [...pairs.keys()].map((id) => [s, id]));
-  await Promise.all(Array.from({ length: 6 }, async () => {
+  await Promise.all(Array.from({ length: 4 }, async () => {
     for (let job; (job = todo.pop());) {
       const [[w, h], id] = job, where = `/pair/${id} at ${w}x${h}`, page = await open(w, h, { reducedMotion: 'reduce' });
       try {
