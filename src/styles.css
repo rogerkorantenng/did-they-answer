@@ -1,5 +1,5 @@
 :root {
-  --tint: #dcb887; --ink: #2b1a0e; --paper: #fff; --deep: #0f4f3c; --mark: #a3154f; --hi: #ffe95c; --hush: #5a412a; --pale: #c79f69;
+  --tint: #dcb887; --ink: #2b1a0e; --paper: #fff; --deep: #0f4f3c; --mark: #a3154f; --hi: #ffe95c; --hush: #5a412a; --pale: #ead2ae;
   --letter: 'Gelasio', Georgia, serif;
   --ui: 'Sofia Sans Variable', system-ui, sans-serif;
   --big: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
@@ -93,8 +93,8 @@ mark { background: var(--hi); color: inherit; padding: .06em 0; -webkit-box-deco
 .wide { overflow-x: auto; }
 table { border-collapse: collapse; min-width: 40rem; width: 100%; }
 th, td { text-align: left; padding: .6rem 1rem .6rem 0; border-bottom: 1px solid #2b1a0e40; vertical-align: top; }
-td span { color: #4a3320; white-space: nowrap; }
-.small { color: #4a3320; }
+td span { color: var(--hush); white-space: nowrap; }
+.small { color: var(--hush); }
 
 .fields { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
 .fields label { flex: 1 1 17rem; font-weight: 600; }
@@ -102,7 +102,7 @@ input, textarea { display: block; width: 100%; font: 400 1.1rem/1.4 var(--ui); c
 ::placeholder { color: var(--hush); opacity: 1; }
 .found { list-style: none; padding: 0; margin: 0; }
 .page .found li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; max-width: none; padding: .6rem 0; margin: 0; border-bottom: 1px solid #2b1a0e33; }
-.found span { color: #4a3320; }
+.found span { color: var(--hush); }
 .foot { background: var(--pale); padding: 1.4rem var(--edge) 2rem; font-size: 1rem; }
 .foot p { max-width: 80ch; margin: 0 0 .5rem; }
 

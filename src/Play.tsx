@@ -92,7 +92,7 @@ function Verdict({ pair, guess, box }: { pair: Pair; guess: Side; box: { current
       <h2>{right ? `Yes. MPs sent back letter ${back}.` : `MPs sent back letter ${back}, not letter ${guess}.`}</h2>
       {key && <figure class="slip">
         <blockquote>{stretches(key).map((x, i) => (x.fresh ? <mark key={i}>{x.t}</mark> : x.t))}</blockquote>
-        <figcaption>Letter {second} says this. Letter {back} did not. {pair.key!.by === 'ai' ? 'Claude Haiku chose it as the best answer.' : 'Our code found it, by its deciding words. The AI missed it.'} Does it answer the request? You can disagree.</figcaption>
+        <figcaption>The marked words are in letter {second} and not in letter {back}. {pair.key!.by === 'ai' ? 'Claude Haiku chose this sentence as the best answer.' : 'Our code found this sentence by its deciding words, because the AI picked the wrong letter.'} Does it answer the request? You can disagree.</figcaption>
       </figure>}
       <div class="said">
         <p>The petition page says: <q>The Petitions Committee requested a response which more directly addressed the request of the petition.</q> The first reply is dated {day(pair.firstReply)}; letter {second} followed on {day(pair.secondReply)}. <a href={pair.url}>See the petition page</a></p>
