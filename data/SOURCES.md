@@ -32,5 +32,8 @@ Contains public sector information licensed under the Open Government Licence v3
 | `site/` | what Claude Haiku 5.5 returned through the site's own server, and refused tries | `pipeline/letters_run.mjs` |
 | `one-letter-parts/`, `one-letter-whole/` | what Claude Haiku 5.5 wrote for the one-letter test; 5001 is L01. For the 20 letters without words, its name for each part is taken out | Haiku helpers in Claude Code |
 | `set1-result.json` | every score, which the script can count again from these files | `pipeline/letters_score.mjs` |
+| `rerun-result.json`, `site/rerun.jsonl` | the same 40 letters read again with the later prompt, and the scores | Claude Haiku 5.5, `pipeline/letters_score.mjs` |
 
 `saved-readings.json` holds the three letters the site opens in one press, built by `pipeline/ready_letters.mjs`.
+
+**Joined questions:** the 20 questions, letters and key in `joined-questions/set.json` were written by an AI (Claude Opus 5.6) for the test in `docs/joined-questions-test.md`. They are invented. `joined-questions/result.json` is what Claude Haiku 5.5 returned and how it scored (`pipeline/joined_run.mjs`).

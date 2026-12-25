@@ -4,7 +4,7 @@ Start at `/` on a freshly loaded page (the round and tally reset on reload). 136
 
 | Seconds | Do | What to notice |
 |---|---|---|
-| 0 to 5 | Read the first screen | Two ways in: check a letter, or play |
+| 0 to 5 | Read the first screen | One real letter, read, with the gap in it. Main button: Check my letter |
 | 5 to 20 | Press one of the three envelopes | It opens at once. Each thing asked has the closest sentence of the letter beside it, and the same sentences are marked in the letter |
 | 20 to 35 | Press **No, write back** | The reply is already there, quoting the question and their own words. Where a question has several parts, change a tick and the reply changes with it |
 | 35 to 40 | Press **Copy the reply** | The line above says every quote is word for word |

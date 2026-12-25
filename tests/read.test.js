@@ -112,7 +112,8 @@ test('the ready letters are whole, from the data, with Haiku’s own answers', (
       assert.equal(e.letter, [p.secondSummary.trim(), ...p.second.map((q) => q.map((s) => s.t).join(' '))].join('\n\n'));
       assert.deepEqual(e.reading, JSON.parse(file(`data/haiku-output/letter-${e.id}.txt`)));
     } else {
-      const x = set.find((i) => i.id === e.id), { asks, score } = site.find((r) => r.id === e.id);
+      const x = set.find((i) => i.id === e.id), again = e.id === 'L08' && file('data/ordinary-letters/site/rerun.jsonl').trim().split('\n').map((l) => JSON.parse(l)).find((r) => r.id === e.id);
+      const { score, asks } = again ? { score: again.score, asks: again.asks.map(({ q, sentences, states: [state] }) => ({ q, sentences, state })) } : site.find((r) => r.id === e.id);
       assert.deepEqual([e.question, e.letter, e.url, e.body], [x.question, x.answer, x.url, x.body]);
       assert.deepEqual(e.reading, { asks, score });
     }

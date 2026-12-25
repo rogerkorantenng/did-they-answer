@@ -1,6 +1,6 @@
 {
  "model": "Claude Haiku 5.5",
- "how": "Every reading is what Claude Haiku 5.5 returned through the Claude API and server/reader.js. The two council letters are L05 and L06 of data/ordinary-letters/set1.json, with the readings of the test run on 25 December 2026. The rescue petition has the reading shown in the demo video, made with the prompt of tag v0.4, kept in data/haiku-output/letter-718660.txt; that prompt gave one list of sentences, set here beside the one request. Its letter is the whole second reply, opening summary included, with web addresses and the department sign-off removed. Council text: Brighton & Hove City Council, Open Government Licence v3.0, names taken out. Petition text: petition.parliament.uk, Open Government Licence v3.0.",
+ "how": "Every reading is what Claude Haiku 5.5 returned through the Claude API and server/reader.js. The two council letters are L05 and L08 of data/ordinary-letters/set1.json, with the readings of the two test runs on 25 December 2026. The rescue petition has the reading shown in the demo video, made with the prompt of tag v0.4, kept in data/haiku-output/letter-718660.txt; that prompt gave one list of sentences, set here beside the one request. Its letter is the whole second reply, opening summary included, with web addresses and the department sign-off removed. Council text: Brighton & Hove City Council, Open Government Licence v3.0, names taken out. Petition text: petition.parliament.uk, Open Government Licence v3.0.",
  "examples": [
   {
    "id": "L05",
@@ -32,24 +32,33 @@
    }
   },
   {
-   "id": "L06",
+   "id": "L08",
    "url": "https://democracy.brighton-hove.gov.uk/documents/b41614/Addendum%204%20-%20Written%20Responses%2010th-Jul-2025%2016.30%20Council.pdf?T=9",
    "kind": "council",
    "body": "Brighton & Hove City Council",
-   "label": "Worn grass in the park",
-   "question": "With so much of the green space along The Level and Valley Gardens used for outdoor events this and last summer, and much of that grassland deteriorating further each year - will the council consider investing in greater reinstatement works such as sprinklers and fresh lawn turf (as done at Pavilion Gardens following the ice rink) so our green spaces can return to their former glory?",
-   "letter": "City Parks will continue to balance our open spaces with events usage. The council's reinstatement will take into account funding available and the continued usage of the open space by the general public. There are no plans to use sprinkler and lawn turf at the current time but reinstatement will be carried out on a case by case basis based upon inspection of the sites after events ‘season’ have come to a close.",
-   "sha256": "8552a1d680273b1450b6a806d20bde2c1d9753f6893effccf92a602505f7d08f",
+   "label": "Partners for the bins",
+   "question": "At January’s Full Council, [the cabinet member] confirmed a commitment to in-house waste services while being open to exploring community-led elements that could augment the existing provision. Has there been any follow-up with the former management of Magpie to discuss potential partnership? Given the continued disruption and loss of public trust caused by the long-running issues and sabotage within the council-run service, what steps is the Council taking to engage with community-focused organisations like Magpie who wish to work in partnership on improving waste services?",
+   "letter": "We are focused on making the lasting improvements to our collections services that residents expect and deserve, as well as continuing to expand the range of items we collect for recycling, including food waste.\n\nThe council is always open to working with community groups in the city. For example, we already support the Brighton and Hove Food Partnership, where an inclusive, safe, compliant, community base point is made available for local residents and volunteers to convert food waste into compost.",
+   "sha256": "39cada9fe852ce75dc820b7b831017b70205905c37522e40554644531cf3f051",
    "reading": {
     "asks": [
      {
-      "q": 1,
+      "q": 2,
       "sentences": [
+       2
+      ],
+      "state": "not_found"
+     },
+     {
+      "q": 3,
+      "sentences": [
+       2,
        3
-      ]
+      ],
+      "state": "partly"
      }
     ],
-    "score": 60
+    "score": 25
    }
   },
   {

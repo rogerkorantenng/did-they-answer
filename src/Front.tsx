@@ -1,36 +1,34 @@
-import { useEffect, useState } from 'preact/hooks';
-import { getPair, letterOn, type Index, type Pair, type Side } from './data';
-import { Envelopes } from './Envelopes';
+import { splitLetter } from './worked';
+import { examples } from './Envelopes';
 import { go } from './route';
 import { openExample } from './YourLetter';
 import './front.css';
 
-/** The first screen: your own letter and the game, side by side and the same size. */
-export function Front({ index }: { index: Index | null }) {
-  const [pair, setPair] = useState<Pair | null>(null);
-  const first = index?.round[0];
-  useEffect(() => { if (first) getPair(first).then(setPair, () => {}); }, [first]);
-  const sheet = (s: Side) => (
-    <span class={`paper front-sheet front-${s}`}>
-      <b>Letter {s}</b>
-      {pair && letterOn(pair, s).slice(0, 3).map((p) => <span key={p[0].n}>{p.map((x) => x.t).join(' ')}</span>)}
-    </span>
-  );
+const worked = examples.find((e) => e.id === 'L08')!, ask = worked.reading.asks[0], letter = splitLetter(worked);
+
+/** The first screen: one real letter already read, and one way to do the same with yours. */
+export function Front() {
   return (
     <div class="opening">
-      <h1>A long letter came back. Did they answer?</h1>
-      <section class="front-way" aria-labelledby="front-mine">
-        <h2 id="front-mine">Check my letter</h2>
-        <p>Paste your question and their reply. See the sentences closest to an answer, decide, and leave with a reply to send.</p>
+      <div class="front-lead">
+        <h1>A long letter came back. Did they answer?</h1>
+        <p>Paste what you asked and what they wrote. Claude marks the closest sentences, you decide, and you leave with a reply to send.</p>
         <a class="btn" href="/your-letter" onClick={go}>Check my letter</a>
-        <p class="front-try" id="front-try">Or open a real one:</p>
-        <div class="front-envs" role="group" aria-labelledby="front-try"><Envelopes open={openExample} /></div>
-      </section>
-      <section class="front-way" aria-labelledby="front-game">
-        <h2 id="front-game">Play the petition game</h2>
-        <p>The Government replied twice to the same petition, because MPs sent one letter back. Can you tell which one?</p>
-        <a class="btn" href="/play" onClick={go}>Play</a>
-        <a class="front-table" href="/play" onClick={go} tabIndex={-1} aria-hidden="true">{sheet('A')}{sheet('B')}<img src="/desk/scene/stamp-rest.webp" alt="" /></a>
+        <a class="quiet front-play" href="/play" onClick={go}>Or play the petition game</a>
+      </div>
+      <section class="front-worked" aria-labelledby="front-asked">
+        <div class="paper front-asked">
+          <h2 id="front-asked">A real question to {worked.body}</h2>
+          <p>{letter.question}</p>
+        </div>
+        <div class="paper front-letter">
+          <h2>What they wrote back</h2>
+          {letter.paragraphs.map((p) => <p key={p[0].n}>{p.map((s) => [ask.sentences.includes(s.n) ? <mark key={s.n}>{s.t}</mark> : s.t, ' '])}</p>)}
+        </div>
+        <div class="front-gap">
+          <p><b>Was there any follow-up?</b> The letter does not say. The marked sentence is the closest one Claude found.</p>
+          <button type="button" class="link" onClick={() => openExample(worked)}>See the reply to this letter</button>
+        </div>
       </section>
     </div>
   );

@@ -40,7 +40,7 @@ function App() {
       </header>
       <main id="main" tabIndex={-1}>
         {path === '/your-letter' ? <YourLetter />
-          : path === '/' ? <Front index={index} />
+          : path === '/' ? <Front />
           : failed ? <Alone><p>The petitions did not load. Check your connection.</p><button class="btn" onClick={() => setTries(tries + 1)}>Try again</button></Alone>
           : !index ? <Waiting />
           : path === '/record' ? <Record index={index} />

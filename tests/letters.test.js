@@ -27,3 +27,13 @@ test('the scores of the ordinary letters test can be counted again from the publ
   assert.deepEqual([sentences.found.k, sentences.found.n, sentences.precise.k, sentences.precise.n, sentences.wordOverlapRule.k], [40, 40, 75, 82, 33]);
   assert.deepEqual([oneLetter.parts.catch.k, oneLetter.parts.falseAlarm.k, oneLetter.wholeScoreBelow56.catch.k, oneLetter.wholeScoreBelow56.falseAlarm.k], [15, 2, 10, 0]);
 });
+
+test('the joined questions result counts again from its own rows, and the worked letter is cut as the server cuts it', async () => {
+  const at = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8')), { totals, rows } = at('joined-questions/result.json'), set = at('joined-questions/set.json');
+  assert.deepEqual([totals.cutsRight, totals.askedAgain, totals.answeredAsks, totals.leftOut, totals.openAsks], [20, 0, 26, 0, 14]);
+  assert.deepEqual([rows.filter((r) => r.cutRight).length, rows.flatMap((r) => r.askedAgain).length, rows.flatMap((r) => r.leftOut).length], [20, 0, 0]);
+  rows.forEach((r, i) => assert.equal(r.pieces.join(' '), set[i].question.replace(/\s+/g, ' ').trim(), r.id));
+  const again = at('ordinary-letters/rerun-result.json').sentences; assert.deepEqual([again.found.k, again.found.n, again.precise.k, again.precise.n], [40, 40, 78, 94]);
+  const { splitLetter: page } = await import('../src/worked.ts'), { splitLetter } = await import('../server/reader.js'), e = at('saved-readings.json').examples.find((x) => x.id === 'L08');
+  assert.deepEqual(page(e).paragraphs, splitLetter(e.letter));
+});

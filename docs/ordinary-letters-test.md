@@ -71,3 +71,20 @@ Not planned, and so not a pass: the site's own reading also returns a score, whi
 **How far to trust the key.** The two readers worked in separate sessions and opened only the instructions and the letters, but they are the same model. They agreed on every code, and 68 of their 74 lines are identical, so together they are closer to one opinion than two.
 
 **Added after seeing the results: a third reader from a different model,** Claude Sonnet 5.6, with the same instructions and no sight of anything else. It gave the same code as the first two on 67 of 74 lines. Against its key alone Claude Haiku found a right sentence for 42 of 42 asks, and 75 of the 86 sentences it marked were right. It called 4 asks left out; Haiku marked nothing for 1 of them. Key: `data/ordinary-letters/key/set1-reader-c.txt`; count: `pipeline/letters_third_reader.mjs`.
+
+## Read again after the prompt changed
+
+**Added 25 December 2026.** The prompt now also cuts a sentence that asks several things, and suggests a state for each thing asked (`docs/joined-questions-test.md`). The same 40 letters were read again with it, once, and scored by the same script against the same two readers. Pieces of one sentence are counted together, as that sentence.
+
+| | First run | Read again |
+|---|---|---|
+| Asks where a right sentence was marked | 40 of 40 | 40 of 40 |
+| Marked sentences that a reader also named | 75 of 82 (91%) | 78 of 94 (83%) |
+| Asks left out of the letter where nothing was marked | 1 of 6 | 1 of 6 |
+| Median time | 2.4 s | 3.0 s |
+
+More sentences are marked now, and a smaller share of them are ones a reader named.
+
+**The suggestions, beside the readers.** Both readers agreed on all 46 asks. Of the 24 they called partly answered or not answered, Claude suggested "answered" for the whole of none, and for a piece of 3. Of the 22 they called answered, it suggested "answered" for the whole of 12, for a piece of 6, and for none of it in 4. So on real letters a first reply can ask again for something the readers thought was answered; the visitor can untick it. No pass mark was set for this beforehand.
+
+Figures: `data/ordinary-letters/rerun-result.json`, readings: `data/ordinary-letters/site/rerun.jsonl`.

@@ -452,22 +452,22 @@ async function yourLetter() {
       same(ticks.map((x, i) => (x ? i : -1)).filter((i) => i >= 0).join(), start.join(), where, `${e.label}: parts ticked to begin with`);
       for (const b of await page.$$('.yl-parts input')) if (await b.isChecked()) await b.click();
       ok(!(await page.$('#yl-draft')) && await page.isVisible('text=Tick at least one part'), where, `${e.label}: a reply with nothing left open`);
-      await page.click('.yl-parts input >> nth=0'); await page.waitForSelector('#yl-draft');
+      await page.click(`.yl-parts input >> nth=${e.reading.asks[0].q - 1}`); await page.waitForSelector('#yl-draft');
     }
     const draft = flat(await page.inputValue('#yl-draft'));
-    ok(draft.includes(flat(e.question).slice(0, 40)) && picked.every((t) => draft.includes(flat(t).replace(/^[•*-]\s*|[:;,.\s]+$/g, ''))), where, `${e.label}: the reply does not quote the question and the sentences`);
+    ok(draft.includes(flat(e.question).slice(0, 40)) && (e.reading.asks[0].state ? e.reading.asks[0].sentences.map((n) => every[n - 1].t) : picked).every((t) => draft.includes(flat(t).replace(/^[•*-]\s*|[:;,.\s]+$/g, ''))), where, `${e.label}: the reply does not quote the question and the sentences`);
     let rest = draft; for (const t of picked) rest = rest.replace(flat(t), '');
     ok((await page.getAttribute('.yl-post a', 'href')).startsWith('mailto:?subject='), where, `${e.label}: email link`);
     ok(!/committee|MPs|Claude/.test(rest), where, `${e.label}: the reply says more than it should`);
-    const boxes = await page.$$('.yl-parts input'), parts = await page.$$eval('.yl-parts label span', (l) => l.map((x) => x.textContent));
+    const boxes = await page.$$('.yl-parts input'), parts = await page.$$eval('.yl-parts label span', (l) => l.map((x) => x.firstChild.data)), k = e.reading.asks[0].q - 1;
     if (many) same(parts.join(' '), flat(e.question), where, `${e.label}: the parts are the question word for word`);
     const named = await page.inputValue('#yl-draft');
-    ok(parts.length < 2 || named.includes(`plain answer to this part of my question:\n\n“${parts[0]}”`), where, `${e.label}: the marked part is not named`);
+    ok(parts.length < 2 || named.includes(`plain answer to this part of my question:\n\n“${parts[k]}”`), where, `${e.label}: the marked part is not named`);
     ok(/quotes match/.test(await page.textContent('.yl-exact')), where, `${e.label}: the quotes are not checked`);
     if (picked[0]) { await page.fill('#yl-draft', named.replace(picked[0].slice(0, 40), `Never ${picked[0].slice(0, 40)}`)); ok(/no longer word for word: “.*Never /.test(await page.textContent('.yl-exact')), where, `${e.label}: a changed quote is not noticed`); }
     if (many) {
-      await boxes[0].click(); ok((await page.inputValue('#yl-draft')).includes('Never ') || !picked[0], where, `${e.label}: marking a part threw away the visitor’s changes`);
-      await boxes[0].click();
+      await boxes[k].click(); ok((await page.inputValue('#yl-draft')).includes('Never ') || !picked[0], where, `${e.label}: marking a part threw away the visitor’s changes`);
+      await boxes[k].click();
     }
     await page.click('text="Write it again from my marks"'); same(flat(await page.inputValue('#yl-draft')), draft, where, `${e.label}: written again from the marks`);
     await page.fill('#yl-draft', 'My own words'); await page.click('text="Copy the reply"'); ok(await page.waitForSelector('text=/Copied|select/').catch(() => null), where, `${e.label}: nothing after Copy`);
@@ -503,25 +503,27 @@ async function oneFlow(page) {
   draft = await read('Will you mend the lift?', [{ q: 1, sentences: [] }]); ok(/could not find an answer/.test(draft) && /could not find an answer/i.test(await page.textContent('h1')), where, 'nothing found');
 }
 
-/** The first screen: both ways in are there, the same size, and each leads on in one press. */
+/** The first screen: one real letter already read, one main button, and the game behind a quieter link. */
 async function front() {
+  const e = saved.find((x) => x.id === 'L08'), letter = splitLetter(e.letter), all = letter.flat(), first = e.reading.asks[0];
   for (const [w, h] of [[1440, 900], [1366, 768], [1024, 768], [820, 1180], [390, 844], [360, 640]]) {
     const page = await open(w, h), where = `front ${w}px`;
-    await page.goto(`${URL_}/`); await settled(page); await page.waitForSelector('.front-sheet span'); await page.waitForTimeout(300);
-    const box = (s) => page.$eval(s, (e) => { const b = e.getBoundingClientRect(), f = getComputedStyle(e); return { w: Math.round(b.width), h: Math.round(b.height), size: f.fontSize, bottom: b.bottom, top: b.top }; });
-    const [a, b] = [await box('.front-way:nth-of-type(1) > .btn'), await box('.front-way:nth-of-type(2) > .btn')], [c, d] = [await box('#front-mine'), await box('#front-game')];
-    ok(a.w === b.w && a.h === b.h && c.size === d.size, where, 'the two ways in are not the same size'); if (w > 1151) ok(Math.abs(a.top - b.top) < 2, where, 'the buttons are not level');
-    ok((h > 700 ? b.bottom : d.top) < h, where, 'the game is below the first screen'); await noSideways(page, where); await readable(page, where); await shot(page, `front-${w}`);
-    for (const e of saved) { ok(await pressable(page, `button:text-is("${e.label}")`) === true, where, `${e.label} cannot be pressed`); }
+    await page.goto(`${URL_}/`); await settled(page); await page.waitForTimeout(300);
+    same(flat(await page.textContent('.front-asked p')), parts(e.question)[first.q - 1], where, 'the question on the desk');
+    same((await page.$$eval('.front-letter p', (l) => l.map((x) => x.textContent))).map(flat).join('|'), letter.map((p) => p.map((s) => s.t).join(' ')).join('|'), where, 'the letter word for word');
+    same((await page.$$eval('.front-letter mark', (l) => l.map((x) => x.textContent))).join('|'), first.sentences.map((n) => all[n - 1].t).join('|'), where, 'the marked sentence is the one Claude picked');
+    same((await page.$$('.opening .btn')).length, 1, where, 'main buttons'); ok(await pressable(page, '.opening .btn') === true, where, 'Check my letter cannot be pressed at once');
+    const bottom = (s) => page.$eval(s, (x) => x.getBoundingClientRect().bottom); if (h > 700) ok(await bottom('.front-gap b') < h, where, 'the gap is below the first screen'); ok(await bottom('.front-asked') < h, where, 'the question is below the first screen');
+    await noSideways(page, where); await readable(page, where); await shot(page, `front-${w}`);
     if (await page.isVisible('button.menu')) {
       await page.click('button.menu'); ok(await pressable(page, 'a.name') === true && await pressable(page, 'button.menu') === true, where, 'the open menu covers the title bar');
       for (const t of ['Play', 'Find', 'AI’s record', 'Your letter']) ok(await pressable(page, `nav a:text-is("${t}")`) === true, where, `${t} cannot be pressed in the menu`);
       await readable(page, `${where} menu`); await noSideways(page, `${where} menu`); await shot(page, `front-${w}-menu`); await page.click('button.menu'); ok(!(await page.isVisible('nav a')), where, 'the menu does not close');
     }
-    await page.click(`button:text-is("${saved[1].label}")`); await page.waitForSelector('.yl-result'); same(new URL(page.url()).pathname, '/your-letter', where, 'address of a ready letter');
+    await page.click('text="See the reply to this letter"'); await page.waitForSelector('.yl-result'); same(new URL(page.url()).pathname, '/your-letter', where, 'address of a ready letter');
     await nav(page, 'Play'); await page.waitForSelector('.choice');
-    await page.click('a.name'); await page.waitForSelector('.opening'); await page.click('.front-way > .btn >> nth=0'); await page.waitForSelector('.yl-start'); ok(!(await page.$('.yl-result')), where, 'an old reading opens by itself');
-    await page.goBack(); await page.waitForSelector('.opening'); await page.click('.front-way > .btn >> nth=1'); await page.waitForSelector('.choice'); noErrors(page, where); await page.context().close();
+    await page.click('a.name'); await page.waitForSelector('.opening'); await page.click('.opening .btn'); await page.waitForSelector('.yl-start'); ok(!(await page.$('.yl-result')), where, 'an old reading opens by itself');
+    await page.goBack(); await page.waitForSelector('.opening'); await page.click('.front-play'); await page.waitForSelector('.choice'); noErrors(page, where); await page.context().close();
   }
 }
 

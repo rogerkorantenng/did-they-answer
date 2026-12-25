@@ -1,0 +1,40 @@
+{"id": "L02", "asks": [{"q": 3, "sentences": [5], "states": ["answered"]}], "score": 90, "ms": 2419}
+{"id": "L03", "asks": [{"q": 2, "sentences": [6, 7, 8], "states": ["answered"]}], "score": 72, "ms": 3228}
+{"id": "L01", "asks": [{"q": 2, "sentences": [3, 8], "states": ["partly"]}], "score": 25, "ms": 3936}
+{"id": "L04", "asks": [{"q": 1, "sentences": [5], "states": ["partly"]}, {"q": 2, "sentences": [2, 4, 6], "states": ["answered"]}], "score": 55, "ms": 4517}
+{"id": "L06", "asks": [{"q": 1, "sentences": [2, 3], "states": ["answered"]}], "score": 72, "ms": 2236}
+{"id": "L09", "asks": [{"q": 2, "sentences": [7], "states": ["partly"]}], "score": 20, "ms": 2666}
+{"id": "L07", "asks": [{"q": 4, "sentences": [2, 9], "states": ["answered"]}, {"q": 5, "sentences": [8, 9, 11], "states": ["partly", "not_found"]}], "score": 45, "ms": 4313}
+{"id": "L08", "asks": [{"q": 2, "sentences": [2], "states": ["not_found"]}, {"q": 3, "sentences": [2, 3], "states": ["partly"]}], "score": 25, "ms": 3853}
+{"id": "L05", "asks": [{"q": 2, "sentences": [1, 2, 3, 5], "states": ["partly", "partly", "not_found"]}, {"q": 3, "sentences": [4, 5], "states": ["answered", "answered"]}], "score": 45, "ms": 6793}
+{"id": "L11", "asks": [{"q": 1, "sentences": [1, 2, 4, 5], "states": ["partly", "answered"]}], "score": 72, "ms": 2887}
+{"id": "L10", "asks": [{"q": 2, "sentences": [3, 4, 5, 7, 8], "states": ["partly", "answered"]}], "score": 60, "ms": 3353}
+{"id": "L12", "asks": [{"q": 1, "sentences": [1, 2, 5], "states": ["partly", "answered"]}], "score": 50, "ms": 3727}
+{"id": "L13", "asks": [{"q": 1, "sentences": [2], "states": ["answered"]}, {"q": 4, "sentences": [], "states": ["not_found", "not_found"]}], "score": 35, "ms": 4079}
+{"id": "L14", "asks": [{"q": 1, "sentences": [4, 6], "states": ["partly"]}], "score": 40, "ms": 2672}
+{"id": "L16", "asks": [{"q": 2, "sentences": [2, 3], "states": ["partly"]}], "score": 35, "ms": 2196}
+{"id": "L17", "asks": [{"q": 1, "sentences": [5, 6], "states": ["answered", "partly"]}], "score": 55, "ms": 2583}
+{"id": "L18", "asks": [{"q": 4, "sentences": [3], "states": ["partly"]}], "score": 45, "ms": 2352}
+{"id": "L15", "asks": [{"q": 4, "sentences": [4, 5, 6], "states": ["answered", "partly"]}], "score": 55, "ms": 5823}
+{"id": "L19", "asks": [{"q": 4, "sentences": [2, 3], "states": ["partly"]}], "score": 40, "ms": 3014}
+{"id": "L21", "asks": [{"q": 1, "sentences": [2, 3], "states": ["partly"]}], "score": 55, "ms": 2816}
+{"id": "L23", "asks": [{"q": 1, "sentences": [1], "states": ["not_found"]}], "score": 15, "ms": 2662}
+{"id": "L20", "asks": [{"q": 2, "sentences": [2, 9], "states": ["partly"]}, {"q": 4, "sentences": [4, 17], "states": ["partly"]}], "score": 45, "ms": 5029}
+{"id": "L22", "asks": [{"q": 1, "sentences": [1, 2, 3], "states": ["partly", "partly"]}], "score": 40, "ms": 3917}
+{"id": "L25", "asks": [{"q": 1, "sentences": [1, 2], "states": ["not_found"]}], "score": 12, "ms": 2671}
+{"id": "L26", "asks": [{"q": 1, "sentences": [2], "states": ["answered"]}], "score": 92, "ms": 2187}
+{"id": "L24", "asks": [{"q": 1, "sentences": [6, 7], "states": ["answered", "not_found"]}], "score": 15, "ms": 4825}
+{"id": "L27", "asks": [{"q": 1, "sentences": [4, 6, 7, 8], "states": ["partly", "partly"]}], "score": 35, "ms": 4052}
+{"id": "L29", "asks": [{"q": 1, "sentences": [1, 3], "states": ["partly"]}], "score": 20, "ms": 2997}
+{"id": "L28", "asks": [{"q": 1, "sentences": [1, 2, 3], "states": ["partly", "partly"]}], "score": 35, "ms": 4065}
+{"id": "L30", "asks": [{"q": 1, "sentences": [1, 2, 4], "states": ["not_found", "partly"]}], "score": 25, "ms": 3897}
+{"id": "L31", "asks": [{"q": 1, "sentences": [2], "states": ["not_found"]}], "score": 5, "ms": 2396}
+{"id": "L32", "asks": [{"q": 1, "sentences": [1, 3, 6, 8], "states": ["answered", "answered", "partly"]}], "score": 75, "ms": 2992}
+{"id": "L33", "asks": [{"q": 1, "sentences": [2, 3, 4], "states": ["answered", "answered"]}], "score": 85, "ms": 2901}
+{"id": "L34", "asks": [{"q": 1, "sentences": [3], "states": ["not_found"]}], "score": 8, "ms": 2534}
+{"id": "L35", "asks": [{"q": 1, "sentences": [1, 2, 6], "states": ["answered", "not_found"]}], "score": 45, "ms": 3616}
+{"id": "L36", "asks": [{"q": 1, "sentences": [1, 4, 5], "states": ["partly"]}], "score": 30, "ms": 2473}
+{"id": "L37", "asks": [{"q": 1, "sentences": [1], "states": ["answered"]}], "score": 88, "ms": 2097}
+{"id": "L39", "asks": [{"q": 1, "sentences": [1, 2], "states": ["answered"]}], "score": 85, "ms": 963}
+{"id": "L40", "asks": [{"q": 1, "sentences": [1, 2], "states": ["answered"]}], "score": 72, "ms": 1997}
+{"id": "L38", "asks": [{"q": 1, "sentences": [4], "states": ["answered", "partly"]}], "score": 35, "ms": 3425}
