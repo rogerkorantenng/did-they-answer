@@ -105,7 +105,8 @@ async function playOne(page, id, wrong, where) {
     await page.click(`.doubt button:text-is("Stay with ${guess}")`);
   } else ok(!(await page.$('.doubt')), where, 'the AI objects although it agrees');
   await page.waitForSelector('.verdict');
-  same(!!(await page.$('.turn')), r.pick !== guess, where, 'line about staying');
+  const turn = await page.$('.turn') && await page.textContent('.turn'); same(!!turn, r.pick !== guess || r.pick !== back, where, 'line about Claude or staying');
+  ok(r.pick === back || /Claude was wrong/.test(turn), where, 'the ruling does not say that Claude was wrong');
   same(flat(await page.textContent('.verdict h2')), wrong ? `MPs sent back letter ${back}, not letter ${second}.` : `Yes. MPs sent back letter ${back}.`, where, 'ruling');
   const said = flat(await page.textContent('.verdict'));
   ok(said.includes(`The first reply is dated ${day(p.firstReply)}; letter ${second} followed on ${day(p.secondReply)}.`), where, 'dates');

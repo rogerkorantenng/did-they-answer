@@ -183,6 +183,7 @@ function Verdict({ pair, guess, first, box, live, facts, children }: { facts: Co
     <section class={`verdict${live ? ' live' : ''}`} ref={box} tabIndex={-1} aria-live="polite">
       <h2>{right && 'Yes. '}<span>MPs sent back</span> <span class="gold">letter {back}{right && '.'}</span>{!right && <small>, not letter {guess}.</small>}</h2>
       {first && <p class="turn">{first === guess ? (right ? 'You were right to stay. Claude was wrong.' : 'You stayed, and Claude was right.') : (right ? 'You were right to switch.' : 'You were right the first time. Claude was wrong.')}</p>}
+      {!first && r && !aiRight && <p class="turn">You and Claude both picked letter {r.pick}. Claude was wrong too.</p>}
       <Strip pair={pair} />
       {children}
       <Note label="How do we know?" title="How do we know?">
