@@ -508,6 +508,11 @@ async function front() {
     ok(a.w === b.w && a.h === b.h && c.size === d.size, where, 'the two ways in are not the same size'); if (w > 1151) ok(Math.abs(a.top - b.top) < 2, where, 'the buttons are not level');
     ok((h > 700 ? b.bottom : d.top) < h, where, 'the game is below the first screen'); await noSideways(page, where); await readable(page, where); await shot(page, `front-${w}`);
     for (const e of saved) { ok(await pressable(page, `button:text-is("${e.label}")`) === true, where, `${e.label} cannot be pressed`); }
+    if (await page.isVisible('button.menu')) {
+      await page.click('button.menu'); ok(await pressable(page, 'a.name') === true && await pressable(page, 'button.menu') === true, where, 'the open menu covers the title bar');
+      for (const t of ['Play', 'Find', 'AI’s record', 'Your letter']) ok(await pressable(page, `nav a:text-is("${t}")`) === true, where, `${t} cannot be pressed in the menu`);
+      await readable(page, `${where} menu`); await noSideways(page, `${where} menu`); await shot(page, `front-${w}-menu`); await page.click('button.menu'); ok(!(await page.isVisible('nav a')), where, 'the menu does not close');
+    }
     await page.click(`button:text-is("${saved[1].label}")`); await page.waitForSelector('.yl-result'); same(new URL(page.url()).pathname, '/your-letter', where, 'address of a ready letter');
     await nav(page, 'Play'); await page.waitForSelector('.choice');
     await page.click('a.name'); await page.waitForSelector('.opening'); await page.click('.front-way > .btn >> nth=0'); await page.waitForSelector('.yl-start'); ok(!(await page.$('.yl-result')), where, 'an old reading opens by itself');

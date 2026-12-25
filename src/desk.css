@@ -183,12 +183,12 @@ html.on-desk {
 @media (max-width: 1151px) {
   html.on-desk { --u: 1px; --m: max(20px, (100vw - 480px) / 2); --tall: max(100dvh, 780px); }
   .on-desk .top { height: 60px; padding: 0 20px; flex-wrap: nowrap; }
-  .on-desk .name { font-size: 20px; }
+  .on-desk .name { font-size: 20px; line-height: 48px; }
   .on-desk .menu { display: block; position: relative; z-index: 9; font: 600 16px/48px var(--sans); color: var(--says); background: none; border: 0; padding: 0 0 0 20px; }
-  .on-desk .menu[aria-expanded=true] { color: var(--ink); }
   .on-desk .top nav { display: none; }
-  .on-desk .top nav.open { display: flex; flex-direction: column; position: fixed; inset: 0 0 auto; padding: 60px 24px 24px; color: var(--ink); background: url(/desk/paper.webp) 0 0 / 800px #f6eedc; box-shadow: 0 20px 60px #000c; }
-  .on-desk .top nav.open a { font: 600 25px/56px var(--display); color: var(--ink); }
+  /* Drops down under the title bar, in the same dark wood. */
+  .on-desk .top nav.open { display: flex; flex-direction: column; position: absolute; inset: 52px 0 auto; padding: 14px 20px 18px; background: linear-gradient(#2b160e, #1a0d08); border-bottom: 1px solid #a37a35; box-shadow: 0 20px 60px #000c; }
+  .on-desk .top nav.open a { font: 600 23px/54px var(--display); color: var(--says); }
   .play { width: 100%; min-height: var(--tall); }
   .prompt, .prompt.told { left: var(--m); right: var(--m); top: 70px; height: auto; }
   .prompt h1 { white-space: normal; text-wrap: balance; font-size: 27px; line-height: 1.14; margin: 1px 0 5px; }
