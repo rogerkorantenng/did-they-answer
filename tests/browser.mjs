@@ -397,9 +397,7 @@ async function keyboard() {
   same(await page.evaluate(() => document.activeElement.tagName), 'H1', where, 'focus after Next petition');
   await page.goto(`${URL_}/your-letter`); await settled(page);
   await tabTo(saved[0].label); await page.keyboard.press('Enter');
-  await page.waitForTimeout(100);
-  if (!(await page.isVisible('.yl-result'))) { await tabTo('Find the answer'); await page.keyboard.press('Enter'); }
-  await page.waitForSelector('.yl-result'); same(await page.evaluate(() => document.activeElement.tagName), 'H1', where, 'focus on the result');
+  await page.waitForSelector('.yl-result'); await page.waitForTimeout(100); same(await page.evaluate(() => document.activeElement.tagName), 'H1', where, 'focus on the result');
   await tabTo('Change this one'); await page.keyboard.press('Enter'); await page.waitForSelector('form');
   same(await page.evaluate(() => document.activeElement.tagName), 'H1', where, 'focus back on the form');
   noErrors(page, where);
