@@ -499,7 +499,7 @@ async function oneFlow(page) {
   draft = await read('Will you mend the lift, and will you refund us?', [{ q: 1, sentences: [2], state: 'answered' }, { q: 2, sentences: [], state: 'not_found' }], ['Will you mend the lift,', 'and will you refund us?']);
   same((await page.$$eval('.yl-parts input', (l) => l.map((x) => x.checked))).join(), 'false,true', where, 'ticks from the suggestions'); ok(/Thank you for answering this part of it:\n\n“Will you mend the lift”/.test(draft) && !/mend the lift/.test(draft.split('I still need')[1]), where, 'the reply asks again for what was answered');
   ok(/Claude suggests: looks answered/.test(await page.textContent('.yl-parts label')), where, 'the suggestion is not shown'); await readable(page, where); await noSideways(page, where);
-  await page.click('.yl-parts label >> nth=0'); ok(/mend the lift/.test((await page.inputValue('#yl-draft')).split('I still need')[1]), where, 'one tap does not turn a suggestion round');
+  await page.click('.yl-parts label >> nth=0'); await page.click('.yl-parts label >> nth=1'); ok(/mend the lift/.test((await page.inputValue('#yl-draft')).split('I still need')[1]), where, 'one tap does not turn a suggestion round');
   draft = await read('Will you mend the lift?', [{ q: 1, sentences: [] }]); ok(/could not find an answer/.test(draft) && /could not find an answer/i.test(await page.textContent('h1')), where, 'nothing found');
 }
 

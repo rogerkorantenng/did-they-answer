@@ -1,0 +1,603 @@
+{
+ "texts": "Questions, letters and key written by an AI (Claude)",
+ "model": "Claude Haiku 5.5",
+ "totals": {
+  "questions": 20,
+  "notRead": 0,
+  "cutsRight": 20,
+  "cutsRightByKind": {
+   "joined": "10 of 10",
+   "single": "5 of 5",
+   "answered": "5 of 5"
+  },
+  "answeredAsks": 26,
+  "askedAgain": 0,
+  "openAsks": 14,
+  "leftOut": 0
+ },
+ "rows": [
+  {
+   "id": "J01",
+   "kind": "joined",
+   "ms": 3442,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "The wall behind the cot is black with mould again.",
+    "Will you send someone to treat the mould in the back bedroom",
+    "and will you knock something off the rent for the weeks we couldn't use it?"
+   ],
+   "asks": [
+    {
+     "q": 2,
+     "sentences": [
+      4
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 3,
+     "sentences": [],
+     "state": "not_found"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“The wall behind the cot is black with mould again. Will you send someone to treat the mould in the back bedroom and will you knock something off the rent for the weeks we couldn't use it?”\n\nThank you for answering this part of it:\n\n“Will you send someone to treat the mould in the back bedroom”\n\nI could not find an answer to the rest in your letter.\n\nI still need a plain answer to this part of my question:\n\n“will you knock something off the rent for the weeks we couldn't use it?”\n\nPlease answer it with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J02",
+   "kind": "joined",
+   "ms": 3058,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "When is the 7.40 bus from the village coming back",
+    "and who decided to cut it without telling any of the parents?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      3
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 2,
+     "sentences": [
+      5
+     ],
+     "state": "not_found"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“When is the 7.40 bus from the village coming back and who decided to cut it without telling any of the parents?”\n\nThank you for answering this part of it:\n\n“When is the 7.40 bus from the village coming back”\n\nOn the rest, the closest your letter comes to an answer is this:\n\n“Like many operators we have to keep our network under constant review, and changes are never made lightly.”\n\nI still need a plain answer to this part of my question:\n\n“who decided to cut it without telling any of the parents?”\n\nPlease answer it with one of these:\n\n1. The answer itself, with the figure, date or reason I asked for.\n2. You do not know, and who can tell me.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J03",
+   "kind": "joined",
+   "ms": 3508,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Our bins on the close have been missed three weeks running.",
+    "Can you tell me why the lorry keeps missing us,",
+    "what day it will actually come,",
+    "and whether we can put the extra bags out next to the bin?"
+   ],
+   "asks": [
+    {
+     "q": 2,
+     "sentences": [
+      7
+     ],
+     "state": "not_found"
+    },
+    {
+     "q": 3,
+     "sentences": [
+      4
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 4,
+     "sentences": [
+      6
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“Our bins on the close have been missed three weeks running. Can you tell me why the lorry keeps missing us, what day it will actually come, and whether we can put the extra bags out next to the bin?”\n\nThank you for answering these parts of it:\n\n“what day it will actually come”\n\n“whether we can put the extra bags out next to the bin?”\n\nOn the rest, the closest your letter comes to an answer is this:\n\n“We aim to provide a reliable service to every household in the district, and the great majority of our collections are completed on the scheduled day.”\n\nI still need a plain answer to this part of my question:\n\n“Can you tell me why the lorry keeps missing us”\n\nPlease answer it with one of these:\n\n1. The answer itself, with the figure, date or reason I asked for.\n2. You do not know, and who can tell me.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J04",
+   "kind": "joined",
+   "ms": 2717,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Is the £640 that was taken from my account going to be refunded,",
+    "and if so, how long will it take to show up?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      4
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 2,
+     "sentences": [
+      4
+     ],
+     "state": "not_found"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“Is the £640 that was taken from my account going to be refunded, and if so, how long will it take to show up?”\n\nThank you for answering this part of it:\n\n“Is the £640 that was taken from my account going to be refunded”\n\nOn the rest, the closest your letter comes to an answer is this:\n\n“We accept that you did not authorise it, and we will be refunding the full £640 to your current account.”\n\nI still need a plain answer to this part of my question:\n\n“if so, how long will it take to show up?”\n\nPlease answer it with one of these:\n\n1. The answer itself, with the figure, date or reason I asked for.\n2. You do not know, and who can tell me.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J05",
+   "kind": "joined",
+   "ms": 2912,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "My mum's hip operation was called off on the morning itself.",
+    "Please can you give her a new date",
+    "and explain why it was cancelled at such short notice?"
+   ],
+   "asks": [
+    {
+     "q": 2,
+     "sentences": [
+      6
+     ],
+     "state": "not_found"
+    },
+    {
+     "q": 3,
+     "sentences": [
+      3,
+      4
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“My mum's hip operation was called off on the morning itself. Please can you give her a new date and explain why it was cancelled at such short notice?”\n\nThank you for answering this part of it:\n\n“explain why it was cancelled at such short notice?”\n\nOn the rest, the closest your letter comes to an answer is this:\n\n“The booking team are working through a large number of cases and are doing everything they can.”\n\nI still need a plain answer to this part of my question:\n\n“Please can you give her a new date”\n\nPlease answer it with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J06",
+   "kind": "joined",
+   "ms": 2471,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Will you freeze my membership while the pool is shut",
+    "and will you let me use the pool at your other branch until it's sorted?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [],
+     "state": "not_found"
+    },
+    {
+     "q": 2,
+     "sentences": [
+      4,
+      5
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“Will you freeze my membership while the pool is shut and will you let me use the pool at your other branch until it's sorted?”\n\nThank you for answering this part of it:\n\n“will you let me use the pool at your other branch until it's sorted?”\n\nI could not find an answer to the rest in your letter.\n\nI still need a plain answer to this part of my question:\n\n“Will you freeze my membership while the pool is shut”\n\nPlease answer it with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J07",
+   "kind": "joined",
+   "ms": 3960,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "My direct debit has gone from £92 to £187 with no warning.",
+    "Can you explain how you worked out the new amount,",
+    "put it back to what it was,",
+    "and send somebody to check the meter?"
+   ],
+   "asks": [
+    {
+     "q": 2,
+     "sentences": [
+      7
+     ],
+     "state": "partly"
+    },
+    {
+     "q": 3,
+     "sentences": [
+      3
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 4,
+     "sentences": [
+      4
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“My direct debit has gone from £92 to £187 with no warning. Can you explain how you worked out the new amount, put it back to what it was, and send somebody to check the meter?”\n\nThank you for answering these parts of it:\n\n“put it back to what it was”\n\n“send somebody to check the meter?”\n\nOn the rest, the closest your letter comes to an answer is this:\n\n“Payments are looked at from time to time to make sure that they are right for each customer, and we use a range of information when we do this.”\n\nI still need a plain answer to this part of my question:\n\n“Can you explain how you worked out the new amount”\n\nPlease answer it with one of these:\n\n1. The answer itself, with the figure, date or reason I asked for.\n2. You do not know, and who can tell me.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J08",
+   "kind": "joined",
+   "ms": 3004,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "When will we get our dissertation marks",
+    "and who is going to be second marking them now that our supervisor has left?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      8
+     ],
+     "state": "partly"
+    },
+    {
+     "q": 2,
+     "sentences": [
+      4
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“When will we get our dissertation marks and who is going to be second marking them now that our supervisor has left?”\n\nThank you for answering this part of it:\n\n“who is going to be second marking them now that our supervisor has left?”\n\nOn the rest, the closest your letter comes to an answer is this:\n\n“Marks will be released through the student portal in the usual way.”\n\nI still need a plain answer to this part of my question:\n\n“When will we get our dissertation marks”\n\nPlease answer it with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J09",
+   "kind": "joined",
+   "ms": 912,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "I've been home four days with no suitcase, so where is my bag now",
+    "and will you pay me back for the clothes I had to buy?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      5
+     ],
+     "state": "not_found"
+    },
+    {
+     "q": 2,
+     "sentences": [],
+     "state": "not_found"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“I've been home four days with no suitcase, so where is my bag now and will you pay me back for the clothes I had to buy?”\n\nThe closest your letter comes to an answer is this:\n\n“Yours is being given our full attention, and we are using every tool that we have to help reunite you with it.”\n\nI still need a plain answer to my question. Please answer it with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J10",
+   "kind": "joined",
+   "ms": 1093,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "I'm on the fifth floor with a wheelchair user.",
+    "What date will the lift be fixed,",
+    "can you move us to a ground floor flat until then,",
+    "and will there be somebody to carry shopping up?"
+   ],
+   "asks": [
+    {
+     "q": 2,
+     "sentences": [
+      4
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 3,
+     "sentences": [
+      6
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 4,
+     "sentences": [],
+     "state": "not_found"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“I'm on the fifth floor with a wheelchair user. What date will the lift be fixed, can you move us to a ground floor flat until then, and will there be somebody to carry shopping up?”\n\nThank you for answering these parts of it:\n\n“What date will the lift be fixed”\n\n“can you move us to a ground floor flat until then”\n\nI could not find an answer to the rest in your letter.\n\nI still need a plain answer to this part of my question:\n\n“will there be somebody to carry shopping up?”\n\nPlease answer it with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J11",
+   "kind": "single",
+   "ms": 2474,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "When will the children's library reopen after the flood and the rewiring?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      4
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“When will the children's library reopen after the flood and the rewiring?”\n\nThe closest your letter comes to an answer is this:\n\n“The room will open again on Saturday 8 November at 10am.”\n\nI still need a plain answer to my question. Please answer it with one of these:\n\n1. The answer itself, with the figure, date or reason I asked for.\n2. You do not know, and who can tell me.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J12",
+   "kind": "single",
+   "ms": 2420,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Can I work from home on Thursdays and Fridays?",
+    "I've been asking since August and my childminder needs to know."
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      4
+     ],
+     "state": "not_found"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“Can I work from home on Thursdays and Fridays? I've been asking since August and my childminder needs to know.”\n\nThe closest your letter comes to an answer is this:\n\n“Every request is considered carefully and on its own merits, taking into account the needs of the team and of our customers.”\n\nI still need a plain answer to this part of my question:\n\n“Can I work from home on Thursdays and Fridays?”\n\nPlease answer it with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J13",
+   "kind": "single",
+   "ms": 853,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Why is the water coming out brown and cloudy every morning?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [],
+     "state": "not_found"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“Why is the water coming out brown and cloudy every morning?”\n\nI could not find an answer to this in your letter.\n\nI still need a plain answer to my question. Please answer it with one of these:\n\n1. The answer itself, with the figure, date or reason I asked for.\n2. You do not know, and who can tell me.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J14",
+   "kind": "single",
+   "ms": 3622,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Am I allowed to put up a shed and greenhouse on plot 22?",
+    "Happy to stick to whatever size you say."
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      3
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“Am I allowed to put up a shed and greenhouse on plot 22? Happy to stick to whatever size you say.”\n\nThe closest your letter comes to an answer is this:\n\n“Yes, you may put up both on plot 22.”\n\nI still need a plain answer to this part of my question:\n\n“Am I allowed to put up a shed and greenhouse on plot 22?”\n\nPlease answer it with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J15",
+   "kind": "single",
+   "ms": 2643,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "How much is the kit and training package for an under-9 this season?",
+    "We've got two kids joining so I need to budget."
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      5
+     ],
+     "state": "not_found"
+    }
+   ],
+   "reply": "Hello,\n\nThank you for your letter. I asked you this:\n\n“How much is the kit and training package for an under-9 this season? We've got two kids joining so I need to budget.”\n\nThe closest your letter comes to an answer is this:\n\n“We work very hard to keep the cost of playing as low as we can, and we believe that football should be open to every child.”\n\nI still need a plain answer to this part of my question:\n\n“How much is the kit and training package for an under-9 this season?”\n\nPlease answer it with one of these:\n\n1. The answer itself, with the figure, date or reason I asked for.\n2. You do not know, and who can tell me.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]"
+  },
+  {
+   "id": "J16",
+   "kind": "answered",
+   "ms": 2535,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Can we pay for the Year 6 residential in instalments",
+    "and will there be a nurse staying with them overnight?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      7
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 2,
+     "sentences": [
+      4
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": null
+  },
+  {
+   "id": "J17",
+   "kind": "answered",
+   "ms": 2636,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "I'm a carer for my dad on Mill Lane.",
+    "Can I get a free permit to park outside his house?",
+    "And how long does it take to come through?"
+   ],
+   "asks": [
+    {
+     "q": 2,
+     "sentences": [
+      6,
+      7
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 3,
+     "sentences": [
+      3
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": null
+  },
+  {
+   "id": "J18",
+   "kind": "answered",
+   "ms": 2308,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Please tell me what's causing the internet to drop every evening,",
+    "when it'll be fixed,",
+    "and whether I can leave my contract early without paying a fee."
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      6
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 2,
+     "sentences": [
+      7
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 3,
+     "sentences": [
+      3
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": null
+  },
+  {
+   "id": "J19",
+   "kind": "answered",
+   "ms": 2425,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Are you still taking on NHS patients",
+    "and will my daughter be able to keep seeing the same dentist after Christmas?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      5
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 2,
+     "sentences": [
+      3
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": null
+  },
+  {
+   "id": "J20",
+   "kind": "answered",
+   "ms": 3068,
+   "cutRight": true,
+   "askedAgain": [],
+   "leftOut": [],
+   "pieces": [
+    "Could we have the main hall on 21 March for my nan's 90th",
+    "and bring our own food?",
+    "Also who do I speak to about getting in early to decorate?"
+   ],
+   "asks": [
+    {
+     "q": 1,
+     "sentences": [
+      4
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 2,
+     "sentences": [
+      6
+     ],
+     "state": "answered"
+    },
+    {
+     "q": 3,
+     "sentences": [
+      2,
+      3
+     ],
+     "state": "answered"
+    }
+   ],
+   "reply": null
+  }
+ ]
+}

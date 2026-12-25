@@ -13,3 +13,15 @@ The key gives each ask a stretch of the question that belongs to it alone, and s
 | Open or partly answered asks that the reply leaves out | 2 or fewer in all |
 
 An ask counts as asked for again when it is ticked at the start, unless it is the only thing asked: there a "No" can mean nothing else, so the suggestion is counted instead.
+
+## Result
+
+One run on 25 December 2026, with Claude Haiku 5.5. Every pair was read at the first try. Everything the site returned, and each reply, is in `data/joined-questions/result.json`.
+
+| What is counted | Result | Pass mark |
+|---|---|---|
+| Cuts right | 20 of 20 questions (10 of 10 joined, 5 of 5 single, 5 of 5 fully answered) | 18 |
+| Answered asks that the reply asks for again | 0 of 26 | 0 or 1 |
+| Open asks that the reply leaves out | 0 of 14 | 2 or fewer |
+
+The questions, the letters and the key were all written by an AI, and the writer was told to avoid borderline cases. The key has no partly answered asks.
