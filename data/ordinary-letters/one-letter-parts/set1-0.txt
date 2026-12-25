@@ -1,0 +1,33 @@
+5001|1|How mayor-making control at 100% is proportional to two-thirds of seats|H|8
+5002|1|When details of proposed council land disposals will be shared publicly|Y|5
+5003|1|What work is being done to mitigate Hollingdean odours in hot weather|Y|6
+5004|1|Whether chalk downland is an irreplaceable habitat for biodiversity net gain|N|NONE
+5004|2|How chalk downland can be protected under the new planning bill|C|1
+5005|1|Justify approving open-air events without consultation, noise assessments or reasonable hours|N|NONE
+5005|2|Commit to reviewing Valley Gardens as a venue for these events|Y|4
+5005|3|Ensure local voices are heard in future Valley Gardens licence decisions|Y|5
+5006|1|Invest in sprinklers and fresh lawn turf to reinstate Level and Valley Gardens grass|Y|3
+5007|1|Reconsider how the space around New Road benches is used|C|2
+5007|2|Design out anti-social behaviour on New Road|H|9
+5008|1|Follow-up with former Magpie management about a waste partnership|N|NONE
+5008|2|Steps to engage community organisations like Magpie in improving waste services|H|2
+5009|1|When the council will limit out-of-town taxis for under-16s|C|7
+5010|1|Reassurance that glyphosate will not be applied on opted-out streets again|H|6
+5010|2|Measures to prevent glyphosate being applied on opted-out streets|Y|4
+5011|1|(words not published)|Y|5
+5011|2|(words not published)|Y|2
+5012|1|(words not published)|Y|2
+5012|2|(words not published)|C|5
+5013|1|(words not published)|H|2
+5013|2|(words not published)|N|NONE
+5013|3|(words not published)|N|NONE
+5014|1|(words not published)|Y|4
+5015|1|(words not published)|Y|5
+5015|2|(words not published)|C|2
+5016|1|(words not published)|C|3
+5017|1|(words not published)|Y|5
+5017|2|(words not published)|C|6
+5018|1|(words not published)|Y|3
+5019|1|(words not published)|C|2
+5020|1|(words not published)|H|9
+5020|2|(words not published)|C|4

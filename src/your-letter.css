@@ -86,11 +86,20 @@
 .yl-result .yl-head, .yl-side { grid-column: 1; grid-row: 1 / span 4; }
 .yl-result > .paper { grid-column: 2; }
 .yl-result .yl-head { position: sticky; top: calc(102 * var(--u)); display: flex; flex-direction: column; max-height: calc(100dvh - 102 * var(--u) - max(212px, 226 * var(--u))); }
-.on-desk .yl-result h1 { font-size: calc(48 * var(--u)); line-height: 1.06; }
+.on-desk .yl-result h1 { font-size: calc(44 * var(--u)); line-height: 1.06; }
 .yl-result .yl-lead { font-size: max(15px, calc(17 * var(--u))); margin-top: calc(12 * var(--u)); }
 .yl-asked { flex: 0 1 auto; min-height: 5.5em; overflow: auto; scrollbar-width: thin; scrollbar-color: #5c534688 transparent; margin: calc(22 * var(--u)) 0 0 calc(-8 * var(--u)); padding: calc(18 * var(--u)) calc(26 * var(--u)) calc(20 * var(--u)); rotate: -.8deg; }
 .yl-asked h2 { font: 600 max(14px, calc(14.5 * var(--u)))/1.3 var(--sans); color: var(--soft); margin: 0 0 .35em; }
-.yl-asked p { font: 500 calc(19.5 * var(--u))/1.4 var(--display); white-space: pre-line; }
+.yl-q { font: 600 calc(18.5 * var(--u))/1.35 var(--display); }
+.yl-q b { display: inline-block; margin-left: .6em; padding: .16em .55em .2em; border: 1.5px solid; border-radius: 4px; font: 600 max(13px, calc(13 * var(--u)))/1.1 var(--sans); vertical-align: .12em; white-space: nowrap; color: #2c5b3a; } .open > .yl-q b { color: var(--red); }
+.yl-asked::after { content: ''; position: sticky; display: block; bottom: calc(-20 * var(--u)); height: calc(40 * var(--u)); margin: calc(-20 * var(--u)) calc(-26 * var(--u)) calc(-20 * var(--u)); pointer-events: none; background: linear-gradient(#efe2c400, #eddfbf); }
+.yl-row + .yl-row { margin-top: calc(14 * var(--u)); padding-top: calc(14 * var(--u)); border-top: 1px solid #5c534640; }
+.yl-back { font: 400 max(14.5px, calc(15.5 * var(--u)))/1.42 var(--serif); color: var(--soft); margin: calc(8 * var(--u)) 0; } .yl-asked > h2 + .yl-back { margin-top: 0; }
+.yl-near { display: flex; gap: .55em; width: 100%; min-height: 32px; margin: calc(7 * var(--u)) 0 0; padding: .15em 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; font: 400 max(15px, calc(16.5 * var(--u)))/1.42 var(--serif); }
+.yl-near i { flex: none; width: .8em; color: #35436f; font: 700 calc(25 * var(--u))/1 Caveat, cursive; }
+.yl-near span { background: linear-gradient(#ffe14d99, #ffe14d99) 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: .02em .2em .06em; align-self: flex-start; }
+.yl-near:hover span { background: #ffe14d; } .on-desk .yl-near:focus-visible { outline-color: #8a5a00; outline-offset: 2px; }
+.yl-none { margin-top: calc(7 * var(--u)); font: 500 max(15px, calc(15.5 * var(--u)))/1.4 var(--sans); color: #7d1711; }
 
 .yl-reply { position: relative; min-height: calc(440 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; padding: calc(46 * var(--u)) calc(56 * var(--u)) calc(30 * var(--u)) calc(76 * var(--u)); animation: laid .5s var(--out) both; }
 @keyframes laid { from { opacity: 0; transform: translate(60px, 90px); } }
@@ -123,6 +132,7 @@
 .yl-end { position: relative; z-index: 1; margin-top: calc(-22 * var(--u)); padding: calc(34 * var(--u)) calc(48 * var(--u)) calc(36 * var(--u)); animation: laid .45s var(--out) both; }
 .yl-end h2 { font: 600 calc(34 * var(--u))/1.12 var(--display); letter-spacing: -.01em; margin: 0; scroll-margin-top: calc(90px + 58 * var(--u)); } /* 90px: the sheet is still on its way when the page scrolls */
 .yl-kept { width: calc(560 * var(--u)); margin-left: calc(40 * var(--u)); rotate: .8deg; margin-bottom: calc(40 * var(--u)); }
+.yl-kept blockquote { margin: calc(14 * var(--u)) 0 0; padding-left: .8em; border-left: 2px solid var(--ink); font: 400 max(16px, calc(18 * var(--u)))/1.45 var(--serif); }
 .yl-kept p { font: 400 calc(19 * var(--u))/1.5 var(--serif); margin-top: .5em; }
 .yl-post { width: calc(680 * var(--u)); margin-left: calc(26 * var(--u)); margin-bottom: calc(24 * var(--u)); padding-bottom: 0; }
 .yl-post .yl-hint { margin-top: .5em; }
@@ -172,7 +182,8 @@
   .yl-closed .yl-try { margin-top: 12px; } .yl-closed .yl-try > p { font-size: 16px; } .yl-closed .yl-try > div, .yl-closed .yl-about { margin-top: 0; }
 
   .yl-result .yl-head { position: static; max-height: none; }
-  .yl-asked { max-height: none; margin: 18px 0 0; padding: 16px 20px 18px; } .yl-asked p { font-size: 17px; }
+  .yl-asked::after { display: none; }
+  .yl-asked { max-height: none; margin: 18px 0 0; padding: 16px 20px 18px; } .yl-q { font-size: 17.5px; } .yl-near { font-size: 16px; min-height: 44px; } .yl-near i { font-size: 24px; }
   .yl-reply { min-height: 0; margin: 14px -10px 26px; padding: 28px 22px 22px 46px; } .yl-reply .sheet { font-size: 18px; }
   .yl-n { left: calc(-32px - 11px * var(--back)); font-size: 26px; }
   .yl-side { display: contents; }

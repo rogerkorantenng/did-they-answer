@@ -1,0 +1,154 @@
+{
+ "set": "set1",
+ "letters": 40,
+ "read": 40,
+ "bodies": {
+  "Brighton & Hove City Council": 10,
+  "Bury Council": 10,
+  "Scottish Government (answers published by the Scottish Parliament)": 10,
+  "Welsh Government (answers published by the Senedd)": 10
+ },
+ "readers": {
+  "questionSentences": 74,
+  "splitOnWhetherItAsks": 0,
+  "asksBothSaw": 46,
+  "splitOnWhetherItIsDealtWith": 0
+ },
+ "sentences": {
+  "found": {
+   "k": 40,
+   "n": 40,
+   "rate": 1,
+   "interval": [
+    0.912,
+    1
+   ]
+  },
+  "foundNamedByBoth": {
+   "k": 40,
+   "n": 40,
+   "rate": 1,
+   "interval": [
+    0.912,
+    1
+   ]
+  },
+  "precise": {
+   "k": 75,
+   "n": 82,
+   "rate": 0.915,
+   "interval": [
+    0.834,
+    0.958
+   ]
+  },
+  "wordOverlapRule": {
+   "k": 33,
+   "n": 40,
+   "rate": 0.825,
+   "interval": [
+    0.68,
+    0.913
+   ]
+  },
+  "chance": 0.688,
+  "asksNotSeen": 0
+ },
+ "leftOut": {
+  "nothingMarked": {
+   "k": 1,
+   "n": 6,
+   "rate": 0.167,
+   "interval": [
+    0.03,
+    0.564
+   ]
+  },
+  "nothingMarkedThoughResponded": {
+   "k": 0,
+   "n": 40,
+   "rate": 0,
+   "interval": [
+    0,
+    0.088
+   ]
+  }
+ },
+ "lettersByKey": {
+  "full": 17,
+  "short": 23,
+  "split": 0
+ },
+ "siteScoreBelow56": {
+  "catch": {
+   "k": 20,
+   "n": 23,
+   "rate": 0.87,
+   "interval": [
+    0.679,
+    0.955
+   ]
+  },
+  "falseAlarm": {
+   "k": 3,
+   "n": 17,
+   "rate": 0.176,
+   "interval": [
+    0.062,
+    0.41
+   ]
+  }
+ },
+ "oneLetter": {
+  "parts": {
+   "catch": {
+    "k": 15,
+    "n": 23,
+    "rate": 0.652,
+    "interval": [
+     0.449,
+     0.812
+    ]
+   },
+   "falseAlarm": {
+    "k": 2,
+    "n": 17,
+    "rate": 0.118,
+    "interval": [
+     0.033,
+     0.343
+    ]
+   }
+  },
+  "wholeScoreBelow56": {
+   "catch": {
+    "k": 10,
+    "n": 23,
+    "rate": 0.435,
+    "interval": [
+     0.256,
+     0.632
+    ]
+   },
+   "falseAlarm": {
+    "k": 0,
+    "n": 17,
+    "rate": 0,
+    "interval": [
+     0,
+     0.184
+    ]
+   }
+  }
+ },
+ "milliseconds": {
+  "median": 2432,
+  "slowest": 4466
+ },
+ "misses": [],
+ "passed": {
+  "found": true,
+  "precise": true,
+  "betterThanNoAI": true
+ }
+}

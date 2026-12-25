@@ -21,3 +21,16 @@ Contains public sector information licensed under the Open Government Licence v3
 | `../public/data/seats.json` | the five most signed of these petitions in each constituency | `pipeline/constituencies.py` |
 
 **Fonts, pictures and surfaces:** `CREDITS.md`.
+
+**Ordinary public letters:** 40 questions and answers published by Brighton & Hove City Council, Bury Council, the Scottish Parliament and the Senedd, fetched 25 December 2026. Names of councillors, members and private people are replaced with a description in square brackets, and contact details are taken out; the count for each letter is in the file. Nothing else is changed. The words are published for the 20 from Brighton & Hove and the Scottish Parliament. For the other 20 there is a link, the sentence counts and a fingerprint of the text. Terms for each body: `ordinary-letters/sources.json` and `CREDITS.md`.
+
+| File in `ordinary-letters/` | What it is | Made by |
+|---|---|---|
+| `set1.json`, `sources.json`, `collecting-log.md` | the letters (20 with their words, 20 without) and their links, the terms, and everything skipped | a collecting helper (Claude Opus 5.6) following the rule in `docs/ordinary-letters-test.md` |
+| `key/set1-reader-a.txt`, `-b.txt` | the answer key | two Claude Opus 5.6 readers |
+| `key/set1-reader-c.txt` | a third reading, added after the results | Claude Sonnet 5.6 |
+| `site/` | what Claude Haiku 5.5 returned through the site's own server, and refused tries | `pipeline/letters_run.mjs` |
+| `one-letter-parts/`, `one-letter-whole/` | what Claude Haiku 5.5 wrote for the one-letter test; 5001 is L01. For the 20 letters without words, its name for each part is taken out | Haiku helpers in Claude Code |
+| `set1-result.json` | every score, which the script can count again from these files | `pipeline/letters_score.mjs` |
+
+`saved-readings.json` holds the three letters the site opens in one press, built by `pipeline/ready_letters.mjs`.

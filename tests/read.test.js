@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { MODEL, RATE, ReadError, SYSTEM, buildPrompt, checkAnswer, checkInput, createHandler, fingerprint, splitLetter } from '../server/reader.js';
+import { parts } from '../server/parts.js';
 import { createApp, locate } from '../server/serve.js';
 
 const file = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -63,16 +64,17 @@ test('the prompt numbers sentences and keeps the letter inside its tags', () => 
 });
 
 test('a good answer is accepted and put in letter order', () => {
-  assert.deepEqual(checkAnswer('{"score":85,"sentences":[4,2]}', 5), { score: 85, answers: [2, 4] });
-  assert.deepEqual(checkAnswer('{"score":0,"sentences":[]}', 5), { score: 0, answers: [] });
+  assert.deepEqual(checkAnswer('{"asks":[{"q":3,"sentences":[4,2]},{"q":1,"sentences":[2]}],"score":85}', 5, 3), { score: 85, asks: [{ q: 1, sentences: [2] }, { q: 3, sentences: [2, 4] }], answers: [2, 4] });
+  assert.deepEqual(checkAnswer('{"asks":[{"q":1,"sentences":[]}],"score":0}', 5, 1), { score: 0, asks: [{ q: 1, sentences: [] }], answers: [] });
 });
 
 test('any other answer is refused, never repaired', () => {
-  const bad = ['', 'none', 'null', '[]', '7', '```json\n{"score":1,"sentences":[]}\n```', '{"score":85}', '{"sentences":[1]}',
-    '{"score":101,"sentences":[1]}', '{"score":-1,"sentences":[1]}', '{"score":50.5,"sentences":[1]}', '{"score":"85","sentences":[1]}',
-    '{"score":85,"sentences":[0]}', '{"score":85,"sentences":[6]}', '{"score":85,"sentences":["1"]}', '{"score":85,"sentences":[1.5]}',
-    '{"score":85,"sentences":[1,2,3,4]}', '{"score":85,"sentences":[1,1]}', '{"score":85,"sentences":1}', '{"score":85,"sentences":[1],"why":"x"}'];
-  for (const text of bad) assert.throws(() => checkAnswer(text, 5), (e) => e instanceof ReadError && e.code === 'bad_answer', text);
+  const one = (s) => `{"asks":[{"q":1,"sentences":${s}}],"score":85}`, scored = (n) => `{"asks":[{"q":1,"sentences":[1]}],"score":${n}}`;
+  const bad = ['', 'none', 'null', '[]', '7', '```json\n' + one('[]') + '\n```', '{"score":85}', '{"asks":[]}', '{"asks":[],"score":1}', '{"asks":[1],"score":1}', '{"asks":[{"q":1}],"score":1}',
+    scored(101), scored(-1), scored(50.5), scored('"85"'), one('[0]'), one('[6]'), one('["1"]'), one('[1.5]'), one('[1,2,3,4]'), one('[1,1]'), one('1'), one('null'),
+    '{"asks":[{"q":0,"sentences":[1]}],"score":1}', '{"asks":[{"q":3,"sentences":[1]}],"score":1}', '{"asks":[{"q":1,"sentences":[1]},{"q":1,"sentences":[2]}],"score":1}',
+    '{"asks":[{"q":1,"sentences":[1]}],"score":85,"why":"x"}', '{"asks":[{"q":1,"sentences":[1],"why":"x"}],"score":85}'];
+  for (const text of bad) assert.throws(() => checkAnswer(text, 5, 2), (e) => e instanceof ReadError && e.code === 'bad_answer', text);
 });
 
 test('limits on what can be pasted', () => {
@@ -87,15 +89,31 @@ test('limits on what can be pasted', () => {
   assert.equal(code(5, 'l'.repeat(60)), 'bad_request');
 });
 
-test('the saved examples are the second replies from the data, whole, with Haiku’s own answers', () => {
+test('the ready letters are whole, from the data, with Haiku’s own answers', () => {
   assert.equal(examples.length, 3);
+  const set = JSON.parse(file('data/ordinary-letters/set1.json')), site = file('data/ordinary-letters/site/set1.jsonl').trim().split('\n').map((l) => JSON.parse(l));
   for (const e of examples) {
-    const p = pairs.find((x) => x.id === e.id);
-    assert.equal(e.letter, [p.secondSummary.trim(), ...p.second.map((q) => q.map((s) => s.t).join(' '))].join('\n\n'));
     assert.equal(e.sha256, fingerprint(e.question, e.letter));
-    const raw = checkAnswer(file(`data/haiku-output/single-${e.id}.txt`), splitLetter(e.letter).flat().length);
-    assert.deepEqual(e.reading, { score: raw.score, sentences: raw.answers });
+    if (e.kind === 'petition') {
+      const p = pairs.find((x) => x.id === e.id);
+      assert.equal(e.letter, [p.secondSummary.trim(), ...p.second.map((q) => q.map((s) => s.t).join(' '))].join('\n\n'));
+      assert.deepEqual(e.reading, JSON.parse(file(`data/haiku-output/letter-${e.id}.txt`)));
+    } else {
+      const x = set.find((i) => i.id === e.id), { asks, score } = site.find((r) => r.id === e.id);
+      assert.deepEqual([e.question, e.letter, e.url, e.body], [x.question, x.answer, x.url, x.body]);
+      assert.deepEqual(e.reading, { asks, score });
+    }
   }
+});
+
+test('the ready letters open from the saved readings even with a key, and cost no call', async () => {
+  const client = fake(new Error('no call expected'));
+  for (const e of examples) assert.equal((await send(createHandler({ getClient: () => client }), { question: e.question, letter: e.letter }))[1].source, 'saved');
+  assert.equal(client.calls.length, 0);
+});
+
+test('the question is numbered sentence by sentence', () => {
+  assert.match(buildPrompt('I live at No. 4. Will you mend it? When?', splitLetter('Yes.')), /<question>\nQ1 I live at No\. 4\. Will you mend it\?\nQ2 When\?\n<\/question>/);
 });
 
 test('without a key: examples work, spacing aside, and anything else says so', async () => {
@@ -105,7 +123,7 @@ test('without a key: examples work, spacing aside, and anything else says so', a
     const [status, body] = await send(h, { question: ` ${e.question}\n`, letter: e.letter.replace(/\n\n/g, '\r\n\r\n') });
     assert.equal(status, 200);
     assert.equal(body.source, 'saved');
-    assert.deepEqual([body.score, body.answers], [e.reading.score, e.reading.sentences]);
+    assert.deepEqual([body.score, body.asks], [e.reading.score, e.reading.asks]);
   }
   const [status, body] = await send(h, { question, letter });
   assert.equal(status, 503);
@@ -122,11 +140,11 @@ test('an empty key counts as no key', async () => {
 });
 
 test('a live reading sends the right request and returns the agreed shape', async () => {
-  const client = fake(message('{"score":90,"sentences":[2]}'));
+  const client = fake(message('{"asks":[{"q":1,"sentences":[2]}],"score":90}'));
   const [status, body, r] = await send(createHandler({ getClient: () => client }), { question, letter });
   assert.equal(status, 200);
   assert.equal(r.headers.get('cache-control'), 'no-store');
-  assert.deepEqual(body, { paragraphs: splitLetter(letter), score: 90, answers: [2], source: 'live' });
+  assert.deepEqual(body, { paragraphs: splitLetter(letter), score: 90, asks: [{ q: 1, sentences: [2] }], answers: [2], source: 'live' });
   const [sent, options] = client.calls[0];
   assert.equal(sent.model, MODEL);
   assert.equal(sent.system, SYSTEM);
@@ -140,9 +158,9 @@ test('a live reading sends the right request and returns the agreed shape', asyn
 test('refusals, cut-off answers, bad answers and failed calls each get their own error, and logs hold only the code', async () => {
   const api = (C, status) => new C(status, { type: 'error', error: { type: 'x', message: letter } }, letter, new Headers());
   const cases = [
-    [message('', 'refusal'), 422, 'refused'], [message('{"score":9', 'max_tokens'), 502, 'cut_off'],
-    [message('{"score":90,"sentences":[1]}', 'schema_enforcement_failed'), 502, 'bad_answer'],
-    [message('{"score":90,"sentences":[9]}'), 502, 'bad_answer'], [{ stop_reason: 'end_turn', content: [] }, 502, 'bad_answer'],
+    [message('', 'refusal'), 422, 'refused'], [message('{"asks":[{', 'max_tokens'), 502, 'cut_off'],
+    [message('{"asks":[{"q":1,"sentences":[1]}],"score":90}', 'schema_enforcement_failed'), 502, 'bad_answer'],
+    [message('{"asks":[{"q":1,"sentences":[9]}],"score":90}'), 502, 'bad_answer'], [{ stop_reason: 'end_turn', content: [] }, 502, 'bad_answer'],
     [new Anthropic.APIConnectionTimeoutError(), 504, 'timeout'], [new Anthropic.APIConnectionError({ message: letter }), 502, 'unreachable'],
     [api(Anthropic.AuthenticationError, 401), 503, 'key_rejected'], [api(Anthropic.RateLimitError, 429), 503, 'busy'],
     [api(Anthropic.InternalServerError, 529), 503, 'busy'], [api(Anthropic.BadRequestError, 400), 502, 'unreachable'], [new Error(letter), 502, 'unreachable'],
@@ -158,7 +176,7 @@ test('refusals, cut-off answers, bad answers and failed calls each get their own
 });
 
 test('broken requests are turned away before any call', async () => {
-  const client = fake(message('{"score":1,"sentences":[]}'));
+  const client = fake(message('{"asks":[{"q":1,"sentences":[]}],"score":1}'));
   const h = createHandler({ getClient: () => client });
   assert.equal((await send(h, '{'))[1].error, 'bad_request');
   assert.equal((await send(h, 'null'))[1].error, 'bad_request');
@@ -169,7 +187,7 @@ test('broken requests are turned away before any call', async () => {
 
 test('each address gets a set number of live readings, then waits', async () => {
   let now = 1e12;
-  const h = createHandler({ getClient: () => fake(message('{"score":1,"sentences":[]}')), now: () => now });
+  const h = createHandler({ getClient: () => fake(message('{"asks":[{"q":1,"sentences":[]}],"score":1}')), now: () => now });
   const from = async (ip) => (await send(h, { question, letter }, { 'x-real-ip': ip }))[0];
   for (let i = 0; i < RATE.calls; i++) assert.equal(await from('1.1.1.1'), 200);
   assert.equal(await from('1.1.1.1'), 429);
@@ -178,7 +196,7 @@ test('each address gets a set number of live readings, then waits', async () => 
   assert.equal(await from('1.1.1.1'), 200);
 });
 
-const good = message('{"score":1,"sentences":[]}');
+const good = message('{"asks":[{"q":1,"sentences":[]}],"score":1}');
 const lost = () => new Anthropic.APIConnectionError({ message: letter, cause: Object.assign(new Error(letter), { code: 'ECONNRESET' }) });
 const failed = (C, status) => new C(status, { type: 'error', error: { type: 'x', message: letter } }, letter, new Headers());
 

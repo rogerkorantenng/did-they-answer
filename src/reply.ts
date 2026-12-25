@@ -1,21 +1,9 @@
 /** The reply a visitor leaves with. Built from their own question, the letter's own words and the
- *  parts they marked as unanswered. No AI writes any of it, and only the visitor marks a part. */
-const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
-const END = /(?<=[.!?]["”’)]?)\s+(?=["“‘(]?[A-Z\d])/;
-const SHORT = /(^|[\s(])(Mr|Mrs|Ms|Dr|No|St|vs|e\.g|i\.e|approx|Rt|Hon|Lt|Prof|Sir|\d{1,2}|[A-Za-z])\.$/;
+ *  parts they leave marked as open. No AI writes any of it, and the visitor has the last word on every mark. */
+import { parts } from '../server/parts.js';
 
-/** The question in pieces a visitor can mark: its sentences, word for word. */
-export function parts(question: string): string[] {
-  const out: string[] = [];
-  for (const line of question.split(/\n+/).map(flat).filter(Boolean)) {
-    let open = false; // the piece before ended in "Dr." or "1.", so this one belongs to it
-    for (const s of line.split(END)) {
-      if (open) out[out.length - 1] += ` ${s}`; else out.push(s);
-      open = SHORT.test(s);
-    }
-  }
-  return out.filter((p) => /[\p{L}\d]/u.test(p));
-}
+const flat = (t: string) => t.replace(/\s+/g, ' ').trim();
+export { parts };
 
 type Sentence = { n: number; t: string };
 /** Openings that lean on the sentence before: quoted alone they would point at nothing. */
@@ -42,6 +30,18 @@ export function passages(paragraphs: Sentence[][], picked: number[]): string[] {
   return out;
 }
 
+const WH = '(?:how|what|when|where|which|who|whom|whose|why)', AUX = '(?:will|would|can|could|is|are|was|were|do|does|did|has|have|had|should|shall|may|might|must)';
+const FACT = new RegExp(`^(?:[^a-z]*(?:and|so|also|but|then|if so|if not)?,?\\s*)${WH}\\b|\\b(?:and|or|but|confirm|tell (?:me|us)|explain|say|state|advise|clarify|know|set out|outline)[, ]+(?:\\w+[, ]+)?${WH}\\b|\\bhow (?:many|much|long|often)\\b`, 'i');
+const YES_NO = new RegExp(`(?:^|[,;:]\\s*|\\b(?:and|or|so|but|then) )(?:please )?${AUX}\\s+(?!(?:you |the \\w+ |\\w+ )?(?:please )?(?:confirm|tell|explain|say|state|advise|clarify|set out|outline))`, 'i');
+/** What to ask for: a yes, a no or a date, or the fact itself when the question wants a fact. */
+export function options(open: string[]): string[] {
+  const wants = (p: string) => (p.includes('?') || /^(please |can you |could you )?(explain|tell|confirm|say|state|provide|advise)\b/i.test(p)) && FACT.test(p);
+  const fact = open.some(wants), yes = !fact || open.some((p) => !wants(p) || YES_NO.test(p));
+  if (!fact) return ['Yes, and when it will happen.', 'No, and why not.', 'Not decided yet, with the date when it will be and who decides.'];
+  if (!yes) return ['The answer itself, with the figure, date or reason I asked for.', 'You do not know, and who can tell me.', 'Not decided yet, with the date when it will be and who decides.'];
+  return ['Yes, and when it will happen, or no, and why not.', 'Where I asked for a fact, the fact itself.', 'Not decided yet, with the date when it will be and who decides.'];
+}
+
 const quote = (t: string) => `“${flat(t)}”`;
 const list = (all: string[]) => all.map(quote).join('\n\n');
 
@@ -51,7 +51,7 @@ export function writeBack(question: string, picked: string[], unanswered: string
   const many = named && unanswered.length > 1;
   const closest = picked.length ? `The closest your letter comes to an answer is this:\n\n${list(picked)}` : 'I could not find an answer to this in your letter.';
   const missing = `\n\nI still need a plain answer to ${named ? `${many ? 'these parts' : 'this part'} of my question:\n\n${list(unanswered)}\n\n` : 'my question. '}`;
-  return `Hello,\n\nThank you for your letter. I asked you this:\n\n${quote(question)}\n\n${closest}${missing}Please answer ${many ? 'each of them' : 'it'} with one of these:\n\n1. Yes, and when it will happen.\n2. No, and why not.\n3. Not decided yet, with the date when it will be and who decides.\n\nThank you,\n[Your name]`;
+  return `Hello,\n\nThank you for your letter. I asked you this:\n\n${quote(question)}\n\n${closest}${missing}Please answer ${many ? 'each of them' : 'it'} with one of these:\n\n${options(unanswered.length ? unanswered : parts(question)).map((o, i) => `${i + 1}. ${o}`).join('\n')}\n\nThank you,\n[Your name]`;
 }
 
 /** Each quoted passage of a reply, and whether it is still word for word in the question or the letter.

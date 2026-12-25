@@ -1,10 +1,12 @@
 # Did they answer?
 
-When 10,000 people sign a UK petition, the Government writes back. Sometimes a cross-party committee of MPs sends that reply back and asks for one that deals "more directly" with the request.
+You ask a council, a landlord or a school one plain question. A long, polite letter comes back, and you cannot tell whether it answered you.
 
-This site shows you both letters for a real petition. You pick the one MPs sent back. Then you see their ruling, what an AI picked, and the words the second letter adds.
+Paste the question and the letter at **https://did-they-answer.vercel.app**. Claude Haiku marks the sentences closest to an answer, and you decide whether they answered. If not, a reply is ready at once: it quotes your question and their own words, and asks for a yes, a no or a date. Where a question has several parts, ticks say which are still open. Code checks that every quote is word for word, even while you edit. Your text goes to Anthropic's Claude to be read, and we do not store it.
 
-Then bring a letter of your own, from a council, landlord, school or company, with the question you asked. The AI underlines the sentences closest to an answer, and you decide whether they answered. If not, you mark the part they missed and leave with a reply that quotes your question and their own words, and asks for a yes, a no or a date. Code checks that every quote is word for word, even while you edit. Your text goes to Anthropic's Claude to be read, and we do not store it.
+The idea of "answered" comes from a public record. When 10,000 people sign a petition on the UK Parliament's website, the Government has to reply. The Petitions Committee, a group of MPs from government and opposition parties, reads those replies and sometimes sends one back, asking for one that deals "more directly" with the request. We found 153 petitions where both letters can be compared.
+
+So the site is also a game. It shows you both letters for a real petition and you pick the one MPs sent back. Then you see their ruling, the sentence that settles it, the words the second letter adds, and which letter Claude Haiku picked. Choosing between the two letters, Haiku picked the one MPs sent back in 143 of 153; always choosing the shorter letter gets about 120.
 
 ## Run it
 
@@ -40,9 +42,9 @@ The test was written before Haiku compared a single pair, and the pass rule befo
 
 Ties in length count as half. Where only one of the two was right, the AI was right 28 times and the rule 5.
 
-On a visitor's own letter, Claude shows the sentences and the visitor decides.
+**On ordinary letters.** We also tried it on 40 published answers it had never seen, from Brighton & Hove City Council, Bury Council and the Scottish and Welsh governments. Two AI readers (Claude Opus 5.6) marked the sentences that respond to each question first, without seeing Haiku's picks, and the pass marks were set before that. The readers said 40 of the 46 things asked were answered in full or in part. Haiku marked a right sentence for all 40; picking the sentences that share most words with the question does it for 33. Of all the sentences it marked for those, 75 of 82 were right. For 5 of the 6 things a letter left out it still pointed to its closest sentence, so Claude shows the sentences and the visitor decides.
 
-Test notes, with every result: `docs/pair-test.md`, `docs/one-letter-test.md` and `docs/reply-test.md`.
+Test notes, with every result: `docs/pair-test.md`, `docs/ordinary-letters-test.md`, `docs/one-letter-test.md` and `docs/reply-test.md`.
 
 ## Rebuild the data
 
@@ -55,4 +57,4 @@ python3 -I pipeline/patterns.py
 
 Each script says at the top what its folder must hold. Sources: `data/SOURCES.md`.
 
-The code is under the MIT licence (`LICENSE`). The petitions data (Open Government Licence v3.0), the fonts and the textures keep their own licences, listed in `CREDITS.md`.
+The code is under the MIT licence (`LICENSE`). The petitions data (Open Government Licence v3.0), the public letters in `data/ordinary-letters/` (the words of 20 of the 40; the other 20 are links and scores), the fonts and the textures keep their own licences, listed in `CREDITS.md`.

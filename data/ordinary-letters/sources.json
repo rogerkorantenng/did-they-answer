@@ -1,0 +1,47 @@
+[
+ {
+  "name": "Brighton & Hove City Council",
+  "listing_url": "https://democracy.brighton-hove.gov.uk/ieListMeetings.aspx?CommitteeId=117",
+  "terms_url": "https://www.brighton-hove.gov.uk/about-website/website-and-accessibility/our-council-website",
+  "permits": "Use and re-use of any data and content on the council website under the Open Government Licence v3.0, except where a page says otherwise.",
+  "robots_checked": "yes (democracy site has no robots.txt: 404, so nothing disallowed)",
+  "documents_used": [
+   "https://democracy.brighton-hove.gov.uk/documents/b41614/Addendum%204%20-%20Written%20Responses%2010th-Jul-2025%2016.30%20Council.pdf?T=9"
+  ]
+ },
+ {
+  "name": "Bury Council",
+  "listing_url": "https://councildecisions.bury.gov.uk/ieListMeetings.aspx?CommitteeId=350",
+  "terms_url": "https://www.bury.gov.uk/copyright/copyright-and-re-use-of-materials",
+  "permits": "Text content available for NON-COMMERCIAL re-use under the Open Government Licence v3.0, with the attribution '© Bury Council retains the sole intellectual property rights to [name and date of publication], licensed under the Open Government Licence'.",
+  "robots_checked": "yes (404 on councildecisions site, so nothing disallowed)",
+  "documents_used": [
+   "https://councildecisions.bury.gov.uk/documents/s48406/Public%20QA%20running%20order%20February%202026%201.pdf",
+   "https://councildecisions.bury.gov.uk/documents/s47791/Public%20QA%20running%20order%20Jan26%206.pdf",
+   "https://councildecisions.bury.gov.uk/documents/s46948/Public%20QA%20running%20order%20Nov%2025%20-%20FV.pdf",
+   "https://councildecisions.bury.gov.uk/documents/s46285/Public%20QA%20running%20order%20Sept%202025.pdf"
+  ]
+ },
+ {
+  "name": "Scottish Government (published by the Scottish Parliament)",
+  "listing_url": "https://www.parliament.scot/chamber-and-committees/questions-and-answers",
+  "terms_url": "https://www.parliament.scot/about/copyright",
+  "permits": "Copying, publishing and adapting under the Scottish Parliament Copyright Licence with the attribution 'Contains information licensed under the Scottish Parliament Copyright Licence'; not for party political or advertising endorsement use.",
+  "robots_checked": "yes (question pages not disallowed)",
+  "documents_used": [
+   "https://www.parliament.scot/chamber-and-committees/questions-and-answers?page=384",
+   "https://www.parliament.scot/chamber-and-committees/questions-and-answers?page=385",
+   "https://www.parliament.scot/chamber-and-committees/questions-and-answers?page=386"
+  ]
+ },
+ {
+  "name": "Welsh Government (published by the Senedd)",
+  "listing_url": "https://record.senedd.wales/OrderPaper/WrittenQuestions/06-08-2025/",
+  "terms_url": "https://senedd.wales/commission/access-to-information/re-using-public-sector-information",
+  "permits": "Free re-use of documents published on its website; the page calls it both an 'Open Licence (based on the Non-Commercial Government Licence)' and 'the Open Government Licence', so treat as non-commercial.",
+  "robots_checked": "yes (nothing disallowed)",
+  "documents_used": [
+   "https://record.senedd.wales/OrderPaper/WrittenQuestions/06-08-2025/"
+  ]
+ }
+]

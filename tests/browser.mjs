@@ -5,6 +5,7 @@ import { chromium } from 'playwright-core';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { splitLetter } from '../server/reader.js';
 
 const URL_ = (process.argv[2] ?? 'http://localhost:4173').replace(/\/$/, '');
 const SHOTS = process.env.SHOTS;
@@ -40,7 +41,7 @@ async function open(width, height, more = {}) {
 const shot = (page, name) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.png` });
 const noErrors = (page, where) => { ok(!page.errors.length, where, `console errors: ${page.errors.join(' | ')}`); page.errors.length = 0; };
 const noSideways = async (page, where) => ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), where, 'the page scrolls sideways');
-const settled = (page) => page.waitForSelector('.letter, .alone, .page, .yl');
+const settled = (page) => page.waitForSelector('.letter, .alone, .page, .yl, .opening');
 
 /** One letter as shown, without our own small labels. */
 const shown = (page, side) => page.evaluate((s) => {
@@ -151,7 +152,7 @@ async function playOne(page, id, wrong, where) {
 
 async function round(width, height) {
   const where = `round ${width}px`, page = await open(width, height);
-  await page.goto(`${URL_}/`); await settled(page);
+  await page.goto(`${URL_}/play`); await settled(page);
   const t = { you: 0, ai: 0, short: 0 }, tally = () => page.textContent('.after');
   for (let i = 0; i < index.round.length; i++) {
     const id = index.round[i], wrong = i % 3 === 1, at = `${where} ${i + 1} (${id})`, last = i === index.round.length - 1;
@@ -244,8 +245,8 @@ async function everyPair() {
 async function moving() {
   const page = await open(1360, 850), where = 'moving about';
   const h1 = () => page.textContent('h1').catch(() => null);
-  await page.goto(`${URL_}/`); await settled(page);
-  for (const [text, path] of [['Find', '/find'], ['AI’s record', '/record'], ['Your letter', '/your-letter'], ['Play', '/']]) {
+  await page.goto(`${URL_}/play`); await settled(page);
+  for (const [text, path] of [['Find', '/find'], ['AI’s record', '/record'], ['Your letter', '/your-letter'], ['Play', '/play']]) {
     await page.click(`nav a:text-is("${text}")`); await settled(page);
     same(new URL(page.url()).pathname, path, where, `${text} link`);
     same(await page.getAttribute('nav [aria-current]', 'href'), path, where, 'current page mark');
@@ -357,15 +358,15 @@ async function readable(page, where) {
 async function looks() {
   for (const [w, h] of [[1360, 850], [390, 800]]) {
     const page = await open(w, h, { reducedMotion: 'reduce' });
-    for (const path of ['/', '/find', '/record', '/your-letter', '/pair/999']) {
+    for (const path of ['/', '/play', '/find', '/record', '/your-letter', '/pair/999']) {
       await page.goto(`${URL_}${path}`); await settled(page); await readable2(page, `${path} ${w}px`, path);
       // text twice the size, as a visitor may set it
       await page.addStyleTag({ content: 'html{font-size:200%}' });
       await noSideways(page, `${path} ${w}px, text at 200%`);
       await shot(page, `zoom-${w}${path.replace(/\W/g, '-')}`);
-      if (path === '/') { await answer(page); await noSideways(page, `ruling ${w}px, text at 200%`); await shot(page, `zoom-${w}-ruling`); }
+      if (path === '/play') { await answer(page); await noSideways(page, `ruling ${w}px, text at 200%`); await shot(page, `zoom-${w}-ruling`); }
     }
-    await page.goto(`${URL_}/`); await settled(page); await answer(page); await readable(page, `ruling ${w}px`);
+    await page.goto(`${URL_}/play`); await settled(page); await answer(page); await readable(page, `ruling ${w}px`);
     const moving = await page.evaluate(() => document.getAnimations().length); ok(!moving, `ruling ${w}px`, 'something moves although the visitor asked for less motion');
     await page.context().close();
   }
@@ -385,7 +386,7 @@ async function keyboard() {
     }
     return ok(false, where, `cannot reach "${text}" with Tab`);
   };
-  await page.goto(`${URL_}/`); await settled(page);
+  await page.goto(`${URL_}/play`); await settled(page);
   await page.keyboard.press('Tab'); ok((await at()).what.includes('Skip'), where, 'the skip link is not first');
   await page.keyboard.press('Enter'); same(await page.evaluate(() => document.activeElement.id), 'main', where, 'skip link target');
   await tabTo('A was sent back'); await page.keyboard.press('Enter'); await page.waitForSelector('.doubt, .verdict'); await page.waitForTimeout(600);
@@ -434,36 +435,84 @@ async function yourLetter() {
     await page.click(`button:text-is("${e.label}")`); await page.waitForTimeout(100);
     if (!(await page.$('.yl-result')) && await page.$('button:text-is("Find the answer"):not([aria-disabled=true])')) await send();
     await page.waitForSelector('.yl-result');
-    same(flat(await page.textContent('.yl-asked p')), flat(e.question), where, `${e.label}: question`);
+    const said = await page.$$eval('.yl-asked :is(.yl-q, .yl-back)', (l) => l.map((x) => x.textContent)); same(flat(said.join(' ')), flat(e.question), where, `${e.label}: question`);
+    const rows = await page.$$eval('.yl-row', (l) => l.map((r) => [...r.querySelectorAll('.yl-near span')].map((x) => x.textContent))); same(rows.length, e.reading.asks.length, where, `${e.label}: things asked`);
+    const every = splitLetter(e.letter).flat(); e.reading.asks.forEach((a, i) => same(rows[i].join('|'), a.sentences.map((n) => every[n - 1].t).join('|'), where, `${e.label}: sentences quoted for thing ${i + 1}`));
     const got = flat(await page.$eval('.yl-reply .sheet', (x) => { const c = x.cloneNode(true); c.querySelectorAll('.yl-heard').forEach((y) => y.remove()); return [...c.querySelectorAll('p')].map((p) => p.textContent).join(' '); }));
     same(got, flat(e.letter), where, `${e.label}: letter word for word`);
     const marks = () => page.$$eval('.yl-picked', (l) => l.map((x) => x.lastChild.data));
-    const picked = await marks(); same(picked.length, e.reading.sentences.length, where, `${e.label}: sentences underlined`);
+    const picked = await marks(); same(picked.length, new Set(e.reading.asks.flatMap((a) => a.sentences)).size, where, `${e.label}: sentences underlined`);
     await page.click('.yl-switch'); same((await marks()).length, 0, where, `${e.label}: underline switch`); await page.click('.yl-switch');
     await page.click('text="Yes, they did"'); ok(await page.isVisible('text=Then you have your answer'), where, `${e.label}: nothing after Yes`);
-    await page.click('text="No, write back"'); await page.waitForSelector('.yl-parts');
-    ok(!(await page.$('#yl-draft')) && !(await page.$('.yl-parts input:checked')), where, `${e.label}: a reply is written before the visitor says what went unanswered`);
-    await page.click('.yl-parts input >> nth=0'); await page.waitForSelector('#yl-draft');
+    await page.click('text="No, write back"'); await page.waitForSelector('#yl-draft');
+    const ticks = await page.$$eval('.yl-parts input', (l) => l.map((x) => x.checked)), none = e.reading.asks.filter((a) => !a.sentences.length), start = (none.length ? none : e.reading.asks).map((a) => a.q - 1);
+    const many = said.length > 1; ok((ticks.length > 0) === many, where, `${e.label}: ticks only where the question has parts`);
+    same((await page.$$('.yl-row.open')).length, start.length, where, `${e.label}: parts called still open`);
+    if (many) {
+      same(ticks.map((x, i) => (x ? i : -1)).filter((i) => i >= 0).join(), start.join(), where, `${e.label}: parts ticked to begin with`);
+      for (const b of await page.$$('.yl-parts input')) if (await b.isChecked()) await b.click();
+      ok(!(await page.$('#yl-draft')) && await page.isVisible('text=Tick at least one part'), where, `${e.label}: a reply with nothing left open`);
+      await page.click('.yl-parts input >> nth=0'); await page.waitForSelector('#yl-draft');
+    }
     const draft = flat(await page.inputValue('#yl-draft'));
     ok(draft.includes(flat(e.question).slice(0, 40)) && picked.every((t) => draft.includes(flat(t).replace(/^[•*-]\s*|[:;,.\s]+$/g, ''))), where, `${e.label}: the reply does not quote the question and the sentences`);
     let rest = draft; for (const t of picked) rest = rest.replace(flat(t), '');
     ok((await page.getAttribute('.yl-post a', 'href')).startsWith('mailto:?subject='), where, `${e.label}: email link`);
     ok(!/committee|MPs|Claude/.test(rest), where, `${e.label}: the reply says more than it should`);
     const boxes = await page.$$('.yl-parts input'), parts = await page.$$eval('.yl-parts label span', (l) => l.map((x) => x.textContent));
-    same(parts.join(' '), flat(e.question), where, `${e.label}: the parts are the question word for word`);
+    if (many) same(parts.join(' '), flat(e.question), where, `${e.label}: the parts are the question word for word`);
     const named = await page.inputValue('#yl-draft');
     ok(parts.length < 2 || named.includes(`plain answer to this part of my question:\n\n“${parts[0]}”`), where, `${e.label}: the marked part is not named`);
     ok(/quotes match/.test(await page.textContent('.yl-exact')), where, `${e.label}: the quotes are not checked`);
     if (picked[0]) { await page.fill('#yl-draft', named.replace(picked[0].slice(0, 40), `Never ${picked[0].slice(0, 40)}`)); ok(/no longer word for word: “.*Never /.test(await page.textContent('.yl-exact')), where, `${e.label}: a changed quote is not noticed`); }
-    await boxes[0].click(); ok((await page.inputValue('#yl-draft')).includes('Never ') || !picked[0], where, `${e.label}: marking a part threw away the visitor’s changes`);
-    await boxes[0].click(); await page.click('text="Write it again from my marks"'); same(flat(await page.inputValue('#yl-draft')), draft, where, `${e.label}: written again from the marks`);
+    if (many) {
+      await boxes[0].click(); ok((await page.inputValue('#yl-draft')).includes('Never ') || !picked[0], where, `${e.label}: marking a part threw away the visitor’s changes`);
+      await boxes[0].click();
+    }
+    await page.click('text="Write it again from my marks"'); same(flat(await page.inputValue('#yl-draft')), draft, where, `${e.label}: written again from the marks`);
     await page.fill('#yl-draft', 'My own words'); await page.click('text="Copy the reply"'); ok(await page.waitForSelector('text=/Copied|select/').catch(() => null), where, `${e.label}: nothing after Copy`);
     await noSideways(page, `${where} ${e.label}`); await readable(page, `${where} ${e.label}`);
     await shot(page, `390-letter-${e.id}`);
   }
+  await oneFlow(page);
   await page.click('text="Read another letter"'); same(await page.inputValue('#yl-letter'), '', where, 'Read another letter empties the box');
   noErrors(page, where);
   await page.context().close();
+}
+
+/** One thing asked: no ticks. Several: ticked where nothing was found. A made-up letter and reading, for the page only. */
+async function oneFlow(page) {
+  const letter = 'Dear tenant, thank you for writing. The lift will be mended on 14 January. Yours, the housing team.', where = 'one flow';
+  const read = async (question, asks) => {
+    const answers = [...new Set(asks.flatMap((a) => a.sentences))];
+    await page.route('**/api/read', (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { live: true } }) : r.fulfill({ json: { paragraphs: splitLetter(letter), asks, answers, score: 50, source: 'live' } })));
+    await page.goto(`${URL_}/your-letter`); await page.fill('#yl-question', question); await page.fill('#yl-letter', letter); await page.click('text="Find the answer"'); await page.waitForSelector('.yl-result');
+    await page.click('text="No, write back"'); await page.waitForSelector('#yl-draft'); await page.waitForTimeout(700); return page.inputValue('#yl-draft');
+  };
+  let draft = await read('When will the lift be mended?', [{ q: 1, sentences: [2] }]);
+  ok(!(await page.$('.yl-parts')), where, 'one question still has a tick step'); ok(/still need a plain answer to my question/.test(draft) && /1\. The answer itself/.test(draft), where, 'the reply to a when question');
+  ok(await page.$eval('.yl-post h2', (h) => { const b = h.getBoundingClientRect(); return b.top >= 0 && b.bottom < innerHeight; }), where, 'the reply is off screen after No');
+  draft = await read('Will you mend the lift? Will you refund us?', [{ q: 1, sentences: [2] }, { q: 2, sentences: [] }]);
+  same((await page.$$eval('.yl-parts input', (l) => l.map((x) => x.checked))).join(), 'false,true', where, 'ticks'); ok(/this part of my question:\n\n“Will you refund us\?”/.test(draft) && /1\. Yes, and when it will happen\./.test(draft), where, 'the reply names the open part');
+  ok(await page.isVisible('text=Claude found nothing about this in the letter.') && /found nothing for 1 of the 2/.test(await page.textContent('.yl-lead')), where, 'nothing says what was not found'); same(flat(await page.textContent('.yl-row.open .yl-q')), 'Will you refund us?Still open', where, 'open part');
+  draft = await read('Will you mend the lift?', [{ q: 1, sentences: [] }]); ok(/could not find an answer/.test(draft) && /could not find an answer/i.test(await page.textContent('h1')), where, 'nothing found');
+}
+
+/** The first screen: both ways in are there, the same size, and each leads on in one press. */
+async function front() {
+  for (const [w, h] of [[1440, 900], [1366, 768], [1024, 768], [820, 1180], [390, 844], [360, 640]]) {
+    const page = await open(w, h), where = `front ${w}px`;
+    await page.goto(`${URL_}/`); await settled(page); await page.waitForSelector('.front-sheet span'); await page.waitForTimeout(300);
+    const box = (s) => page.$eval(s, (e) => { const b = e.getBoundingClientRect(), f = getComputedStyle(e); return { w: Math.round(b.width), h: Math.round(b.height), size: f.fontSize, bottom: b.bottom, top: b.top }; });
+    const [a, b] = [await box('.front-way:nth-of-type(1) > .btn'), await box('.front-way:nth-of-type(2) > .btn')], [c, d] = [await box('#front-mine'), await box('#front-game')];
+    ok(a.w === b.w && a.h === b.h && c.size === d.size, where, 'the two ways in are not the same size'); if (w > 1151) ok(Math.abs(a.top - b.top) < 2, where, 'the buttons are not level');
+    ok((h > 700 ? b.bottom : d.top) < h, where, 'the game is below the first screen'); await noSideways(page, where); await readable(page, where); await shot(page, `front-${w}`);
+    for (const e of saved) { ok(await pressable(page, `button:text-is("${e.label}")`) === true, where, `${e.label} cannot be pressed`); }
+    await page.click(`button:text-is("${saved[1].label}")`); await page.waitForSelector('.yl-result'); same(new URL(page.url()).pathname, '/your-letter', where, 'address of a ready letter');
+    await nav(page, 'Play'); await page.waitForSelector('.choice');
+    await page.click('a.name'); await page.waitForSelector('.opening'); await page.click('.front-way > .btn >> nth=0'); await page.waitForSelector('.yl-start'); ok(!(await page.$('.yl-result')), where, 'an old reading opens by itself');
+    await page.goBack(); await page.waitForSelector('.opening'); await page.click('.front-way > .btn >> nth=1'); await page.waitForSelector('.choice'); noErrors(page, where); await page.context().close();
+  }
 }
 
 /** Back, Forward and links lose nothing, and a petition opened from a link stays out of the round. */
@@ -483,7 +532,7 @@ async function goingBack() {
   await pretendLive(page); await page.goto(`${URL_}/find`); await settled(page);
   await page.click('nav a:text-is("Your letter")'); await page.waitForSelector('#yl-letter');
   await page.fill('#yl-question', saved[1].question); await page.fill('#yl-letter', saved[1].letter); await page.click('text="Find the answer"');
-  await page.waitForSelector('.yl-result'); await page.click('text="No, write back"'); await page.click('.yl-parts input >> nth=0'); await page.fill('#yl-draft', 'My edited reply');
+  await page.waitForSelector('.yl-result'); await page.click('text="No, write back"'); await page.fill('#yl-draft', 'My edited reply');
   await page.goBack(); await page.waitForSelector('#yl-letter'); same(await page.inputValue('#yl-letter'), saved[1].letter, where, 'letter after Back');
   await page.goForward(); await page.waitForSelector('#yl-draft').catch(() => 0); same(await page.inputValue('#yl-draft').catch(() => null), 'My edited reply', where, 'edited reply after Forward');
   await page.click('nav a:text-is("Find")'); await page.waitForSelector('.found'); await page.goBack(); await page.waitForSelector('#yl-draft').catch(() => 0);
@@ -502,7 +551,7 @@ async function failures() {
   const page = await open(390, 800), where = 'failure';
   let block = true;
   await page.route('**/data/index.json', (r) => (block ? r.abort() : r.continue()));
-  await page.goto(`${URL_}/`); await page.waitForSelector('text=did not load'); block = false;
+  await page.goto(`${URL_}/play`); await page.waitForSelector('text=did not load'); block = false;
   await page.click('text=try again'); await page.waitForSelector('.letter').catch(() => ok(false, where, 'no recovery when the list fails'));
   await page.route('**/data/pairs/*.json', (r) => (block ? r.abort() : r.continue()));
   block = true; await answer(page); await page.click('text=Next petition'); // the next one is fetched during the ruling
@@ -523,7 +572,7 @@ async function failures() {
 }
 
 const started = Date.now();
-for (const [name, run] of Object.entries({ round1360: () => round(1360, 850), round390: () => round(390, 800), everyPair, sizes, moving, findPage, record, looks, keyboard, yourLetter, goingBack, failures })) {
+for (const [name, run] of Object.entries({ round1360: () => round(1360, 850), round390: () => round(390, 800), front, everyPair, sizes, moving, findPage, record, looks, keyboard, yourLetter, goingBack, failures })) {
   if (process.env.ONLY && !process.env.ONLY.split(',').includes(name)) continue;
   console.log(name);
   try { await run(); } catch (e) { ok(false, name, `stopped: ${String(e).split('\n').slice(0, 3).join(' ')}`); }

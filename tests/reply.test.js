@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parts, passages, quotes, writeBack } from '../src/reply.ts';
+import { options, parts, passages, quotes, writeBack } from '../src/reply.ts';
 import { drafts } from '../pipeline/reply_drafts.mjs';
 
 const { examples } = JSON.parse(readFileSync(new URL('../data/saved-readings.json', import.meta.url), 'utf8'));
@@ -58,4 +58,11 @@ test('nothing is added beyond the visitor’s words, the letter’s words and ou
     assert.deepEqual(lines.filter((l) => !l.startsWith('“')), FIXED.filter((l) => !l.startsWith('“')));
     assert.equal(lines.find((l) => l.startsWith('“')).slice(1, -1), e.question.replace(/\s+/g, ' ').trim());
   }
+});
+test('the reply asks for a yes, a no or a date only where that fits the question', () => {
+  const [yes, no] = options(['Will you mend the lift?']);
+  assert.match(yes, /^Yes, and when/); assert.match(no, /^No, and why/);
+  for (const q of ['When will it be mended?', 'How much did it cost?', 'What are you doing about the noise?']) assert.match(options([q])[0], /^The answer itself/, q);
+  assert.notDeepEqual(options(['Will you mend it?', 'How much will it cost?']), options(['Will you mend it?']));
+  for (const list of [['Will you mend it?'], ['When?'], ['Will you mend it?', 'When?']]) assert.ok(options(list).some((o) => /date/.test(o)));
 });

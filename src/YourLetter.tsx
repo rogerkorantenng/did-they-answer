@@ -1,15 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import saved from '../data/saved-readings.json';
-import { parts, passages, quotes, writeBack } from './reply';
-import { Note } from './ui';
+import { options, parts, passages, quotes, writeBack } from './reply';
+import { Envelopes, examples, type Example } from './Envelopes';
+import { open } from './route';
+import { calm, Note } from './ui';
 import './your-letter.css';
 
 type Sentence = { n: number; t: string };
-type Reading = { paragraphs: Sentence[][]; answers: number[]; score: number; source: 'live' | 'saved' };
+type Ask = { q: number; sentences: number[] }; // one thing asked, by its place in the question, and the letter's sentences for it
+type Reading = { paragraphs: Sentence[][]; answers: number[]; asks: Ask[]; score: number; source: 'live' | 'saved' };
 type Field = 'question' | 'letter';
 type Problem = { field?: Field; message: string };
 type Result = { reading: Reading; question: string; example?: Example; said: 'yes' | 'no' | null; marks: number[]; text: string; edited: boolean };
-type Example = (typeof saved.examples)[number];
 
 const LIMITS: Record<Field, [number, number]> = { question: [10, 600], letter: [60, 12000] };
 const count = (n: number) => n.toLocaleString('en-GB');
@@ -37,7 +38,9 @@ async function ask(question: string, letter: string, signal: AbortSignal): Promi
 }
 
 // Kept only while the page is open, so that Back and Forward lose nothing.
-const kept: { question: string; letter: string; result: Result | null } = { question: '', letter: '', result: null };
+const kept: { question: string; letter: string; result: Result | null; start?: Example } = { question: '', letter: '', result: null };
+/** From the first screen: go to this page and read a ready letter at once. */
+export function openExample(e: Example) { kept.start = e; open('/your-letter'); }
 const onResult = () => (history.state?.letterRead ? kept.result : null);
 
 export default function YourLetter() {
@@ -74,6 +77,8 @@ export default function YourLetter() {
     run(e.question, e.letter);
   }
 
+  useEffect(() => { const e = kept.start; kept.start = undefined; if (e) fill(e); }, []);
+
   function edit(field: Field, text: string) {
     (field === 'question' ? setQuestion : setLetter)(text);
     if (!problem?.field || problem.field === field) setProblem(null);
@@ -95,8 +100,8 @@ export default function YourLetter() {
     try {
       const found = await ask(question, letter, control.signal);
       if (control.signal.aborted) return;
-      const example = saved.examples.find((x) => x.question === question && x.letter === letter);
-      kept.result = { reading: found, question: question.trim(), example, said: null, marks: [], text: writeBack(question, passages(found.paragraphs, found.answers)), edited: false };
+      const example = examples.find((x) => x.question === question && x.letter === letter);
+      kept.result = { reading: found, question: question.trim(), example, said: null, ...firstReply(question, found), edited: false };
       if (!history.state?.letterRead) history.pushState({ letterRead: true }, '');
       setResult(kept.result);
     } catch (err) {
@@ -132,19 +137,14 @@ export default function YourLetter() {
     <div class={`yl yl-start${live === false ? ' yl-closed' : ''}`}>
       <div class="yl-head">
         <h1 ref={top} tabIndex={-1}>Did your letter answer you?</h1>
-        <p class="yl-lead">Claude Haiku will underline the sentences closest to an answer.</p>
+        <p class="yl-lead">Claude Haiku will underline the sentences closest to an answer. You decide, and leave with a reply to send.</p>
         {live === false && <p class="yl-off" role="status">New letters are not being read right now. The three examples below still work.</p>}
       </div>
 
       <div class="yl-try">
-        <p id="yl-try">{live === false ? 'Read a real petition and the Government’s reply:' : 'Nothing to hand? Read a real petition and the Government’s reply:'}</p>
+        <p id="yl-try">{live === false ? 'Open a real letter:' : 'Nothing to hand? Open a real letter:'}</p>
         <div role="group" aria-labelledby="yl-try">
-          {saved.examples.map((e) => (
-            <div key={e.id} class={`env${reading && e.letter === letter ? ' env-open' : ''}`}>
-              <i class="env-flap" /><div class="env-letter" aria-hidden="true">{e.letter.slice(0, 420)}</div><i class="env-front" />
-              <button type="button" disabled={reading} onClick={() => fill(e)}>{e.label}</button>
-            </div>
-          ))}
+          <Envelopes open={fill} busy={reading} opened={letter} />
         </div>
       </div>
 
@@ -155,7 +155,7 @@ export default function YourLetter() {
         <div class="yl-bar">
           <button type="submit" class="btn" aria-disabled={reading}>{reading ? 'Reading the letter…' : 'Find the answer'}</button>
           {reading && <button type="button" class="btn-quiet" onClick={stop}>Stop</button>}
-          <p role="status" class="yl-status">{reading && 'Claude Haiku is reading the letter. This can take up to a minute.'}</p>
+          <p role="status" class="yl-status">{reading && 'Claude Haiku is reading the letter. This usually takes a few seconds.'}</p>
         </div>
       </form>}
       {live === false && problem && <p ref={told} class="paper yl-problem yl-told" role="alert">{problem.message}</p>}
@@ -164,12 +164,20 @@ export default function YourLetter() {
         <Note label="About your letter" title="About your letter">
           <p>Paste a question you put to a council, landlord, school or company, and the letter you got back. Claude Haiku will underline the sentences closest to an answer. You decide if they are one, and leave with a reply to send.</p>
           <p><strong>Where your letter goes.</strong> Your question and letter are sent to Anthropic’s Claude to be read. We do not store them.</p>
-          <p><strong>Who decides.</strong> Claude shows you the sentences, you decide.</p>
+          <p><strong>Who decides.</strong> Claude shows you the sentences, you decide. A marked sentence is the closest one in the letter, and the closest one may still not be an answer.</p>
+          <p><strong>How we tried it.</strong> We gave it 40 published answers it had never seen, from two councils and the Scottish and Welsh governments. Two AI readers had already marked the sentences that respond to each question. Of the 40 things asked that got a full or partial answer, Claude marked a right sentence for all 40. Choosing by shared words alone gets 33.</p>
         </Note>
       </div>
     </div>
   );
 }
+
+/** The marks a "no" starts from: what Claude found nothing for, or else everything asked. The visitor changes them. */
+function firstReply(question: string, r: Reading) {
+  const none = r.asks.filter((a) => !a.sentences.length), marks = (none.length ? none : r.asks).map((a) => a.q - 1);
+  return { marks, text: compose(question, r, marks) };
+}
+const compose = (question: string, r: Reading, marks: number[]) => { const all = parts(question); return writeBack(question, passages(r.paragraphs, r.answers), marks.map((i) => all[i])); };
 
 type Stroke = { x: number; y: number; w: number; h: number };
 /** Where the picked sentences lie on the sheet, line by line, so that the highlighter can be drawn over them. */
@@ -210,7 +218,9 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   const asked = parts(question);
   const [marks, setMarks] = useState(result.marks);
   const [edited, setEdited] = useState(result.edited);
-  const ready = marks.length > 0 || edited; // nothing is written until the visitor has said what went unanswered
+  const ready = marks.length > 0 || edited; // with nothing left open there is nothing to ask for
+  const order = new Map(reading.answers.map((n, i) => [n, i + 1])), missed = reading.asks.filter((a) => !a.sentences.length).length;
+  const goTo = (n: number) => sheet.current?.querySelector(`[data-n="${n}"]`)?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
   const checked = quotes(text, question, reading.paragraphs.flat().map((s) => s.t).join(' ')), changed = checked.filter((q) => !q.exact);
   const [copied, setCopied] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
@@ -222,7 +232,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   useEffect(() => { if (said) { end.current?.focus({ preventScroll: true }); end.current?.scrollIntoView({ block: 'start' }); } }, [said]);
 
   const write = (t: string, own: boolean) => { result.text = t; result.edited = own; setText(t); setEdited(own); setCopied(''); };
-  const fromMarks = (m: number[]) => write(writeBack(question, passages(reading.paragraphs, reading.answers), m.map((i) => asked[i])), false);
+  const fromMarks = (m: number[]) => write(compose(question, reading, m), false);
   // The visitor marks what went unanswered. Their own edits are never overwritten without asking.
   function mark(i: number) {
     const m = marks.includes(i) ? marks.filter((x) => x !== i) : [...marks, i].sort((a, b) => a - b);
@@ -243,10 +253,19 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
     <div class={`yl yl-result${said ? ` yl-said-${said}` : ''}`}>
       <div class="yl-head">
         <h1 ref={heading} tabIndex={-1}>{!picked.length ? 'We could not find an answer in this letter' : many ? 'Do these sentences answer the question?' : 'Does this sentence answer the question?'}</h1>
-        <p class="yl-lead">{!picked.length ? 'Claude Haiku found no sentence that responds to what was asked. One may still be there, so read the letter yourself.' : `Claude Haiku underlined the ${many ? `${picked.length} sentences` : 'sentence'} closest to an answer. You decide whether ${many ? 'they answer' : 'it answers'}.`}</p>
-        <section class="paper yl-asked" aria-label="What you asked for">
-          <h2>{example ? 'What the petition asked for' : 'What you asked for'}</h2>
-          <p>{question}</p>
+        <p class="yl-lead">{!picked.length ? 'Claude Haiku found no sentence that responds to what was asked. One may still be there, so read the letter yourself.' : `Claude Haiku underlined the ${many ? `${picked.length} sentences` : 'sentence'} closest to an answer. ${missed ? `It found nothing for ${missed} of the ${reading.asks.length} things ${example ? '' : 'you '}asked. ` : ''}You decide whether ${many ? 'they answer' : 'it answers'}.`}</p>
+        <section class="paper yl-asked" aria-label="What was asked, and what they said">
+          <h2>{!example ? 'What you asked' : example.kind === 'petition' ? 'What the petition asked' : 'What was asked'}, and what they said</h2>
+          {asked.map((p, i) => {
+            const ask = reading.asks.find((a) => a.q === i + 1);
+            if (!ask) return <p key={i} class="yl-back">{p}</p>;
+            const state = said === 'yes' ? 'done' : said === 'no' && marks.includes(i) ? 'open' : '';
+            return <div key={i} class={`yl-row ${state}`}>
+              <p class="yl-q">{p}{state && <b>{state === 'open' ? 'Still open' : 'Answered'}</b>}</p>
+              {ask.sentences.map((n) => <button key={n} type="button" class="yl-near" onClick={() => goTo(n)}><i aria-hidden="true">{order.get(n)}</i><span>{reading.paragraphs.flat().find((s) => s.n === n)!.t}</span></button>)}
+              {!ask.sentences.length && <p class="yl-none">Claude found nothing about this in the letter.</p>}
+            </div>;
+          })}
         </section>
         {picked.length > 0 && (
           <label class="yl-switch">
@@ -260,7 +279,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
         <div class="sheet" ref={sheet}>
           {reading.paragraphs.map((p) => (
             <p key={p[0].n}>
-              {p.map((s) => [on && reading.answers.includes(s.n) ? <span key={s.n} class="yl-picked"><span class="yl-heard">Underlined: </span>{s.t}</span> : <span key={s.n}>{s.t}</span>, ' '])}
+              {p.map((s) => [on && reading.answers.includes(s.n) ? <span key={s.n} data-n={s.n} class="yl-picked"><span class="yl-heard">Underlined: </span>{s.t}</span> : <span key={s.n} data-n={s.n}>{s.t}</span>, ' '])}
             </p>
           ))}
           {strokes.map((lines, i) => lines.length > 0 && [
@@ -270,7 +289,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
           ])}
         </div>
         <p class="yl-hint">
-          {example && <>This is the {example.reply} of two government replies to <a href={example.url}>this petition</a>. </>}
+          {example && <>{example.kind === 'petition' ? <>This is the second of two government replies to <a href={example.url}>this petition</a>. </> : <>A real question and answer, <a href={example.url}>published by {example.body}</a>. </>}</>}
           {reading.source === 'saved' && 'Claude Haiku read it earlier and we saved what it picked. '}
           {!example && 'We have not stored your letter.'}
         </p>
@@ -288,19 +307,19 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
         </div>
       </div>
 
-      {said === 'yes' && <div class="paper yl-end yl-kept"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ' and the sentence that settles it'}. You may need to show it to someone later.</p></div>}
+      {said === 'yes' && <div class="paper yl-end yl-kept"><h2 ref={end} tabIndex={-1}>Then you have your answer</h2><p>Keep the letter{picked.length > 0 && ` and the ${many ? 'sentences' : 'sentence'} that settle${many ? '' : 's'} it`}. You may need to show it to someone later.</p>{picked.map((p, i) => <blockquote key={i}>{p}</blockquote>)}</div>}
       {said === 'no' && <>
-        <div class="paper yl-end yl-ask">
+        {asked.length > 1 && <div class="paper yl-end yl-ask">
           <h2 ref={end} tabIndex={-1}>Which part is still unanswered?</h2>
           <fieldset class="yl-parts">
-            <legend>Tick each part of the question you still need an answer to.</legend>
+            <legend>{missed > 0 && marks.length === missed ? 'We ticked what Claude found nothing for. Change any tick, and the reply below changes with it.' : 'Untick anything they did answer. The reply below changes with every tick.'}</legend>
             {asked.map((p, i) => <label key={i}><input type="checkbox" checked={marks.includes(i)} onChange={() => mark(i)} /> <span>{p}</span></label>)}
           </fieldset>
-          <p role="status" class="yl-hint yl-tick">{ready ? 'Your reply is written.' : 'Tick at least one part, and your reply is written for you.'}</p>
-        </div>
+          {!ready && <p role="status" class="yl-hint yl-tick">Tick at least one part to get a reply.</p>}
+        </div>}
         {ready && <div class="paper yl-end yl-post">
-          <h2><label for="yl-draft">Your reply, ready to send</label></h2>
-          <p id="yl-draft-hint" class="yl-hint">It quotes {example ? 'the petition' : 'your question'} and their own words, then asks for a yes, a no or a date. Change anything you like.</p>
+          <h2 ref={asked.length > 1 ? undefined : end} tabIndex={-1}><label for="yl-draft">Your reply, ready to send</label></h2>
+          <p id="yl-draft-hint" class="yl-hint">It quotes {!example ? 'your question' : example.kind === 'petition' ? 'the petition' : 'the question'} and their own words, then asks for {options(marks.map((i) => asked[i]))[0].startsWith('Yes, and when it will happen.') ? 'a yes, a no or a date' : 'the answer itself or a date'}. Change anything you like.</p>
           <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => write(e.currentTarget.value, true)} />
           {edited && <p class="yl-redo"><button type="button" class="link" onClick={() => fromMarks(marks)}>Write it again from my marks</button> This replaces your changes.</p>}
           <p class={`yl-exact${changed.length ? ' yl-inexact' : ''}`} role="status">{changed.length ? <>This quote is no longer word for word: “{changed[0].text}”</> : checked.length > 0 && (checked.length > 1 ? `All ${checked.length} quotes match the question and the letter, word for word.` : 'The quote matches the question, word for word.')}</p>
