@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { options, parts, passages, quotes, writeBack } from '../src/reply.ts';
+import { compose, firstMarks, options, parts, passages, quotes, writeBack } from '../src/reply.ts';
 import { drafts } from '../pipeline/reply_drafts.mjs';
 
 const { examples } = JSON.parse(readFileSync(new URL('../data/saved-readings.json', import.meta.url), 'utf8'));
@@ -65,4 +65,16 @@ test('the reply asks for a yes, a no or a date only where that fits the question
   for (const q of ['When will it be mended?', 'How much did it cost?', 'What are you doing about the noise?']) assert.match(options([q])[0], /^The answer itself/, q);
   assert.notDeepEqual(options(['Will you mend it?', 'How much will it cost?']), options(['Will you mend it?']));
   for (const list of [['Will you mend it?'], ['When?'], ['Will you mend it?', 'When?']]) assert.ok(options(list).some((o) => /date/.test(o)));
+});
+test('what Claude suggests was answered is thanked for and not asked again; the visitor can turn it round', () => {
+  const question = 'Will you replace the heating, and will families be refunded?', r = { paragraphs: [[{ n: 1, t: 'The team continues to look at the heating.' }, { n: 2, t: 'Families will get a refund by 20 December.' }]], pieces: ['Will you replace the heating,', 'and will families be refunded?'],
+    asks: [{ q: 1, sentences: [1], state: 'not_found' }, { q: 2, sentences: [2], state: 'answered' }], answers: [1, 2] };
+  assert.deepEqual(firstMarks(r), [0]);
+  const text = compose(question, r, [0]), [before, after] = text.split('I still need a plain answer');
+  assert.match(before, /Thank you for answering this part of it:\n\n“will families be refunded\?”/); assert.doesNotMatch(after, /refunded/); assert.match(after, /“Will you replace the heating”/); assert.doesNotMatch(text, /20 December/);
+  assert.ok(quotes(text, question, r.paragraphs[0].map((s) => s.t).join(' ')).every((q) => q.exact));
+  const other = compose(question, r, [1]); assert.match(other, /answering this part of it:\n\n“Will you replace the heating”/); assert.match(other.split('I still need')[1], /refunded/);
+  assert.doesNotMatch(compose(question, r, [0, 1]), /Thank you for answering/);
+  const all = { ...r, asks: r.asks.map((a) => ({ ...a, state: 'answered' })) }; assert.deepEqual(firstMarks(all), []); assert.deepEqual(firstMarks({ ...all, asks: [all.asks[0]] }), [0]);
+  assert.deepEqual(firstMarks({ ...r, asks: r.asks.map(({ q, sentences }) => ({ q, sentences })) }), [0, 1]); // no suggestions: everything asked
 });

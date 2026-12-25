@@ -1,13 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { options, parts, passages, quotes, writeBack } from './reply';
+import { compose, firstMarks, options, quotes, type Ask, type Read } from './reply';
 import { Envelopes, examples, type Example } from './Envelopes';
 import { open } from './route';
 import { calm, Note } from './ui';
 import './your-letter.css';
 
-type Sentence = { n: number; t: string };
-type Ask = { q: number; sentences: number[] }; // one thing asked, by its place in the question, and the letter's sentences for it
-type Reading = { paragraphs: Sentence[][]; answers: number[]; asks: Ask[]; score: number; source: 'live' | 'saved' };
+type Reading = Read & { score: number; source: 'live' | 'saved' };
 type Field = 'question' | 'letter';
 type Problem = { field?: Field; message: string };
 type Result = { reading: Reading; question: string; example?: Example; said: 'yes' | 'no' | null; marks: number[]; text: string; edited: boolean };
@@ -172,12 +170,8 @@ export default function YourLetter() {
   );
 }
 
-/** The marks a "no" starts from: what Claude found nothing for, or else everything asked. The visitor changes them. */
-function firstReply(question: string, r: Reading) {
-  const none = r.asks.filter((a) => !a.sentences.length), marks = (none.length ? none : r.asks).map((a) => a.q - 1);
-  return { marks, text: compose(question, r, marks) };
-}
-const compose = (question: string, r: Reading, marks: number[]) => { const all = parts(question); return writeBack(question, passages(r.paragraphs, r.answers), marks.map((i) => all[i])); };
+function firstReply(question: string, r: Reading) { const marks = firstMarks(r); return { marks, text: compose(question, r, marks) }; }
+const SUGGEST = { answered: 'Claude suggests: looks answered', partly: 'Claude suggests: partly answered', not_found: 'Claude suggests: not answered' };
 
 type Stroke = { x: number; y: number; w: number; h: number };
 /** Where the picked sentences lie on the sheet, line by line, so that the highlighter can be drawn over them. */
@@ -215,11 +209,12 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   const [said, setSaid] = useState(result.said);
   const [text, setText] = useState(result.text);
   const say = (x: 'yes' | 'no') => { result.said = x; setSaid(x); }; // written at once, so Back cannot lose it
-  const asked = parts(question);
+  const asked = reading.pieces, suggested = reading.asks.some((a) => a.state);
   const [marks, setMarks] = useState(result.marks);
   const [edited, setEdited] = useState(result.edited);
   const ready = marks.length > 0 || edited; // with nothing left open there is nothing to ask for
   const order = new Map(reading.answers.map((n, i) => [n, i + 1])), missed = reading.asks.filter((a) => !a.sentences.length).length;
+  const hint = (i: number) => { const a: Ask | undefined = reading.asks.find((x) => x.q === i + 1); return a?.state && <small>{a.sentences.length ? SUGGEST[a.state] : 'Claude found nothing about this'}</small>; };
   const goTo = (n: number) => sheet.current?.querySelector(`[data-n="${n}"]`)?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' });
   const checked = quotes(text, question, reading.paragraphs.flat().map((s) => s.t).join(' ')), changed = checked.filter((q) => !q.exact);
   const [copied, setCopied] = useState('');
@@ -259,11 +254,12 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
           {asked.map((p, i) => {
             const ask = reading.asks.find((a) => a.q === i + 1);
             if (!ask) return <p key={i} class="yl-back">{p}</p>;
-            const state = said === 'yes' ? 'done' : said === 'no' && marks.includes(i) ? 'open' : '';
+            const state = said === 'yes' ? 'done' : said === 'no' && marks.includes(i) ? 'open' : said === 'no' && suggested ? 'done' : '';
             return <div key={i} class={`yl-row ${state}`}>
               <p class="yl-q">{p}{state && <b>{state === 'open' ? 'Still open' : 'Answered'}</b>}</p>
               {ask.sentences.map((n) => <button key={n} type="button" class="yl-near" onClick={() => goTo(n)}><i aria-hidden="true">{order.get(n)}</i><span>{reading.paragraphs.flat().find((s) => s.n === n)!.t}</span></button>)}
               {!ask.sentences.length && <p class="yl-none">Claude found nothing about this in the letter.</p>}
+              {ask.state && ask.sentences.length > 0 && said !== 'yes' && <p class="yl-suggest">{SUGGEST[ask.state]}</p>}
             </div>;
           })}
         </section>
@@ -312,8 +308,8 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
         {asked.length > 1 && <div class="paper yl-end yl-ask">
           <h2 ref={end} tabIndex={-1}>Which part is still unanswered?</h2>
           <fieldset class="yl-parts">
-            <legend>{missed > 0 && marks.length === missed ? 'We ticked what Claude found nothing for. Change any tick, and the reply below changes with it.' : 'Untick anything they did answer. The reply below changes with every tick.'}</legend>
-            {asked.map((p, i) => <label key={i}><input type="checkbox" checked={marks.includes(i)} onChange={() => mark(i)} /> <span>{p}</span></label>)}
+            <legend>{suggested ? 'We left out what Claude suggests they answered. It can be wrong, so change any tick, and the reply below changes with it.' : missed > 0 && marks.length === missed ? 'We ticked what Claude found nothing for. Change any tick, and the reply below changes with it.' : 'Untick anything they did answer. The reply below changes with every tick.'}</legend>
+            {asked.map((p, i) => <label key={i}><input type="checkbox" checked={marks.includes(i)} onChange={() => mark(i)} /> <span>{p}{hint(i)}</span></label>)}
           </fieldset>
           {!ready && <p role="status" class="yl-hint yl-tick">Tick at least one part to get a reply.</p>}
         </div>}

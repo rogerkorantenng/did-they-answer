@@ -31,7 +31,7 @@ export function passages(paragraphs: Sentence[][], picked: number[]): string[] {
 }
 
 const WH = '(?:how|what|when|where|which|who|whom|whose|why)', AUX = '(?:will|would|can|could|is|are|was|were|do|does|did|has|have|had|should|shall|may|might|must)';
-const FACT = new RegExp(`^(?:[^a-z]*(?:and|so|also|but|then|if so|if not)?,?\\s*)${WH}\\b|\\b(?:and|or|but|confirm|tell (?:me|us)|explain|say|state|advise|clarify|know|set out|outline)[, ]+(?:\\w+[, ]+)?${WH}\\b|\\bhow (?:many|much|long|often)\\b`, 'i');
+const FACT = new RegExp(`^(?:[^a-z]*(?:and|so|also|but|then|if so|if not)?,?\\s*)${WH}\\b|\\b(?:and|or|but|confirm|tell (?:me|us)|explain|say|state|advise|clarify|know|set out|outline)[, ]+(?:\\w+[, ]+)?${WH}\\b|\\bhow (?:many|much|long|often)\\b|\\b(?:tell|give|send) (?:me|us) (?:the|your|a|an)\\b`, 'i');
 const YES_NO = new RegExp(`(?:^|[,;:]\\s*|\\b(?:and|or|so|but|then) )(?:please )?${AUX}\\s+(?!(?:you |the \\w+ |\\w+ )?(?:please )?(?:confirm|tell|explain|say|state|advise|clarify|set out|outline))`, 'i');
 /** What to ask for: a yes, a no or a date, or the fact itself when the question wants a fact. */
 export function options(open: string[]): string[] {
@@ -45,13 +45,36 @@ export function options(open: string[]): string[] {
 const quote = (t: string) => `“${flat(t)}”`;
 const list = (all: string[]) => all.map(quote).join('\n\n');
 
-export function writeBack(question: string, picked: string[], unanswered: string[] = []): string {
-  const every = unanswered.length >= parts(question).length;
+/** A piece of the question as a quotation: without the "and" that joined it to the one before. */
+const piece = (t: string) => flat(t).replace(/^(?:and|or|also|plus|as well as)[, ]+/i, '').replace(/[,;:]$/, '').replace(/,? (?:and|or)$/i, '');
+
+/** picked: what the letter says about the open parts. answered: parts left unticked that the letter does answer; they are thanked for, not asked again. */
+export function writeBack(question: string, picked: string[], unanswered: string[] = [], answered: string[] = [], all = parts(question)): string {
+  const every = unanswered.length >= all.length;
   const named = unanswered.length > 0 && !every;
   const many = named && unanswered.length > 1;
-  const closest = picked.length ? `The closest your letter comes to an answer is this:\n\n${list(picked)}` : 'I could not find an answer to this in your letter.';
-  const missing = `\n\nI still need a plain answer to ${named ? `${many ? 'these parts' : 'this part'} of my question:\n\n${list(unanswered)}\n\n` : 'my question. '}`;
-  return `Hello,\n\nThank you for your letter. I asked you this:\n\n${quote(question)}\n\n${closest}${missing}Please answer ${many ? 'each of them' : 'it'} with one of these:\n\n${options(unanswered.length ? unanswered : parts(question)).map((o, i) => `${i + 1}. ${o}`).join('\n')}\n\nThank you,\n[Your name]`;
+  const thanks = named && answered.length ? `Thank you for answering ${answered.length > 1 ? 'these parts' : 'this part'} of it:\n\n${list(answered.map(piece))}\n\n` : '';
+  const rest = thanks ? 'the rest' : 'an answer';
+  const closest = picked.length ? `${thanks ? 'On the rest, the closest your letter comes to an answer' : 'The closest your letter comes to an answer'} is this:\n\n${list(picked)}` : `I could not find ${thanks ? 'an answer to the rest' : `${rest} to this`} in your letter.`;
+  const missing = `\n\nI still need a plain answer to ${named ? `${many ? 'these parts' : 'this part'} of my question:\n\n${list(unanswered.map(piece))}\n\n` : 'my question. '}`;
+  return `Hello,\n\nThank you for your letter. I asked you this:\n\n${quote(question)}\n\n${thanks}${closest}${missing}Please answer ${many ? 'each of them' : 'it'} with one of these:\n\n${options(unanswered.length ? unanswered : all).map((o, i) => `${i + 1}. ${o}`).join('\n')}\n\nThank you,\n[Your name]`;
+}
+
+export type Ask = { q: number; sentences: number[]; state?: 'answered' | 'partly' | 'not_found' }; // one thing asked: its place among the pieces, the letter's sentences for it, and Claude's suggestion
+export type Read = { paragraphs: Sentence[][]; pieces: string[]; asks: Ask[]; answers: number[] };
+
+/** The marks a "no" starts from. Where Claude made suggestions: all it did not suggest as answered, or the one thing asked if there is only one.
+ *  Without suggestions: what it found nothing for, or else everything asked. The visitor changes them. */
+export function firstMarks(r: Read): number[] {
+  const open = r.asks.some((a) => a.state) ? r.asks.filter((a) => a.state !== 'answered') : r.asks.filter((a) => !a.sentences.length);
+  const start = open.length ? open : r.asks.some((a) => a.state) && r.asks.length > 1 ? [] : r.asks;
+  return start.map((a) => a.q - 1);
+}
+export function compose(question: string, r: Read, marks: number[]): string {
+  const on = (a: Ask) => marks.includes(a.q - 1), done = r.asks.filter((a) => a.state && a.sentences.length && !on(a));
+  // Sentences about a part that was answered are not quoted as falling short.
+  const near = done.length ? r.asks.filter(on).flatMap((a) => a.sentences) : r.answers;
+  return writeBack(question, passages(r.paragraphs, near), marks.map((i) => r.pieces[i]), done.map((a) => r.pieces[a.q - 1]), r.pieces);
 }
 
 /** Each quoted passage of a reply, and whether it is still word for word in the question or the letter.

@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { splitLetter } from '../server/reader.js';
+import { parts } from '../server/parts.js';
 
 const URL_ = (process.argv[2] ?? 'http://localhost:4173').replace(/\/$/, '');
 const SHOTS = process.env.SHOTS;
@@ -482,9 +483,9 @@ async function yourLetter() {
 /** One thing asked: no ticks. Several: ticked where nothing was found. A made-up letter and reading, for the page only. */
 async function oneFlow(page) {
   const letter = 'Dear tenant, thank you for writing. The lift will be mended on 14 January. Yours, the housing team.', where = 'one flow';
-  const read = async (question, asks) => {
+  const read = async (question, asks, pieces = parts(question)) => {
     const answers = [...new Set(asks.flatMap((a) => a.sentences))];
-    await page.route('**/api/read', (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { live: true } }) : r.fulfill({ json: { paragraphs: splitLetter(letter), asks, answers, score: 50, source: 'live' } })));
+    await page.route('**/api/read', (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { live: true } }) : r.fulfill({ json: { paragraphs: splitLetter(letter), pieces, asks, answers, score: 50, source: 'live' } })));
     await page.goto(`${URL_}/your-letter`); await page.fill('#yl-question', question); await page.fill('#yl-letter', letter); await page.click('text="Find the answer"'); await page.waitForSelector('.yl-result');
     await page.click('text="No, write back"'); await page.waitForSelector('#yl-draft'); await page.waitForTimeout(700); return page.inputValue('#yl-draft');
   };
@@ -494,6 +495,11 @@ async function oneFlow(page) {
   draft = await read('Will you mend the lift? Will you refund us?', [{ q: 1, sentences: [2] }, { q: 2, sentences: [] }]);
   same((await page.$$eval('.yl-parts input', (l) => l.map((x) => x.checked))).join(), 'false,true', where, 'ticks'); ok(/this part of my question:\n\n“Will you refund us\?”/.test(draft) && /1\. Yes, and when it will happen\./.test(draft), where, 'the reply names the open part');
   ok(await page.isVisible('text=Claude found nothing about this in the letter.') && /found nothing for 1 of the 2/.test(await page.textContent('.yl-lead')), where, 'nothing says what was not found'); same(flat(await page.textContent('.yl-row.open .yl-q')), 'Will you refund us?Still open', where, 'open part');
+  // One sentence, two things asked: the one Claude suggests was answered is not asked again, and one tap turns that round.
+  draft = await read('Will you mend the lift, and will you refund us?', [{ q: 1, sentences: [2], state: 'answered' }, { q: 2, sentences: [], state: 'not_found' }], ['Will you mend the lift,', 'and will you refund us?']);
+  same((await page.$$eval('.yl-parts input', (l) => l.map((x) => x.checked))).join(), 'false,true', where, 'ticks from the suggestions'); ok(/Thank you for answering this part of it:\n\n“Will you mend the lift”/.test(draft) && !/mend the lift/.test(draft.split('I still need')[1]), where, 'the reply asks again for what was answered');
+  ok(/Claude suggests: looks answered/.test(await page.textContent('.yl-parts label')), where, 'the suggestion is not shown'); await readable(page, where); await noSideways(page, where);
+  await page.click('.yl-parts label >> nth=0'); ok(/mend the lift/.test((await page.inputValue('#yl-draft')).split('I still need')[1]), where, 'one tap does not turn a suggestion round');
   draft = await read('Will you mend the lift?', [{ q: 1, sentences: [] }]); ok(/could not find an answer/.test(draft) && /could not find an answer/i.test(await page.textContent('h1')), where, 'nothing found');
 }
 

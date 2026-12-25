@@ -99,6 +99,8 @@
 .yl-near i { flex: none; width: .8em; color: #35436f; font: 700 calc(25 * var(--u))/1 Caveat, cursive; }
 .yl-near span { background: linear-gradient(#ffe14d99, #ffe14d99) 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: .02em .2em .06em; align-self: flex-start; }
 .yl-near:hover span { background: #ffe14d; } .on-desk .yl-near:focus-visible { outline-color: #8a5a00; outline-offset: 2px; }
+.yl-suggest { margin-top: calc(6 * var(--u)); font: 500 max(14.5px, calc(15 * var(--u)))/1.4 var(--sans); color: var(--soft); }
+.yl-parts small { display: block; margin-top: .2em; font: 500 max(14.5px, calc(15 * var(--u)))/1.35 var(--sans); color: var(--soft); }
 .yl-none { margin-top: calc(7 * var(--u)); font: 500 max(15px, calc(15.5 * var(--u)))/1.4 var(--sans); color: #7d1711; }
 
 .yl-reply { position: relative; min-height: calc(440 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; padding: calc(46 * var(--u)) calc(56 * var(--u)) calc(30 * var(--u)) calc(76 * var(--u)); animation: laid .5s var(--out) both; }
