@@ -446,6 +446,7 @@ async function yourLetter() {
     await page.click('text="Yes, they did"'); ok(await page.isVisible('text=Then you have your answer'), where, `${e.label}: nothing after Yes`);
     await page.click('text="No, write back"'); await page.waitForSelector('#yl-draft');
     const ticks = await page.$$eval('.yl-parts input', (l) => l.map((x) => x.checked)), none = e.reading.asks.filter((a) => !a.sentences.length), start = (none.length ? none : e.reading.asks).map((a) => a.q - 1);
+    ok(start.length < e.reading.asks.length || !(await page.isVisible('text=/We left out what/')), where, `${e.label}: says something was left out when nothing was`);
     const many = said.length > 1; ok((ticks.length > 0) === many, where, `${e.label}: ticks only where the question has parts`);
     same((await page.$$('.yl-row.open')).length, start.length, where, `${e.label}: parts called still open`);
     if (many) {

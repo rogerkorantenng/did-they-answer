@@ -308,7 +308,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
         {asked.length > 1 && <div class="paper yl-end yl-ask">
           <h2 ref={end} tabIndex={-1}>Which part is still unanswered?</h2>
           <fieldset class="yl-parts">
-            <legend>{suggested ? 'We left out what Claude suggests they answered. It can be wrong, so change any tick, and the reply below changes with it.' : missed > 0 && marks.length === missed ? 'We ticked what Claude found nothing for. Change any tick, and the reply below changes with it.' : 'Untick anything they did answer. The reply below changes with every tick.'}</legend>
+            <legend>{suggested && marks.length < reading.asks.length ? 'We left out what Claude suggests they answered. It can be wrong, so change any tick, and the reply below changes with it.' : missed > 0 && marks.length === missed ? 'We ticked what Claude found nothing for. Change any tick, and the reply below changes with it.' : 'Untick anything they did answer. The reply below changes with every tick.'}</legend>
             {asked.map((p, i) => <label key={i}><input type="checkbox" checked={marks.includes(i)} onChange={() => mark(i)} /> <span>{p}{hint(i)}</span></label>)}
           </fieldset>
           {!ready && <p role="status" class="yl-hint yl-tick">Tick at least one part to get a reply.</p>}
