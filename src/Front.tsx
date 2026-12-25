@@ -1,7 +1,7 @@
 import { splitLetter } from './worked';
 import { examples } from './Envelopes';
 import { go } from './route';
-import { openExample } from './YourLetter';
+import { openReply } from './YourLetter';
 import './front.css';
 
 const worked = examples.find((e) => e.id === 'L08')!, ask = worked.reading.asks[0], letter = splitLetter(worked);
@@ -27,7 +27,7 @@ export function Front() {
         </div>
         <div class="front-gap">
           <p><b>Was there any follow-up?</b> The letter does not say. The marked sentence is the closest one Claude found.</p>
-          <button type="button" class="link" onClick={() => openExample(worked)}>See the reply to this letter</button>
+          <button type="button" class="link" onClick={() => openReply(worked)}>See the reply to this letter</button>
         </div>
       </section>
     </div>

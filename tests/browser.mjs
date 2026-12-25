@@ -522,6 +522,11 @@ async function front() {
       await readable(page, `${where} menu`); await noSideways(page, `${where} menu`); await shot(page, `front-${w}-menu`); await page.click('button.menu'); ok(!(await page.isVisible('nav a')), where, 'the menu does not close');
     }
     await page.click('text="See the reply to this letter"'); await page.waitForSelector('.yl-result'); same(new URL(page.url()).pathname, '/your-letter', where, 'address of a ready letter');
+    await page.waitForSelector('#yl-draft'); await page.waitForTimeout(700); ok(await page.$eval('.yl-post h2', (x) => { const b = x.getBoundingClientRect(); return b.top >= 0 && b.bottom < innerHeight * .6; }), where, 'the reply is not in view'); same(await page.getAttribute('text="No, write back"', 'aria-pressed'), 'true', where, 'No is chosen');
+    if (w > 1151) {
+      const inside = () => page.$eval('.yl-asked', (c) => c.scrollHeight <= c.clientHeight + 8 || getComputedStyle(c).overflowY === 'visible'); ok(await inside() || await page.isVisible('.yl-all'), where, 'questions are cut off and nothing says so');
+      if (await page.isVisible('.yl-all')) { await page.click('.yl-all'); ok(await inside() && !(await page.$('.yl-all')), where, 'questions still cut off'); await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(100); ok(await page.evaluate(() => document.querySelector('.yl-asked').getBoundingClientRect().bottom <= document.querySelector('.yl-decide').getBoundingClientRect().top), where, 'the card covers the decision'); await noSideways(page, where); await readable(page, where); }
+    }
     await nav(page, 'Play'); await page.waitForSelector('.choice');
     await page.click('a.name'); await page.waitForSelector('.opening'); await page.click('.opening .btn'); await page.waitForSelector('.yl-start'); ok(!(await page.$('.yl-result')), where, 'an old reading opens by itself');
     await page.goBack(); await page.waitForSelector('.opening'); await page.click('.front-play'); await page.waitForSelector('.choice'); noErrors(page, where); await page.context().close();

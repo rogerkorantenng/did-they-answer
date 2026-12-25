@@ -8,7 +8,7 @@ import './your-letter.css';
 type Reading = Read & { score: number; source: 'live' | 'saved' };
 type Field = 'question' | 'letter';
 type Problem = { field?: Field; message: string };
-type Result = { reading: Reading; question: string; example?: Example; said: 'yes' | 'no' | null; marks: number[]; text: string; edited: boolean };
+type Result = { reading: Reading; question: string; example?: Example; said: 'yes' | 'no' | null; marks: number[]; text: string; edited: boolean; toReply?: boolean };
 
 const LIMITS: Record<Field, [number, number]> = { question: [10, 600], letter: [60, 12000] };
 const count = (n: number) => n.toLocaleString('en-GB');
@@ -36,9 +36,9 @@ async function ask(question: string, letter: string, signal: AbortSignal): Promi
 }
 
 // Kept only while the page is open, so that Back and Forward lose nothing.
-const kept: { question: string; letter: string; result: Result | null; start?: Example } = { question: '', letter: '', result: null };
-/** From the first screen: go to this page and read a ready letter at once. */
-export function openExample(e: Example) { kept.start = e; open('/your-letter'); }
+const kept: { question: string; letter: string; result: Result | null; start?: Example; toReply?: boolean } = { question: '', letter: '', result: null };
+/** From the first screen: go to this page with a ready letter read, "No" chosen and the finished reply in view. */
+export function openReply(e: Example) { kept.start = e; kept.toReply = true; open('/your-letter'); }
 const onResult = () => (history.state?.letterRead ? kept.result : null);
 
 export default function YourLetter() {
@@ -99,10 +99,12 @@ export default function YourLetter() {
       const found = await ask(question, letter, control.signal);
       if (control.signal.aborted) return;
       const example = examples.find((x) => x.question === question && x.letter === letter);
-      kept.result = { reading: found, question: question.trim(), example, said: null, ...firstReply(question, found), edited: false };
+      kept.result = { reading: found, question: question.trim(), example, said: kept.toReply ? 'no' : null, ...firstReply(question, found), edited: false, toReply: kept.toReply };
+      kept.toReply = false;
       if (!history.state?.letterRead) history.pushState({ letterRead: true }, '');
       setResult(kept.result);
     } catch (err) {
+      kept.toReply = false;
       if (!control.signal.aborted) setProblem({ message: (err as Error).message });
     } finally {
       if (!control.signal.aborted) setReading(false);
@@ -224,7 +226,19 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   const many = picked.length > 1;
 
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); }, []);
-  useEffect(() => { if (said) { end.current?.focus({ preventScroll: true }); end.current?.scrollIntoView({ block: 'start' }); } }, [said]);
+  const reply = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!said) return;
+    const to = result.toReply ? reply.current ?? end.current : end.current;
+    result.toReply = false;
+    to?.focus({ preventScroll: true }); to?.scrollIntoView({ block: 'start' });
+  }, [said]);
+  // Where the card with the questions is cut short by the window, one button shows all of it.
+  const card = useRef<HTMLElement>(null), [cut, setCut] = useState(false), [all, setAll] = useState(false);
+  useLayoutEffect(() => {
+    const el = card.current!, look = () => setCut(el.scrollHeight - (el.querySelector<HTMLElement>('.yl-all')?.offsetHeight ?? 0) > el.clientHeight + 8);
+    look(); const watch = new ResizeObserver(look); watch.observe(el); return () => watch.disconnect();
+  }, [said]);
 
   const write = (t: string, own: boolean) => { result.text = t; result.edited = own; setText(t); setEdited(own); setCopied(''); };
   const fromMarks = (m: number[]) => write(compose(question, reading, m), false);
@@ -245,11 +259,11 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
   let line = 0;
 
   return (
-    <div class={`yl yl-result${said ? ` yl-said-${said}` : ''}`}>
+    <div class={`yl yl-result${all ? ' yl-whole' : ''}${said ? ` yl-said-${said}` : ''}`}>
       <div class="yl-head">
         <h1 ref={heading} tabIndex={-1}>{!picked.length ? 'We could not find an answer in this letter' : many ? 'Do these sentences answer the question?' : 'Does this sentence answer the question?'}</h1>
         <p class="yl-lead">{!picked.length ? 'Claude Haiku found no sentence that responds to what was asked. One may still be there, so read the letter yourself.' : `Claude Haiku underlined the ${many ? `${picked.length} sentences` : 'sentence'} closest to an answer. ${missed ? `It found nothing for ${missed} of the ${reading.asks.length} things ${example ? '' : 'you '}asked. ` : ''}You decide whether ${many ? 'they answer' : 'it answers'}.`}</p>
-        <section class="paper yl-asked" aria-label="What was asked, and what they said">
+        <section ref={card} class="paper yl-asked" aria-label="What was asked, and what they said">
           <h2>{!example ? 'What you asked' : example.kind === 'petition' ? 'What the petition asked' : 'What was asked'}, and what they said</h2>
           {asked.map((p, i) => {
             const ask = reading.asks.find((a) => a.q === i + 1);
@@ -262,6 +276,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
               {ask.state && ask.sentences.length > 0 && said !== 'yes' && <p class="yl-suggest">{SUGGEST[ask.state]}</p>}
             </div>;
           })}
+          {cut && !all && <button type="button" class="yl-all" onClick={() => setAll(true)}>{reading.asks.length > 1 ? `Show all ${reading.asks.length} questions` : 'Show all of it'}</button>}
         </section>
         {picked.length > 0 && (
           <label class="yl-switch">
@@ -314,7 +329,7 @@ function Answer({ result, canChange, back, fresh }: { result: Result; canChange:
           {!ready && <p role="status" class="yl-hint yl-tick">Tick at least one part to get a reply.</p>}
         </div>}
         {ready && <div class="paper yl-end yl-post">
-          <h2 ref={asked.length > 1 ? undefined : end} tabIndex={-1}><label for="yl-draft">Your reply, ready to send</label></h2>
+          <h2 ref={(h) => { reply.current = h; if (asked.length < 2) end.current = h; }} tabIndex={-1}><label for="yl-draft">Your reply, ready to send</label></h2>
           <p id="yl-draft-hint" class="yl-hint">It quotes {!example ? 'your question' : example.kind === 'petition' ? 'the petition' : 'the question'} and their own words, then asks for {options(marks.map((i) => asked[i]))[0].startsWith('Yes, and when it will happen.') ? 'a yes, a no or a date' : 'the answer itself or a date'}. Change anything you like.</p>
           <textarea id="yl-draft" ref={draft} aria-describedby="yl-draft-hint" rows={22} value={text} onInput={(e) => write(e.currentTarget.value, true)} />
           {edited && <p class="yl-redo"><button type="button" class="link" onClick={() => fromMarks(marks)}>Write it again from my marks</button> This replaces your changes.</p>}
